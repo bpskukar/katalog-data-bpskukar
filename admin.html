@@ -116,6 +116,47 @@
 .ind-sub button { font-family:var(--f-disp); font-size:12.5px; font-weight:600; padding:7px 14px; border-radius:999px; border:1px solid var(--line-2); background:var(--panel); color:var(--ink-2); cursor:pointer; }
 .ind-sub button[aria-selected="true"] { background:var(--biru-tua); border-color:var(--biru-tua); color:#fff; }
 .ind-api { display:inline-block; font-family:var(--f-disp); font-size:9.5px; font-weight:700; letter-spacing:.05em; color:var(--s-ada); background:var(--s-ada-bg); border-radius:999px; padding:1px 6px; margin-left:4px; vertical-align:middle; }
+/* papan pembaruan berkala */
+.pb-spanduk { background:var(--s-mohon-bg); border:1px solid #F5D9A8; color:var(--s-mohon); border-radius:12px; padding:10px 14px; font-size:13.5px; line-height:1.5; margin:-8px 0 18px; }
+.pb-spanduk a { color:var(--s-mohon); font-weight:700; text-decoration:underline; }
+.pb-card { margin-bottom:16px; }
+.pb-kepala, .pb-w__kepala { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; margin-bottom:12px; }
+.pb-kepala h3, .pb-w__kepala h3 { font-family:var(--f-disp); font-size:18px; font-weight:700; letter-spacing:-.01em; margin:0 0 6px; }
+.pb-ket { font-size:12.5px; color:var(--ink-2); margin:0 0 4px; line-height:1.5; max-width:80ch; }
+.pb-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(228px,1fr)); gap:10px; }
+.pb-blok { text-align:left; border:1px solid var(--line-2); background:var(--panel); border-radius:12px; padding:12px 14px; cursor:pointer; display:grid; gap:4px; font-family:var(--f-ui); color:var(--ink); transition:.15s; }
+.pb-blok:hover { border-color:var(--biru); box-shadow:var(--bayang); }
+.pb-blok b { font-family:var(--f-disp); font-size:14px; line-height:1.3; }
+.pb-blok__s { font-size:10.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--s-ada); }
+.pb-blok__s--netral { color:var(--ink-3); }
+.pb-blok--basi { border-color:#F5D9A8; background:var(--s-mohon-bg); }
+.pb-blok--basi .pb-blok__s { color:var(--s-mohon); }
+.pb-blok--aktif { outline:2px solid var(--biru); outline-offset:1px; }
+.pb-blok__k, .pb-blok__j { font-size:12px; color:var(--ink-2); line-height:1.4; }
+.pb-blok__j { color:var(--ink-3); }
+.pb-w { margin-top:16px; border-top:1px solid var(--line); padding-top:16px; }
+.pb-kisi { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr)); gap:12px 14px; }
+.pb-f { display:grid; gap:4px; font-size:13px; align-content:start; }
+.pb-f__l { font-weight:600; color:var(--ink); }
+.pb-f__l em { font-style:normal; font-weight:500; color:var(--ink-3); font-size:12px; margin-left:4px; }
+.pb-f small { color:var(--ink-3); font-size:11.5px; }
+.pb-f textarea.pb-in { min-height:64px; }
+.pb-in--angka { text-align:right; font-variant-numeric:tabular-nums; }
+.pb-w__draf { margin-top:16px; }
+.pb-draf { display:grid; gap:10px; margin-top:8px; }
+.pb-draf__b { border:1px solid var(--line); border-radius:10px; padding:10px 12px; display:grid; gap:6px; background:var(--sunk); }
+.pb-draf__b textarea.pb-in { min-height:72px; }
+.pb-draf__c { font-size:13px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; cursor:pointer; }
+.pb-draf__c input { width:auto; }
+.pb-draf__t { color:var(--ink-3); font-size:11px; font-family:var(--f-mono); margin-left:auto; }
+.pb-draf__lama { font-size:12px; color:var(--ink-2); line-height:1.45; }
+.pb-draf__lama span { font-weight:600; }
+.pb-w__aksi { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:14px; }
+.pb-lengkap { margin-top:6px; }
+.pb-lengkap > summary { cursor:pointer; font-family:var(--f-disp); font-weight:600; font-size:14.5px; padding:12px 0; color:var(--ink-2); list-style:none; display:flex; gap:8px; align-items:center; }
+.pb-lengkap > summary::before { content:"▸"; color:var(--link); transition:.15s; }
+.pb-lengkap[open] > summary::before { transform:rotate(90deg); }
+.pb-lengkap > summary::-webkit-details-marker { display:none; }
 .so-status { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; font-size:13px; }
 .so-status > div { background:var(--sunk); border-radius:var(--r-s); padding:10px 12px; }
 .so-status b { display:block; font-size:11.5px; color:var(--ink-3); font-weight:600; text-transform:uppercase; letter-spacing:.04em; margin-bottom:5px; }
@@ -214,6 +255,7 @@
       <button role="tab" data-p="pPeringkat" aria-selected="false">Peringkat petugas</button>
       <button role="tab" data-p="pProfil"  aria-selected="false">Profil saya</button>
     </div>
+    <div id="pbSpanduk" class="pb-spanduk" hidden></div>
 
     <!-- ---- catat kunjungan ---- -->
     <div class="panel" id="pCatat">
@@ -353,6 +395,24 @@
       <h2 class="sec">Isi situs Indikator Strategis</h2>
       <p class="sec__note">Semua angka, grafik, dan teks di situs <a class="lnk" href="/indikator-strategis-bpskukar/" target="_blank" rel="noopener">Indikator Strategis Kukar</a> disunting di sini.
         Perubahan diterbitkan begitu disimpan; setiap simpanan menjadi versi yang bisa dipulihkan.</p>
+
+      <!-- papan pembaruan berkala (assets/pembaruan-admin.js) -->
+      <div id="pbPesan"></div>
+      <div class="card pb-card">
+        <div class="pb-kepala">
+          <div>
+            <div class="card__title" style="margin-bottom:4px">Pembaruan berkala</div>
+            <h3>Papan pembaruan</h3>
+            <p class="pb-ket">Tiap blok data dibandingkan dengan jadwal rilis BPS. Pilih blok yang mau diperbarui — hanya angka yang berubah yang ditanyakan,
+              label dan draf narasi disusun otomatis dari angkanya, lalu satu tombol untuk menerbitkan.</p>
+          </div>
+        </div>
+        <div id="pbPapan"><div class="empty" style="padding:12px">Memuat isi situs…</div></div>
+        <div id="pbWizard" class="pb-w" hidden></div>
+      </div>
+
+      <details class="pb-lengkap">
+        <summary>Penyunting lengkap — semua bagian situs (angka, grafik, teks, kartogram, kecamatan)</summary>
       <div class="ind-wrap">
         <aside class="card" style="padding:14px 14px 10px">
           <div id="indStatus"></div>
@@ -438,6 +498,7 @@
           </div>
         </div>
       </div>
+      </details>
     </div>
 
     <!-- ---- terbitan & agenda ---- -->
@@ -573,6 +634,7 @@
 <script src="assets/admin.js"></script>
 <script src="assets/terbitan-awal.js"></script>
 <script src="assets/indikator-admin.js"></script>
+<script src="assets/pembaruan-admin.js"></script>
 <script src="assets/terbitan-admin.js"></script>
 <script src="assets/asisten-admin.js"></script>
 <script src="assets/sumber-otomatis.js"></script>
