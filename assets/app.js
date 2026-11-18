@@ -676,9 +676,21 @@ window.PST = (function () {
       return data;
     }).catch(function () { return data; });
   }
+  /* Yang terbaru menang (sama dengan assets/muat.js situs indikator): bila data.js
+     membawa meta.terbit yang lebih baru daripada tanggal isi server, berkas itulah
+     yang dipakai — sampai Ruang Pegawai menerbitkan versi yang lebih baru lagi. */
+  function berkasLebihBaru(A, diubahPada) {
+    var t = A && A.meta && A.meta.terbit; if (!t) return false;
+    var tb = new Date(t), ts = new Date(diubahPada || 0);
+    return !isNaN(tb) && (isNaN(ts) || tb > ts);
+  }
   function indikatorSiap() {
     if (janjiIndikator) return janjiIndikator;
-    janjiIndikator = muatIndikator().then(function (r) { return r && r.data ? lengkapiIndikator(r.data) : muatIndikatorAwal(); })
+    janjiIndikator = muatIndikator().then(function (r) {
+      if (!r || !r.data) return muatIndikatorAwal();
+      return muatIndikatorAwal().then(function (A) { return berkasLebihBaru(A, r.diubah_pada) ? A : lengkapiIndikator(r.data); })
+        .catch(function () { return lengkapiIndikator(r.data); });
+    })
       .catch(function () { return muatIndikatorAwal(); })
       .catch(function () { janjiIndikator = null; return null; });
     return janjiIndikator;
@@ -931,7 +943,7 @@ window.PST = (function () {
     tambahKonsultasiPetugas:tambahKonsultasiPetugas, ubahProfil:ubahProfil,
     tglWita:tglWita, tambahHari:tambahHari, hariKerja:hariKerja,
     muatIndikator:muatIndikator, simpanIndikator:simpanIndikator, riwayatIndikator:riwayatIndikator,
-    bacaRiwayatIndikator:bacaRiwayatIndikator, muatIndikatorAwal:muatIndikatorAwal, indikatorSiap:indikatorSiap,
+    bacaRiwayatIndikator:bacaRiwayatIndikator, muatIndikatorAwal:muatIndikatorAwal, indikatorSiap:indikatorSiap, berkasLebihBaru:berkasLebihBaru,
     bpsStatus:bpsStatus, aturPengaturan:aturPengaturan, bpsUjiKunci:bpsUjiKunci, bpsMuatVar:bpsMuatVar, daftarVarBps:daftarVarBps,
     bpsPratinjau:bpsPratinjau, daftarSumberApi:daftarSumberApi, simpanSumberApi:simpanSumberApi, hapusSumberApi:hapusSumberApi,
     bpsTarik:bpsTarik, logSinkron:logSinkron,

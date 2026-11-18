@@ -34,15 +34,16 @@
   window.addEventListener("beforeunload", function (e) { if (KOTOR) { e.preventDefault(); e.returnValue = ""; } });
 
   function kategoriId() { return ((KERJA && KERJA.kategori) || []).map(function (k) { return k.id; }).filter(function (k) { return k !== "semua"; }); }
+  function periodeId() { return [""].concat(Object.keys((KERJA && KERJA.periode) || {})); }
 
   /* ------------------------------------------------------- daftar bagian */
   var BAGIAN = [
     { grup: "Angka" },
-    { id: "indikator", nama: "Kartu indikator", jenis: "tabel", ket: "Kartu-kartu di bagian Ringkasan. Nilai ditulis dengan titik desimal (77.25). Kolom “hanya periode” diisi bila kartu hanya tampil pada satu triwulan.",
+    { id: "indikator", nama: "Kartu indikator", jenis: "tabel", ket: "Kartu-kartu di bagian Ringkasan. Nilai ditulis dengan titik desimal (77.25). Kolom “mulai periode” diisi bila kartu baru ada sejak booklet tertentu (tampil pada periode itu dan sesudahnya).",
       kolom: [["id", "ID", "text"], ["label", "Nama indikator", "text"], ["abbr", "Singkatan / periode", "text"], ["value", "Nilai", "number"],
               ["dec", "Desimal", "number"], ["unit", "Satuan", "text"], ["kat", "Kategori", "select", kategoriId], ["icon", "Ikon", "text"],
               ["accent", "Warna", "color"], ["note", "Catatan singkat", "textarea"], ["tag", "Label kecil", "text"],
-              ["tagType", "Jenis label", "select", ["", "good", "warn"]], ["hanya", "Hanya periode", "select", ["", "tw1", "tw2"]]] },
+              ["tagType", "Jenis label", "select", ["", "good", "warn"]], ["hanya", "Mulai periode", "select", periodeId]] },
     { id: "sorotan.ekonomi",   nama: "Sorotan ekonomi",   jenis: "tabel", ket: "Tiga kotak berwarna di bawah grafik PDRB.",
       kolom: [["judul", "Judul", "text"], ["nilai", "Angka besar", "text"], ["gaya", "Warna", "select", ["", "amber"]], ["ket", "Keterangan", "textarea"]] },
     { id: "sorotan.kemiskinan", nama: "Sorotan kemiskinan", jenis: "tabel", ket: "Tiga kotak berwarna di bagian Profil Kemiskinan.",
@@ -76,7 +77,7 @@
     { grup: "Teks & narasi" },
     { id: "teks.hero", nama: "Judul & pembuka", jenis: "formulir", ket: "Teks paling atas. **dua bintang** = huruf tebal (di judul menjadi warna oranye).",
       kolom: [["judul", "Judul utama", "text"], ["lede", "Kalimat pembuka", "textarea"], ["mini", "Empat angka di panel kanan (ID indikator, pisahkan koma)", "daftar"]] },
-    { id: "periode", nama: "Periode data", jenis: "peta", ket: "Dua tombol periode. Catatan tampil di bawah saringan indikator.",
+    { id: "periode", nama: "Periode data", jenis: "peta", ket: "Tombol periode di hero situs (periode terakhir yang terpilih saat halaman dibuka). Catatan tampil di bawah saringan indikator. Periode baru lebih mudah ditambahkan lewat Papan pembaruan → “Booklet terbaru & sumber”.",
       kolom: [["nama", "Nama", "text"], ["volume", "Volume", "text"], ["terbit", "Terbit", "text"], ["catatan", "Catatan", "textarea"]] },
     { id: "teks.pengantar", nama: "Pengantar tiap bagian", jenis: "formulir",
       kolom: [["ringkasan", "Ringkasan", "textarea"], ["ekonomi", "Ekonomi", "textarea"], ["kependudukan", "Kependudukan", "textarea"], ["manusia", "Pembangunan manusia", "textarea"],
@@ -107,6 +108,11 @@
       return;
     }
     var meta = (KERJA && KERJA.meta) || {};
+    if (INFO.sumber === "berkas") {
+      s.innerHTML = '<div class="msg msg--warn" style="margin:0"><b>Situs menampilkan berkas data.js</b> (terbit ' + esc(PST.tgl(INFO.diubah_pada, true)) + ') — lebih baru daripada versi server ' + esc(INFO.versi) +
+        (INFO.server && INFO.server.diubah_pada ? ' (' + esc(PST.tgl(INFO.server.diubah_pada, true)) + ')' : '') + '. Simpan &amp; terbitkan untuk menyamakan server.</div>';
+      return;
+    }
     s.innerHTML = '<div class="msg msg--info" style="margin:0"><b>Versi ' + esc(INFO.versi) + '</b> terbit' +
       (INFO.diubah_pada ? " · " + esc(PST.tgl(INFO.diubah_pada, true)) : "") +
       (INFO.nama_pengubah ? " · " + esc(INFO.nama_pengubah) : (INFO.catatan && /^Otomatis/.test(INFO.catatan) ? " · sistem" : "")) +
@@ -348,6 +354,18 @@
     bukaBagian(BAGIAN_AKTIF.id);
     tandaiKotor(sumber !== "server");
     if (!SUMBER_API.length && PST.daftarSumberApi) PST.daftarSumberApi().then(function (r) { tandaiOtomatis(r); }).catch(function () {});
+    if (window.PEMBARUAN) window.PEMBARUAN.segarkan(KERJA, INFO);          /* papan pembaruan ikut isi yang sedang disunting */
+  }
+
+  /* Dipakai Papan pembaruan (assets/pembaruan-admin.js): ubah isi kerja lewat fn(KERJA),
+     tandai belum disimpan, gambar ulang bagian yang terbuka, isi catatan perubahan. */
+  function terapkan(fn, catatan) {
+    if (!KERJA || typeof fn !== "function") return false;
+    fn(KERJA);
+    tandaiKotor(true);
+    if (BAGIAN_AKTIF) bukaBagian(BAGIAN_AKTIF.id);
+    if (catatan != null && el("indCatatan")) el("indCatatan").value = catatan;
+    return true;
   }
 
   function muat() {
@@ -359,22 +377,27 @@
            dari versi berkas yang lebih baru) dilengkapi dari berkas awal supaya bisa disunting */
         var perlu = !r.data.kecamatan || !r.data.banding;
         var lanjut = function () { pakai(r.data, "server"); PST.pesan("indMsg", "", ""); };
-        if (perlu) {
-          return PST.muatIndikatorAwal().then(function (A) {
+        var riwayat = function () {
+          PST.riwayatIndikator().then(function (rw) {
+            if (rw[0] && rw[0].versi === INFO.versi) { INFO.nama_pengubah = rw[0].nama_pengubah; INFO.catatan = rw[0].catatan; gambarStatus(); }
+          }).catch(function () {});
+        };
+        return PST.muatIndikatorAwal().catch(function () { return null; }).then(function (A) {
+          /* yang terbaru menang: data.js dengan meta.terbit lebih baru daripada isi server
+             sedang ditampilkan situs — muat ke penyunting supaya terbitan berikutnya memuatnya */
+          if (A && PST.berkasLebihBaru && PST.berkasLebihBaru(A, r.diubah_pada)) {
+            INFO = { versi: r.versi, diubah_pada: A.meta.terbit, sumber: "berkas", server: r }; gambarStatus();
+            pakai(A, "berkas");
+            PST.pesan("indMsg", "warn", "Berkas data.js di GitHub (terbit " + PST.tgl(A.meta.terbit, true) + ") lebih baru daripada isi server (versi " + r.versi + ", " + PST.tgl(r.diubah_pada, true) +
+              ") dan itulah yang sedang tayang di situs. Isi berkas sudah dimuat ke penyunting — tekan Simpan & terbitkan untuk menjadikannya versi server, atau lanjutkan memperbarui lewat Papan pembaruan.");
+            riwayat(); return;
+          }
+          if (perlu && A) {
             if (!r.data.kecamatan && A.kecamatan) r.data.kecamatan = klon(A.kecamatan);
             if (!r.data.banding && A.banding) r.data.banding = klon(A.banding);
-          }).catch(function () {}).then(function () {
-            lanjut();
-            PST.riwayatIndikator().then(function (rw) {
-              if (rw[0] && rw[0].versi === INFO.versi) { INFO.nama_pengubah = rw[0].nama_pengubah; INFO.catatan = rw[0].catatan; gambarStatus(); }
-            }).catch(function () {});
-          });
-        }
-        lanjut();
-        PST.riwayatIndikator().then(function (rw) {
-          if (rw[0] && rw[0].versi === INFO.versi) { INFO.nama_pengubah = rw[0].nama_pengubah; INFO.catatan = rw[0].catatan; gambarStatus(); }
-        }).catch(function () {});
-        return;
+          }
+          lanjut(); riwayat();
+        });
       }
       return PST.muatIndikatorAwal().then(function (awal) {
         pakai(awal, "awal");
@@ -383,21 +406,25 @@
     }).catch(function (e) { PST.pesan("indMsg", "err", "Gagal memuat: " + e.message); });
   }
 
+  /* Mengembalikan Promise<boolean>: true bila terbit, false bila ditolak pemeriksaan
+     atau gagal disimpan (pesannya sudah ditampilkan di #indMsg). */
   function simpan() {
     var galat = periksa(KERJA);
-    if (galat.length) { PST.pesan("indMsg", "err", "Belum bisa disimpan:\n• " + galat.join("\n• ")); return; }
+    if (galat.length) { PST.pesan("indMsg", "err", "Belum bisa disimpan:\n• " + galat.join("\n• ")); return Promise.resolve(false); }
     var catatan = el("indCatatan").value.trim();
     el("indSimpan").disabled = true;
     PST.pesan("indMsg", "info", "Menyimpan…");
-    PST.simpanIndikator(KERJA, catatan).then(function (r) {
+    return PST.simpanIndikator(KERJA, catatan).then(function (r) {
       ASLI = klon(KERJA);
-      INFO = Object.assign({}, INFO || {}, r, { catatan: catatan || null });
+      INFO = Object.assign({}, INFO || {}, r, { catatan: catatan || null, sumber: "server", server: null });
       PST.sesi().then(function (s) { INFO.nama_pengubah = s && s.profil ? s.profil.nama : null; gambarStatus(); });
       gambarStatus(); tandaiKotor(false);
       el("indCatatan").value = "";
       try { localStorage.removeItem("pintar.indikator.draf"); localStorage.removeItem("pintar.indikator.cache"); } catch (e) {}
       PST.pesan("indMsg", "ok", "Tersimpan sebagai versi " + r.versi + ". Situs indikator sudah menampilkan isi ini (muat ulang halamannya bila sedang terbuka).");
-    }).catch(function (e) { PST.pesan("indMsg", "err", "Gagal menyimpan: " + e.message); el("indSimpan").disabled = false; });
+      if (window.PEMBARUAN) window.PEMBARUAN.segarkan(KERJA, INFO);
+      return true;
+    }).catch(function (e) { PST.pesan("indMsg", "err", "Gagal menyimpan: " + e.message); el("indSimpan").disabled = false; return false; });
   }
 
   function pratinjau() {
@@ -487,5 +514,10 @@
     muat();
   }
 
-  window.INDIKATOR_ADMIN = { mulai: mulai, muatUlang: muatUlang, tandaiOtomatis: tandaiOtomatis };
+  window.INDIKATOR_ADMIN = {
+    mulai: mulai, muatUlang: muatUlang, tandaiOtomatis: tandaiOtomatis,
+    /* untuk Papan pembaruan */
+    kerja: function () { return KERJA; }, info: function () { return INFO; }, kotor: function () { return KOTOR; },
+    terapkan: terapkan, simpan: simpan, periksa: periksa
+  };
 })();
