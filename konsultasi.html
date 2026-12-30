@@ -23,12 +23,12 @@
 <meta name="apple-mobile-web-app-title" content="PINTAR Kukar">
 <meta name="mobile-web-app-capable" content="yes">
 <!-- Bingkai & tema bersama PINTAR Kukar: satu salinan di akar domain (repositori beranda) -->
-<script src="/assets/pintar.js?v=20261231" data-situs="konsultasi"></script>
+<script src="/assets/pintar.js?v=20261231b" data-situs="konsultasi"></script>
 <link rel="preload" href="/assets/huruf/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/huruf/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/pintar.css?v=20261231">
-<link rel="stylesheet" href="assets/theme.css?v=20261231">
-<link rel="stylesheet" href="assets/asisten.css?v=20261231">
+<link rel="stylesheet" href="/assets/pintar.css?v=20261231b">
+<link rel="stylesheet" href="assets/theme.css?v=20261231b">
+<link rel="stylesheet" href="assets/asisten.css?v=20261231b">
 <style>
 .langkah { display:flex; gap:12px; align-items:center; margin-bottom:14px; }
 .langkah__no { width:32px; height:32px; border-radius:50%; background:var(--biru); color:#fff; display:grid; place-items:center; font:800 15px/1 var(--f-disp); flex-shrink:0; }
@@ -69,11 +69,8 @@
     <div class="head__kicker">BPS Kabupaten Kutai Kartanegara · Pelayanan Statistik Terpadu</div>
     <h1>Konsultasi statistik daring</h1>
     <p>
-      Berbicara langsung dengan pegawai BPS lewat Zoom tanpa datang ke kantor. Gratis.
-      Ceritakan dulu kebutuhan Anda supaya kami menyiapkan narasumber yang tepat, lalu pilih
-      jadwal — paling cepat <b id="minHariTeks">besok</b>, hari kerja,
-      <span id="durasiTeks">30</span> menit per sesi, paling banyak dua topik.
-    </p>
+      Bicara langsung dengan pegawai BPS lewat Zoom, gratis. Tulis kebutuhan Anda, lalu pilih jadwal.
+      Paling cepat <b id="minHariTeks">besok</b>, hari kerja, <span id="durasiTeks">30</span> menit per sesi, paling banyak dua topik.</p>
   </header></div></section>
 <div class="wrap isi">
 
@@ -85,13 +82,13 @@
         <div class="langkah"><span class="langkah__no">1</span><h2>Ceritakan kebutuhan Anda</h2></div>
         <div class="field">
           <label class="fl" for="kKebutuhan">Apa yang ingin dikonsultasikan</label>
-          <textarea id="kKebutuhan" required placeholder="Misal: saya menyusun RPJMD dan perlu memahami indikator kemiskinan, IPM, dan PDRB Kukar — mana yang tersedia per kecamatan, dan bagaimana membacanya"></textarea>
-          <div class="field__hint">Semakin jelas, semakin tepat narasumber yang kami siapkan.</div>
+          <textarea id="kKebutuhan" required placeholder="Contoh: saya menyusun RPJMD dan perlu memahami angka kemiskinan, IPM, dan PDRB Kukar"></textarea>
+          <div class="field__hint">Tulis data yang dimaksud dan untuk keperluan apa.</div>
         </div>
         <div id="cocokKat"></div>
-        <div class="field" style="margin-top:12px"><span class="fl" id="kTopikLabel">Topik — pilih paling banyak dua</span>
+        <div class="field" style="margin-top:12px"><span class="fl" id="kTopikLabel">Topik, pilih paling banyak dua</span>
           <div class="topik" id="kTopik" role="group" aria-labelledby="kTopikLabel"></div>
-          <div class="field__hint" id="kTopikHint">Satu sesi 30 menit cukup untuk satu–dua topik; kalau lebih, ajukan sesi lain setelah yang ini selesai.</div></div>
+          <div class="field__hint" id="kTopikHint">Untuk topik lain, ajukan sesi berikutnya setelah sesi ini selesai.</div></div>
         <div class="field"><label class="fl" for="kGuna">Pemanfaatan</label><select id="kGuna"></select></div>
       </div>
 
@@ -128,7 +125,7 @@
     <div class="grid grid--3" style="font-size:13.5px;color:var(--ink-2);line-height:1.6">
       <div><b style="color:var(--ink)">Setelah mengajukan</b><br>Petugas menetapkan narasumber dan mengirim tautan Zoom paling lambat sehari sebelum jadwal. Pantau lewat kode KON di halaman <a class="lnk" href="sahabat.html">Sahabat Data</a>.</div>
       <div><b style="color:var(--ink)">Kalau jadwal berubah</b><br>Petugas akan menghubungi nomor HP Anda. Satu nomor hanya bisa memegang satu permintaan aktif.</div>
-      <div><b style="color:var(--ink)">Yang tidak dilayani lewat konsultasi</b><br>Permintaan data mikro dan data individu — itu punya jalurnya sendiri. Konsultasi untuk memahami data, metodologi, dan cara memperolehnya.</div>
+      <div><b style="color:var(--ink)">Yang tidak dilayani lewat konsultasi</b><br>Permintaan data mikro dan data individu. Data mikro diajukan lewat Silastik.</div>
     </div>
   </section>
 
@@ -137,16 +134,16 @@
 <footer class="kaki"></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" crossorigin="anonymous"></script>
-<script src="assets/config.js?v=20261231"></script>
-<script src="assets/katalog.js?v=20261231"></script>
-<script src="assets/cari.js?v=20261231"></script>
-<script src="assets/pengetahuan.js?v=20261231"></script>
-<script src="assets/descan-tahu.js?v=20261231"></script>
-<script src="assets/glosarium.js?v=20261231"></script>
-<script src="assets/terbitan-awal.js?v=20261231"></script>
-<script src="assets/paham.js?v=20261231"></script>
-<script src="assets/app.js?v=20261231"></script>
-<script src="assets/konsultasi.js?v=20261231"></script>
-<script src="assets/chat.js?v=20261231"></script>
+<script src="assets/config.js?v=20261231b"></script>
+<script src="assets/katalog.js?v=20261231b"></script>
+<script src="assets/cari.js?v=20261231b"></script>
+<script src="assets/pengetahuan.js?v=20261231b"></script>
+<script src="assets/descan-tahu.js?v=20261231b"></script>
+<script src="assets/glosarium.js?v=20261231b"></script>
+<script src="assets/terbitan-awal.js?v=20261231b"></script>
+<script src="assets/paham.js?v=20261231b"></script>
+<script src="assets/app.js?v=20261231b"></script>
+<script src="assets/konsultasi.js?v=20261231b"></script>
+<script src="assets/chat.js?v=20261231b"></script>
 </body>
 </html>

@@ -11,12 +11,12 @@
 <meta name="apple-mobile-web-app-title" content="PINTAR Kukar">
 <meta name="mobile-web-app-capable" content="yes">
 <!-- Bingkai & tema bersama PINTAR Kukar: satu salinan di akar domain (repositori beranda) -->
-<script src="/assets/pintar.js?v=20261231" data-situs="pegawai"></script>
+<script src="/assets/pintar.js?v=20261231b" data-situs="pegawai"></script>
 <link rel="preload" href="/assets/huruf/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/huruf/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/pintar.css?v=20261231">
-<link rel="stylesheet" href="assets/theme.css?v=20261231">
-<link rel="stylesheet" href="assets/asisten.css?v=20261231">
+<link rel="stylesheet" href="/assets/pintar.css?v=20261231b">
+<link rel="stylesheet" href="assets/theme.css?v=20261231b">
+<link rel="stylesheet" href="assets/asisten.css?v=20261231b">
 <style>
 /* tab menempel di bawah bilah supaya pindah tab tidak perlu menggulir balik ke atas */
 .tabs { position:sticky; top:var(--atas); z-index:20; display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; margin:-36px calc(-1 * var(--tepi)) 26px; padding:0 calc(var(--tepi) - 10px); background:var(--bg); border-bottom:1px solid var(--line-2); }
@@ -274,7 +274,7 @@
             <div class="field">
               <label class="fl" for="cKebutuhan">Apa yang diminta</label>
               <textarea id="cKebutuhan" required placeholder="Tulis apa adanya, misal: minta jumlah penduduk miskin per kecamatan tahun 2024 untuk skripsi"></textarea>
-              <div class="field__hint">Ketik di sini — katalog akan menampilkan ragam data yang cocok beserta status dan tautannya.</div>
+              <div class="field__hint">Ketik di sini. Katalog akan menampilkan ragam data yang cocok beserta status dan tautannya.</div>
             </div>
             <div id="cocokan"></div>
             <div class="field" style="margin-top:14px">
@@ -408,7 +408,7 @@
         <div class="pb-kepala">
           <div>
             <h3>Papan pembaruan</h3>
-            <p class="pb-ket">Tiap blok data dibandingkan dengan jadwal rilis BPS. Pilih blok yang mau diperbarui — hanya angka yang berubah yang ditanyakan,
+            <p class="pb-ket">Tiap blok data dibandingkan dengan jadwal rilis BPS. Pilih blok yang mau diperbarui. Hanya angka yang berubah yang ditanyakan,
               label dan draf narasi disusun otomatis dari angkanya, lalu satu tombol untuk menerbitkan.</p>
           </div>
         </div>
@@ -417,7 +417,7 @@
       </div>
 
       <details class="pb-lengkap">
-        <summary>Penyunting lengkap — semua bagian situs (angka, grafik, teks, kartogram, kecamatan)</summary>
+        <summary>Penyunting lengkap: semua bagian situs (angka, grafik, teks, kartogram, kecamatan)</summary>
       <div class="ind-wrap">
         <aside class="card" style="padding:14px 14px 10px">
           <div id="indStatus"></div>
@@ -510,7 +510,7 @@
     <div class="panel" id="pTerbitan" hidden>
       <h2 class="sec">Terbit baru &amp; agenda rilis</h2>
       <p class="sec__note">Daftar ini tampil di <a class="lnk" href="/" target="_blank" rel="noopener">beranda PINTAR Kukar</a> (“Yang baru dari BPS Kukar”). Baris berlabel <b>API</b> ditarik otomatis
-        dari Web API BPS tiap malam (bila kunci API terpasang) — boleh disembunyikan atau diberi ringkasan, tidak bisa diubah judulnya. Baris manual dan agenda rilis mendatang diisi di sini.</p>
+        dari Web API BPS tiap malam (bila kunci API terpasang), boleh disembunyikan atau diberi ringkasan, tidak bisa diubah judulnya. Baris manual dan agenda rilis mendatang diisi di sini.</p>
       <div class="grid grid--2" style="align-items:start">
         <div class="card">
           <div class="card__title" id="tbJudulForm">Tambah terbitan / agenda</div>
@@ -571,8 +571,8 @@
     <div class="panel" id="pAsisten" hidden>
       <h2 class="sec">Pertanyaan ke asisten PST</h2>
       <p class="sec__note">Setiap pertanyaan pengunjung ke asisten dicatat <b>tanpa identitas</b> (nomor HP, kode tiket, dan surel disamarkan) beserta jenis jawabannya dan nilai 👍/👎.
-        Dari sini terlihat apa yang belum bisa dijawab — tambahkan jawabannya di <span class="kode">assets/pengetahuan.js</span>, sinonimnya di <span class="kode">assets/paham.js</span> (kamus <i>AWAM</i>) atau
-        <span class="kode">assets/cari.js</span> (<i>ALIAS</i>), atau angkanya di tab Indikator — lalu tandai <b>ditangani</b>.</p>
+        Dari sini terlihat apa yang belum bisa dijawab. Tambahkan jawabannya di <span class="kode">assets/pengetahuan.js</span>, sinonimnya di <span class="kode">assets/paham.js</span> (kamus <i>AWAM</i>) atau
+        <span class="kode">assets/cari.js</span> (<i>ALIAS</i>), atau angkanya di tab Indikator, lalu tandai <b>ditangani</b>.</p>
       <div class="summary summary--5" id="asRingkas"></div>
       <div class="card" style="margin-top:14px">
         <div class="card__title" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">Pertanyaan
@@ -623,28 +623,28 @@
 
 <footer class="kaki">
   <div class="wrap kaki__catatan">
-    <p><b>Kerahasiaan</b> &mdash; Halaman ini memuat nama dan kontak orang. Jangan dibagikan ke luar kantor.
+    <p><b>Kerahasiaan.</b> Halaman ini memuat nama dan kontak orang. Jangan dibagikan ke luar kantor.
       Keterangan yang dapat mengidentifikasi responden survei tetap dilindungi Pasal 21 dan 24 Undang-Undang Nomor 16 Tahun 1997.</p>
-    <p><b>Klasifikasi isian</b> &mdash; Mengikuti Blok I kuesioner Survei Kebutuhan Data (VKD25) agar rekap PST sebanding dengan hasil SKD BPS pusat.</p>
+    <p><b>Klasifikasi isian.</b> Mengikuti Blok I kuesioner Survei Kebutuhan Data (VKD25) agar rekap PST sebanding dengan hasil SKD BPS pusat.</p>
   </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" crossorigin="anonymous"></script>
-<script src="assets/config.js?v=20261231"></script>
-<script src="assets/katalog.js?v=20261231"></script>
-<script src="assets/cari.js?v=20261231"></script>
-<script src="assets/pengetahuan.js?v=20261231"></script>
-<script src="assets/descan-tahu.js?v=20261231"></script>
-<script src="assets/glosarium.js?v=20261231"></script>
-<script src="assets/paham.js?v=20261231"></script>
-<script src="assets/app.js?v=20261231"></script>
-<script src="assets/admin.js?v=20261231"></script>
-<script src="assets/terbitan-awal.js?v=20261231"></script>
-<script src="assets/indikator-admin.js?v=20261231"></script>
-<script src="assets/pembaruan-admin.js?v=20261231"></script>
-<script src="assets/terbitan-admin.js?v=20261231"></script>
-<script src="assets/asisten-admin.js?v=20261231"></script>
-<script src="assets/sumber-otomatis.js?v=20261231"></script>
-<script src="assets/chat.js?v=20261231"></script>
+<script src="assets/config.js?v=20261231b"></script>
+<script src="assets/katalog.js?v=20261231b"></script>
+<script src="assets/cari.js?v=20261231b"></script>
+<script src="assets/pengetahuan.js?v=20261231b"></script>
+<script src="assets/descan-tahu.js?v=20261231b"></script>
+<script src="assets/glosarium.js?v=20261231b"></script>
+<script src="assets/paham.js?v=20261231b"></script>
+<script src="assets/app.js?v=20261231b"></script>
+<script src="assets/admin.js?v=20261231b"></script>
+<script src="assets/terbitan-awal.js?v=20261231b"></script>
+<script src="assets/indikator-admin.js?v=20261231b"></script>
+<script src="assets/pembaruan-admin.js?v=20261231b"></script>
+<script src="assets/terbitan-admin.js?v=20261231b"></script>
+<script src="assets/asisten-admin.js?v=20261231b"></script>
+<script src="assets/sumber-otomatis.js?v=20261231b"></script>
+<script src="assets/chat.js?v=20261231b"></script>
 </body>
 </html>

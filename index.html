@@ -13,7 +13,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Katalog Data & Layanan PST · PINTAR Kukar">
-<meta name="twitter:description" content="Cari dulu apa yang tersedia di BPS Kutai Kartanegara — unduh, minta data, atau konsultasi lewat Zoom.">
+<meta name="twitter:description" content="Cari data yang tersedia di BPS Kutai Kartanegara, unduh, minta data, atau konsultasi lewat Zoom.">
 <meta name="twitter:image" content="https://pintar.datakukar.com/katalog-data-bpskukar/assets/og-katalog.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%231D5FAD'/><path d='M22 82V46a28 28 0 0 1 56 0v36M40 82V60a10 10 0 0 1 20 0v22M14 82h72' fill='none' stroke='white' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -23,12 +23,12 @@
 <title>Katalog Data & Layanan PST · PINTAR Kukar</title>
 
 <!-- Bingkai & tema bersama PINTAR Kukar: satu salinan di akar domain (repositori beranda) -->
-<script src="/assets/pintar.js?v=20261231" data-situs="katalog"></script>
+<script src="/assets/pintar.js?v=20261231b" data-situs="katalog"></script>
 <link rel="preload" href="/assets/huruf/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/huruf/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/pintar.css?v=20261231">
-<link rel="stylesheet" href="assets/theme.css?v=20261231">
-<link rel="stylesheet" href="assets/asisten.css?v=20261231">
+<link rel="stylesheet" href="/assets/pintar.css?v=20261231b">
+<link rel="stylesheet" href="assets/theme.css?v=20261231b">
+<link rel="stylesheet" href="assets/asisten.css?v=20261231b">
 
 <style>
 /* saringan: dua baris tipis yang menempel di bawah bilah; topik digulir ke samping */
@@ -101,12 +101,11 @@ h2.katalog-kepala { margin-top:56px; }
   <div class="hero__in hero__grid">
     <div>
       <p class="kicker">BPS Kabupaten Kutai Kartanegara · Pelayanan Statistik Terpadu</p>
-      <h1>Cari dulu di sini sebelum meminta data</h1>
-      <p class="lede">Katalog ragam data yang dapat diperoleh dari BPS Kabupaten Kutai Kartanegara — lengkap dengan
-        level wilayah terendah, cara memperolehnya, dan tautan langsung ke publikasi atau tabelnya.</p>
+      <h1>Katalog Data BPS Kutai Kartanegara</h1>
+      <p class="lede">Daftar data yang bisa diperoleh dari BPS Kabupaten Kutai Kartanegara. Setiap data dilengkapi tingkat wilayah, periode, cara mendapatkannya, dan tautan ke publikasi atau tabelnya.</p>
       <div class="pcari">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-        <input type="search" id="q" placeholder="Cari ragam data — misal: kemiskinan, PDRB, upah" aria-label="Cari ragam data">
+        <input type="search" id="q" placeholder="Cari data, misalnya kemiskinan, PDRB, atau upah" aria-label="Cari ragam data">
       </div>
       <div class="pcontoh">Sering dicari:
         <button type="button" data-cari="penduduk miskin">penduduk miskin</button>
@@ -118,7 +117,7 @@ h2.katalog-kepala { margin-top:56px; }
     </div>
     <aside class="hpanel" aria-label="Isi katalog">
       <p class="hpanel__j">Isi katalog</p>
-      <p class="hpanel__k">Setiap ragam data ditandai cara memperolehnya.</p>
+      <p class="hpanel__k" id="katTgl">Diperbarui 31 Desember 2026</p>
       <div class="mini-grid">
         <div class="mini"><div class="mini__value" id="nTotal">89</div><div class="mini__label">ragam data terdaftar</div></div>
         <div class="mini"><div class="mini__value ada" id="nAda">58</div><div class="mini__label">bisa diunduh langsung</div></div>
@@ -133,11 +132,11 @@ h2.katalog-kepala { margin-top:56px; }
 
   <section>
     <h2 class="sec">Layanan PST</h2>
-    <p class="sec__note">Seluruh layanan konsultasi dan perpustakaan gratis. Pilih yang Anda butuhkan.</p>
+    <p class="sec__note">Konsultasi dan perpustakaan gratis.</p>
     <div class="layanan">
       <a href="konsultasi.html">
         <div class="layanan__ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3z"/></svg></div>
-        <b>Konsultasi daring</b><span>Bicara dengan pegawai BPS lewat Zoom. Pilih jadwal sendiri, paling cepat untuk besok.</span>
+        <b>Konsultasi daring</b><span>Bicara dengan pegawai BPS lewat Zoom. Jadwal dipilih sendiri, paling cepat besok.</span>
       </a>
       <a href="sahabat.html">
         <div class="layanan__ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><rect x="3" y="4" width="18" height="16" rx="2"/></svg></div>
@@ -145,11 +144,11 @@ h2.katalog-kepala { margin-top:56px; }
       </a>
       <a href="#tanya" onclick="var b=document.getElementById('cbBuka');if(b){b.click();return false;}">
         <div class="layanan__ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.2A8 8 0 1 1 21 12z"/></svg></div>
-        <b>Tanya asisten PST</b><span>Jawaban cepat dari katalog dan jawaban baku — apakah data ada, cara memintanya, jam layanan.</span>
+        <b>Tanya asisten PST</b><span>Tanyakan apakah suatu data ada, cara memintanya, atau jam layanan.</span>
       </a>
       <a href="/indikator-strategis-bpskukar/" id="kartuIndikator">
         <div class="layanan__ikon oranye"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-6"/></svg></div>
-        <b>Indikator strategis</b><span>Angka-angka kunci Kukar: penduduk, PDRB, IPM, kemiskinan — dashboard interaktif dari booklet BPS.</span>
+        <b>Indikator strategis</b><span>Angka penduduk, PDRB, IPM, dan kemiskinan Kukar dari booklet dan rilis BPS.</span>
       </a>
     </div>
   </section>
@@ -170,13 +169,12 @@ h2.katalog-kepala { margin-top:56px; }
   </div>
 
   <main id="list"></main>
-  <div class="empty" id="empty" hidden>Tidak ada ragam data yang cocok dengan pencarian atau saringan tersebut.</div>
+  <div class="empty" id="empty" hidden>Tidak ada data yang cocok. Coba kata lain atau hapus saringannya.</div>
 
-  <section class="legend">
+  <section class="legend" id="kecamatan">
     <h2>Kecamatan Dalam Angka</h2>
     <p class="sec__note">
-      Satu-satunya publikasi rutin yang turun sampai level desa dan kelurahan. Bila sahabat data
-      meminta angka per desa, mulailah dari sini — pilih kecamatannya.
+      Publikasi tahunan yang memuat angka per desa dan kelurahan. Pilih kecamatannya untuk membuka edisi 2026.
     </p>
     <div class="kecgrid" id="kecgrid"></div>
   </section>
@@ -185,15 +183,15 @@ h2.katalog-kepala { margin-top:56px; }
     <h2>Keterangan status</h2>
     <div class="legend__grid">
       <div class="legend__item"><span class="pill ada">Unduh di web</span>
-        <div>Sudah terbit dan dapat diunduh sendiri dari laman BPS. Buka tautan pada baris tersebut.</div></div>
+        <div>Sudah terbit dan bisa diunduh sendiri dari laman BPS lewat tautan di baris tersebut.</div></div>
       <div class="legend__item"><span class="pill mohon">Permintaan resmi</span>
-        <div>Ada, tetapi belum berbentuk siap unduh. Ajukan lewat Pelayanan Statistik Terpadu.</div></div>
+        <div>Datanya ada, tetapi belum bisa diunduh. Ajukan lewat Pelayanan Statistik Terpadu.</div></div>
       <div class="legend__item"><span class="pill prov">Level provinsi</span>
-        <div>Tidak dihasilkan untuk kabupaten, tetapi tersedia di tingkat provinsi atau nasional.</div></div>
+        <div>Tidak ada untuk kabupaten, tetapi tersedia di tingkat provinsi atau nasional.</div></div>
       <div class="legend__item"><span class="pill tidak">Tidak tersedia</span>
-        <div>Tidak dikumpulkan sampai level tersebut, atau dilindungi Undang-Undang Nomor 16 Tahun 1997.</div></div>
+        <div>Tidak dikumpulkan sampai tingkat tersebut, atau dirahasiakan menurut UU Nomor 16 Tahun 1997.</div></div>
       <div class="legend__item"><span class="pill lain">Data sektoral</span>
-        <div>Dihimpun perangkat daerah. BPS menayangkan ulang, tetapi sumber resminya di dinas terkait.</div></div>
+        <div>Dikumpulkan dinas atau instansi lain. BPS hanya memuat ulang.</div></div>
     </div>
   </section>
 
@@ -201,32 +199,28 @@ h2.katalog-kepala { margin-top:56px; }
 
 <footer class="kaki">
   <div class="wrap kaki__catatan">
-    <p><b>Catatan level wilayah</b> &mdash; Level terendah menunjukkan sampai satuan wilayah mana angka masih
-      layak disajikan. Survei berbasis sampel seperti Susenas dan Sakernas dirancang mewakili tingkat
-      kabupaten, sehingga angkanya tidak dapat diturunkan ke kecamatan atau desa meskipun respondennya
-      tersebar di sana.</p>
-    <p><b>Tautan tabel</b> &mdash; Tautan bertanda “Tabel:” menuju tabel statistik di laman BPS Kukar (diperiksa satu per satu, September 2026);
-      “Tabel Kaltim:” menuju tabel BPS Provinsi Kalimantan Timur yang memuat angka menurut kabupaten/kota. Tabel lain dapat disusun sendiri lewat
-      <a href="https://kukarkab.bps.go.id/id/query-builder">Tabel Dinamis</a> di laman BPS Kukar.</p>
-    <p><b>Sumber penyusunan</b> &mdash; Publikasi dan tabel statistik pada
+    <p><b>Tingkat wilayah.</b> Kolom ini menunjukkan data tersedia sampai kabupaten, kecamatan, atau desa.
+      Survei seperti Susenas dan Sakernas hanya mewakili tingkat kabupaten.</p>
+    <p><b>Tautan.</b> “Tabel” menuju tabel di laman BPS Kukar, “Tabel Kaltim” menuju tabel BPS Provinsi Kalimantan Timur.
+      Tabel lain bisa disusun sendiri lewat <a href="https://kukarkab.bps.go.id/id/query-builder">Tabel Dinamis</a>.</p>
+    <p><b>Sumber.</b> Publikasi dan tabel statistik di
       <a href="https://kukarkab.bps.go.id">kukarkab.bps.go.id</a>,
       <a href="https://pst.bps.go.id">Standar Pelayanan Statistik Terpadu BPS</a>, serta ragam keluaran baku
       Susenas, Sakernas, Podes, Sensus Penduduk 2020, Sensus Pertanian 2023, dan penghitungan PDRB.</p>
-    <p><b>Status halaman</b> &mdash; Alat bantu internal PST, bukan publikasi resmi Badan Pusat Statistik.
-      Untuk keperluan resmi gunakan publikasi asli dari laman BPS.</p>
+    <p>Halaman ini alat bantu layanan PST. Untuk keperluan resmi, gunakan publikasi asli dari laman BPS.</p>
   </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" crossorigin="anonymous"></script>
-<script src="assets/config.js?v=20261231"></script>
-<script src="assets/katalog.js?v=20261231"></script>
-<script src="assets/cari.js?v=20261231"></script>
-<script src="assets/pengetahuan.js?v=20261231"></script>
-<script src="assets/descan-tahu.js?v=20261231"></script>
-<script src="assets/glosarium.js?v=20261231"></script>
-<script src="assets/terbitan-awal.js?v=20261231"></script>
-<script src="assets/paham.js?v=20261231"></script>
-<script src="assets/app.js?v=20261231"></script>
+<script src="assets/config.js?v=20261231b"></script>
+<script src="assets/katalog.js?v=20261231b"></script>
+<script src="assets/cari.js?v=20261231b"></script>
+<script src="assets/pengetahuan.js?v=20261231b"></script>
+<script src="assets/descan-tahu.js?v=20261231b"></script>
+<script src="assets/glosarium.js?v=20261231b"></script>
+<script src="assets/terbitan-awal.js?v=20261231b"></script>
+<script src="assets/paham.js?v=20261231b"></script>
+<script src="assets/app.js?v=20261231b"></script>
 <script>
 (function () {
   "use strict";
@@ -370,6 +364,7 @@ h2.katalog-kepala { margin-top:56px; }
   var h = { ada:0, mohon:0, tidak:0, lain:0, prov:0 };
   DATA.forEach(function (d) { h[d.st]++; });
   document.getElementById("nTotal").textContent = DATA.length;
+  if (window.KATALOG.DIPERBARUI) document.getElementById("katTgl").textContent = "Diperbarui " + new Date(window.KATALOG.DIPERBARUI + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
   document.getElementById("nAda").textContent = h.ada;
   document.getElementById("nMohon").textContent = h.mohon;
   document.getElementById("nTidak").textContent = h.tidak + h.prov;
@@ -388,6 +383,6 @@ h2.katalog-kepala { margin-top:56px; }
   }
 })();
 </script>
-<script src="assets/chat.js?v=20261231"></script>
+<script src="assets/chat.js?v=20261231b"></script>
 </body>
 </html>

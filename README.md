@@ -275,3 +275,17 @@ berkas — satu tempat untuk semua tautan). Untuk menandai baris yang belum past
 ## Lisensi
 
 Kode sumber: MIT. Data statistik tetap milik dan bersumber dari Badan Pusat Statistik.
+
+## Memperbarui isi katalog
+
+1. Buka `assets/katalog.js`. Periode (`pd`), keterangan (`d`), dan tautan (`ln`) ada di tiap baris; alamat ditulis sekali di daftar `P`.
+2. Nama ragam data (`n`) jangan diubah, karena dipakai untuk menautkan buku tamu.
+3. Daftar "Terbit baru" di beranda diambil dari `assets/terbitan-awal.js`, digabung dengan isi Ruang Pegawai.
+4. Ganti `DIPERBARUI` di akhir `katalog.js`, lalu naikkan `?v=` di semua halaman dan `V` di `sw.js` (repositori beranda).
+
+## Gaya bahasa
+
+- Tulis untuk pengunjung. Arahan untuk petugas ditaruh di Ruang Pegawai.
+- Kalimat pendek, satu maksud. Pakai titik atau koma; hindari tanda pisah panjang.
+- Hindari semboyan, judul berupa pertanyaan, dan pola "bukan A, melainkan B".
+- Sebut angka, tahun, dan sumbernya. Jangan menulis penilaian yang tidak ada sumbernya.
