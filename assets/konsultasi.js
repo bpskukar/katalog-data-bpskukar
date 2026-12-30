@@ -48,7 +48,7 @@
       el("cocokKat").innerHTML = hasil.length
         ? '<div class="cocok"><b>Sebagian mungkin sudah bisa diunduh sekarang:</b>' + hasil.map(function (d) {
             return '<div class="b">' + esc(d.n) + ' <span style="font-family:var(--f-mono);font-size:10.5px;color:var(--ink-3)">' + esc(d.lv) + " · " + esc(d.pd) + "</span>" +
-              ((d.ln || []).slice(0, 1).map(function (x) { return ' — <a href="' + esc(x.u) + '" target="_blank" rel="noopener">' + esc(x.l) + "</a>"; }).join("")) + "</div>";
+              ((d.ln || []).slice(0, 1).map(function (x) { return ': <a href="' + esc(x.u) + '" target="_blank" rel="noopener">' + esc(x.l) + "</a>"; }).join("")) + "</div>";
           }).join("") + '<div style="font-size:12px;color:var(--ink-3);margin-top:6px">Tetap boleh berkonsultasi untuk memahami cara membacanya.</div></div>'
         : "";
     }, 250);

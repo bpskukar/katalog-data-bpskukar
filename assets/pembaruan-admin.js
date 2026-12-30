@@ -61,7 +61,7 @@
       if (!isNaN(yc)) return { teks: yc + " (dari catatan kependudukan)", urut: yc };
     }
     var yi = tahunDari(last(D.ipm && D.ipm.label));
-    if (!isNaN(yi)) return { teks: yi + " (perkiraan — tahun belum tercatat)", urut: yi };
+    if (!isNaN(yi)) return { teks: yi + " (perkiraan, tahun belum tercatat)", urut: yi };
     return { teks: "tahun tidak tercatat", urut: 0 };
   }
   function in_(id, lbl, nilaiLama, opsi) {
@@ -182,7 +182,7 @@
           in_("adhk", "PDRB ADHK (miliar Rp)", fmt(last(s.adhk), 2), { angka: 1 }) +
           in_("lpe", "Pertumbuhan y-on-y (%)", fmt(last(s.lpe), 2), { angka: 1 }) +
           in_("qtq", "Pertumbuhan q-to-q (%)", null, { angka: 1, ket: "Isi bila ada di BRS; boleh kosong." }) +
-          in_("sektor", "Sektor tumbuh tercepat", (so[1] && so[1].ket || "").split(" — ")[0], { ph: "mis. Penyediaan Makanan dan Minuman" }) +
+          in_("sektor", "Sektor tumbuh tercepat", (/tercepat/i.test(so[1] && so[1].judul || "") ? so[1].ket || "" : "").split(/ — |: /)[0].replace(/^Sektor\s+/i, ""), { ph: "mis. Penyediaan Makanan dan Minuman" }) +
           in_("sektorPct", "Pertumbuhan sektor itu (%)", so[1] && so[1].nilai, { angka: 1 }) +
           in_("kontribusi", "Kontribusi terhadap PDRB Kaltim (%)", so[2] && so[2].nilai, { angka: 1 }) +
           "</div>";
@@ -199,8 +199,8 @@
         var qtq = angka(v.qtq);
         D.sorotan = D.sorotan || {}; D.sorotan.ekonomi = D.sorotan.ekonomi || [{}, {}, {}];
         D.sorotan.ekonomi[0] = { judul: "Pertumbuhan Ekonomi Triwulan " + ROMAWI[t.q - 1] + "-" + t.y + " (y-on-y)", nilai: fmt(lpe, 2) + "%", gaya: lpe < 0 ? "amber" : "",
-          ket: "Tumbuh " + fmt(lpe, 2) + "% dibanding " + lalu + (isNaN(qtq) ? "." : (qtq >= 0 ? ", dan tumbuh " : ", namun terkontraksi ") + fmt(Math.abs(qtq), 2) + "% dibanding " + prevT + " (q-to-q).") };
-        if (v.sektor) D.sorotan.ekonomi[1] = { judul: "Sektor tumbuh tercepat, " + twT, nilai: isNaN(angka(v.sektorPct)) ? "" : fmt(angka(v.sektorPct), 2) + "%", gaya: "", ket: "Sektor " + v.sektor.replace(/^sektor\s+/i, "") + " — " + ((D.sorotan.ekonomi[1] && D.sorotan.ekonomi[1].ket || "").split(" — ")[1] || "penyumbang pertumbuhan tercepat pada triwulan ini.") };
+          ket: "Dibanding " + lalu + "." + (isNaN(qtq) ? "" : " Terhadap " + prevT + " (q-to-q) " + (qtq >= 0 ? "tumbuh " : "turun ") + fmt(Math.abs(qtq), 2) + "%.") };
+        if (v.sektor) D.sorotan.ekonomi[1] = { judul: "Sektor tumbuh tercepat, " + twT, nilai: isNaN(angka(v.sektorPct)) ? "" : fmt(angka(v.sektorPct), 2) + "%", gaya: "", ket: "Sektor " + v.sektor.replace(/^sektor\s+/i, "") + ": pertumbuhan tertinggi pada triwulan ini." };
         if (!isNaN(angka(v.kontribusi))) D.sorotan.ekonomi[2] = { judul: "Kontribusi terhadap PDRB Kaltim", nilai: fmt(angka(v.kontribusi), 2) + "%", gaya: "", ket: "PDRB ADHB Kukar " + twT + " sebesar Rp" + fmt(adhb, 0) + " miliar dari total 10 kabupaten/kota di Kaltim." };
         return twT;
       },
@@ -238,10 +238,10 @@
         var s = D.pdrbTahun, n = s.label.length, y = tahunDari(s.label[n - 1]), yl = tahunDari(s.label[n - 2]);
         var kap = ind("pdrb-kapita"), rata = s.lpe.reduce(function (a, b) { return a + b; }, 0) / n;
         return [
-          { target: narasiTarget("ekonomi", /harga berlaku|adhb/i), judul: "PDRB Harga Berlaku — Rp" + fmt(s.adhb[n - 1], 2) + " miliar", uraian: "Nilai total barang dan jasa yang dihasilkan Kukar pada " + y + " secara nominal mencapai Rp" + fmt(s.adhb[n - 1], 2) + " miliar, " + arah(s.adhb[n - 2], s.adhb[n - 1], 2).replace(" poin", " miliar") + " dibanding " + yl + ". Skala ekonomi daerah ini masih ditopang sektor-sektor unggulan seperti pertambangan dan energi." },
-          { target: narasiTarget("ekonomi", /harga konstan|adhk/i), judul: "PDRB Harga Konstan — Rp" + fmt(s.adhk[n - 1], 2) + " miliar", uraian: "Tanpa pengaruh perubahan harga, nilai riil ekonomi Kukar " + y + " sebesar Rp" + fmt(s.adhk[n - 1], 2) + " miliar — " + arah(s.adhk[n - 2], s.adhk[n - 1], 2).replace(" poin", " miliar") + " dari " + yl + "." },
-          { target: narasiTarget("ekonomi", /pertumbuhan ekonomi|lpe/i), judul: "Laju Pertumbuhan Ekonomi — " + fmt(s.lpe[n - 1], 2) + "%", uraian: "Ekonomi Kukar " + (s.lpe[n - 1] < 0 ? "terkontraksi " : "tumbuh ") + fmt(Math.abs(s.lpe[n - 1]), 2) + "% pada " + y + ", " + (s.lpe[n - 1] >= s.lpe[n - 2] ? "menguat" : "melambat") + " dibanding " + fmt(s.lpe[n - 2], 2) + "% pada " + yl + ". Rata-rata " + n + " tahun terakhir " + fmt(rata, 2) + "% per tahun — laju yang moderat, sehingga diversifikasi ekonomi di luar sektor ekstraktif tetap diperlukan." },
-          kap ? { target: narasiTarget("ekonomi", /per kapita/i), judul: "PDRB Per Kapita — Rp" + fmt(kap.value, 2) + " juta", uraian: "Rata-rata output ekonomi per penduduk pada " + y + " sebesar Rp" + fmt(kap.value, 2) + " juta per tahun. Angka ini bukan pendapatan per orang: sebagian besar PDRB disumbang sektor ekstraktif yang nilai tambahnya tidak seluruhnya dinikmati penduduk." } : null
+          { target: narasiTarget("ekonomi", /harga berlaku|adhb/i), judul: "PDRB Harga Berlaku: Rp" + fmt(s.adhb[n - 1], 2) + " miliar", uraian: "Nilai seluruh barang dan jasa yang dihasilkan di Kukar pada " + y + " sebesar Rp" + fmt(s.adhb[n - 1], 2) + " miliar, " + arah(s.adhb[n - 2], s.adhb[n - 1], 2).replace(" poin", " miliar") + " dibanding " + yl + ". Sebagian besar berasal dari pertambangan dan energi." },
+          { target: narasiTarget("ekonomi", /harga konstan|adhk/i), judul: "PDRB Harga Konstan: Rp" + fmt(s.adhk[n - 1], 2) + " miliar", uraian: "Dihitung dengan harga tahun dasar 2010, PDRB Kukar " + y + " sebesar Rp" + fmt(s.adhk[n - 1], 2) + " miliar, " + arah(s.adhk[n - 2], s.adhk[n - 1], 2).replace(" poin", " miliar") + " dari " + yl + "." },
+          { target: narasiTarget("ekonomi", /pertumbuhan ekonomi|lpe/i), judul: "Laju Pertumbuhan Ekonomi: " + fmt(s.lpe[n - 1], 2) + "%", uraian: "Ekonomi Kukar " + (s.lpe[n - 1] < 0 ? "terkontraksi " : "tumbuh ") + fmt(Math.abs(s.lpe[n - 1]), 2) + "% pada " + y + ", " + (s.lpe[n - 1] >= s.lpe[n - 2] ? "menguat" : "melambat") + " dibanding " + fmt(s.lpe[n - 2], 2) + "% pada " + yl + ". Rata-rata " + n + " tahun terakhir " + fmt(rata, 2) + "% per tahun." },
+          kap ? { target: narasiTarget("ekonomi", /per kapita/i), judul: "PDRB Per Kapita: Rp" + fmt(kap.value, 2) + " juta", uraian: "PDRB dibagi jumlah penduduk pada " + y + " sebesar Rp" + fmt(kap.value, 2) + " juta per tahun. Angkanya tinggi karena produksi tambang, dan tidak sama dengan pendapatan yang diterima tiap orang." } : null
         ].filter(Boolean);
       }
     },
@@ -269,13 +269,13 @@
         else dorong(s, ["p0", "p1", "p2", "garis"], String(y), { p0: p0, p1: p1, p2: p2, garis: garis }, 5);
         s.judul = "P0, P1, dan P2 Kemiskinan " + tahunDari(s.label[0]) + "–" + y; s.judulGaris = "Perkembangan Garis Kemiskinan " + tahunDari(s.label[0]) + "–" + y;
         var dari = Math.floor(p0), sampai = Math.ceil(p0);
-        setInd("p0", p0, "P0 · Tahun " + y, tagP0(p0, p0Lama), (dari === sampai ? dari : dari + " sampai " + sampai) + " dari 100 penduduk masih mengalami kemiskinan pada tahun " + y + ".");
+        setInd("p0", p0, "P0 · Tahun " + y, tagP0(p0, p0Lama), "Pada " + y + ", " + (dari === sampai ? dari : dari + " sampai " + sampai) + " dari 100 penduduk tergolong miskin.");
         var rentan = angka(v.rentan); if (!isNaN(rentan)) setInd("rentan", rentan, "Rentan miskin · " + y);
-        var gini = angka(v.gini); if (!isNaN(gini)) setInd("gini", gini, "Gini · " + y, tagGini(gini), (gini < 0.3 ? "Di bawah 0,3 — " : gini <= 0.5 ? "Antara 0,3 dan 0,5 — " : "Di atas 0,5 — ") + "ketimpangan pengeluaran antarpenduduk tergolong " + tagGini(gini)[0].replace("Ketimpangan ", "") + ".");
+        var gini = angka(v.gini); if (!isNaN(gini)) setInd("gini", gini, "Gini · " + y, tagGini(gini), "Ketimpangan pengeluaran antarpenduduk tergolong " + tagGini(gini)[0].replace("Ketimpangan ", "") + ".");
         D.sorotan = D.sorotan || {}; D.sorotan.kemiskinan = [
-          { judul: "Penduduk miskin " + y, nilai: (dari === sampai ? dari : dari + "–" + sampai) + " dari 100", gaya: "amber", ket: "Sekitar " + (dari === sampai ? dari : dari + " sampai " + sampai) + " dari 100 penduduk masih mengalami kemiskinan pada tahun " + y + "." },
-          { judul: "Garis kemiskinan " + y, nilai: "Rp" + fmt(garis, 0), gaya: "", ket: (isNaN(garisLama) ? "" : (garis >= garisLama ? "Naik Rp" : "Turun Rp") + fmt(Math.abs(garis - garisLama), 0) + " dibanding " + yLama + ". ") + "Penduduk berkategori miskin bila pengeluaran per kapita per bulan di bawah angka ini." },
-          isNaN(rentan) ? (D.sorotan.kemiskinan && D.sorotan.kemiskinan[2]) || { judul: "Penduduk rentan miskin", nilai: "", gaya: "amber", ket: "" } : { judul: "Penduduk rentan miskin", nilai: fmt(rentan, 2) + "%", gaya: "amber", ket: "Kelompok yang berisiko jatuh ke bawah garis kemiskinan bila terjadi inflasi atau guncangan ekonomi." }
+          { judul: "Penduduk miskin " + y, nilai: (dari === sampai ? dari : dari + "–" + sampai) + " dari 100", gaya: "amber", ket: "Pada " + y + ", sekitar " + (dari === sampai ? dari : dari + " sampai " + sampai) + " dari 100 penduduk tergolong miskin." },
+          { judul: "Garis kemiskinan " + y, nilai: "Rp" + fmt(garis, 0), gaya: "", ket: (isNaN(garisLama) ? "" : (garis >= garisLama ? "Naik Rp" : "Turun Rp") + fmt(Math.abs(garis - garisLama), 0) + " dibanding " + yLama + ". ") + "Penduduk tergolong miskin bila pengeluarannya per bulan di bawah angka ini." },
+          isNaN(rentan) ? (D.sorotan.kemiskinan && D.sorotan.kemiskinan[2]) || { judul: "Penduduk rentan miskin", nilai: "", gaya: "amber", ket: "" } : { judul: "Penduduk rentan miskin", nilai: fmt(rentan, 2) + "%", gaya: "amber", ket: "Penduduk yang tidak miskin, tetapi mudah jatuh miskin bila harga naik atau ekonomi memburuk." }
         ];
         return String(y);
       },
@@ -284,12 +284,12 @@
         var minY = s.label[s.p0.indexOf(Math.min.apply(null, s.p0))];
         var g = ind("gini"), r = ind("rentan");
         var p0Turun = s.p0[n - 1] <= s.p0[n - 2], p1Naik = s.p1[n - 1] > s.p1[n - 2], p2Naik = s.p2[n - 1] > s.p2[n - 2];
-        var kedalaman = (p1Naik && p2Naik) ? "namun indeks kedalaman (P1) " + fmt(s.p1[n - 1], 2) + " dan keparahan (P2) " + fmt(s.p2[n - 1], 2) + " justru naik — sinyal bahwa penduduk yang masih miskin tertinggal makin jauh dari garis kemiskinan."
-          : (!p1Naik && !p2Naik) ? "diikuti turunnya indeks kedalaman (P1) menjadi " + fmt(s.p1[n - 1], 2) + " dan keparahan (P2) menjadi " + fmt(s.p2[n - 1], 2) + " — jarak pengeluaran penduduk miskin terhadap garis kemiskinan ikut menyempit."
+        var kedalaman = (p1Naik && p2Naik) ? "tetapi indeks kedalaman (P1) " + fmt(s.p1[n - 1], 2) + " dan keparahan (P2) " + fmt(s.p2[n - 1], 2) + " naik. Artinya, pengeluaran penduduk miskin rata-rata makin jauh dari garis kemiskinan."
+          : (!p1Naik && !p2Naik) ? "diikuti turunnya indeks kedalaman (P1) menjadi " + fmt(s.p1[n - 1], 2) + " dan keparahan (P2) menjadi " + fmt(s.p2[n - 1], 2) + ". Artinya, pengeluaran penduduk miskin rata-rata makin dekat ke garis kemiskinan."
           : "dengan indeks kedalaman (P1) " + fmt(s.p1[n - 1], 2) + " dan keparahan (P2) " + fmt(s.p2[n - 1], 2) + ".";
         return [
-          { target: "teks.pengantar.kemiskinan", judul: "", uraian: "Persentase penduduk miskin " + (p0Turun ? "turun" : "naik") + " menjadi **" + fmt(s.p0[n - 1], 2) + "%** pada " + y + " dari " + fmt(s.p0[n - 2], 2) + "% pada " + yl + (tahunDari(minY) === y ? " (terendah dalam " + n + " tahun terakhir)" : "") + ", " + kedalaman + " Garis kemiskinan Rp" + fmt(s.garis[n - 1], 0) + " per kapita per bulan" + (r ? "; penduduk rentan miskin " + fmt(r.value, 2) + "% perlu dijaga agar tidak jatuh miskin saat ada guncangan." : ".") },
-          g ? { target: narasiTarget("pemerataan", /gini/i), judul: "Koefisien Gini — " + fmt(g.value, 3), uraian: "Angka " + (g.value < 0.3 ? "di bawah 0,3" : g.value <= 0.5 ? "antara 0,3 dan 0,5" : "di atas 0,5") + " menunjukkan bahwa ketimpangan pengeluaran antarpenduduk di Kukar **tergolong " + tagGini(g.value)[0].replace("Ketimpangan ", "") + "**. Semakin mendekati 0, hasil pertumbuhan ekonomi semakin merata dinikmati masyarakat." } : null
+          { target: "teks.pengantar.kemiskinan", judul: "", uraian: "Persentase penduduk miskin " + (p0Turun ? "turun" : "naik") + " menjadi **" + fmt(s.p0[n - 1], 2) + "%** pada " + y + " dari " + fmt(s.p0[n - 2], 2) + "% pada " + yl + (tahunDari(minY) === y ? " (terendah dalam " + n + " tahun terakhir)" : "") + ", " + kedalaman + " Garis kemiskinan Rp" + fmt(s.garis[n - 1], 0) + " per kapita per bulan" + (r ? ". Penduduk rentan miskin " + fmt(r.value, 2) + "%." : ".") },
+          g ? { target: narasiTarget("pemerataan", /gini/i), judul: "Koefisien Gini: " + fmt(g.value, 3), uraian: "Ketimpangan pengeluaran antarpenduduk di Kukar **tergolong " + tagGini(g.value)[0].replace("Ketimpangan ", "") + "**. Nilai 0 berarti merata, nilai 1 berarti sangat timpang." } : null
         ].filter(Boolean);
       }
     },
@@ -324,13 +324,13 @@
           { nama: "Pengeluaran Riil per Kapita", nilai: fmt(ppp, 0), satuan: "ribu Rp", delta: dPpp[0] ? dPpp[0].replace(/^([+−])/, "$1Rp") : "" }
         ];
         var naik = s.komponen.filter(function (k) { return /^\+/.test(k.delta); }).length;
-        s.sub = naik === 4 ? "Peningkatan tahun " + y + " didorong oleh naiknya seluruh indikator penyusun." : "Pada " + y + ", " + naik + " dari 4 indikator penyusun meningkat.";
+        s.sub = naik === 4 ? "Pada " + y + ", keempat komponennya naik." : "Pada " + y + ", " + naik + " dari 4 komponennya naik.";
         s.subKomponen = "Perubahan dibanding tahun " + (y - 1);
         setInd("ipm", ipm, "IPM · Tahun " + y, tagIpm(ipm), tagIpm(ipm)[0] + ". " + (isNaN(lama.ipm) ? "" : "IPM " + (ipm >= lama.ipm ? "naik " : "turun ") + fmt(Math.abs(ipm - lama.ipm), 2) + " poin dari tahun sebelumnya."));
-        setInd("uhh", uhh, "UHH · " + y, dUhh, "Bayi yang lahir " + y + " diperkirakan hidup hingga " + fmt(uhh, 2) + " tahun" + (uhh >= 74 ? " — derajat kesehatan masyarakat sudah sangat baik." : "."));
+        setInd("uhh", uhh, "UHH · " + y, dUhh, "Bayi yang lahir pada " + y + " diperkirakan hidup sampai " + fmt(uhh, 2) + " tahun.");
         setInd("hls", hls, "HLS · " + y, dHls, "Anak usia sekolah diperkirakan menempuh pendidikan hingga " + jenjangHls(hls) + ".");
         setInd("rls", rls, "RLS · " + y, dRls, "Penduduk 25 tahun ke atas rata-rata " + jenjangRls(rls) + ". Selisih dengan HLS " + fmt(hls - rls, 2) + " tahun.");
-        setInd("ppp", ppp, "PPP · " + y, dPpp[0] ? [dPpp[0].replace(/^([+−])/, "$1Rp"), dPpp[1]] : null, "Pengeluaran riil ±Rp" + fmt(ppp / 1000, 2) + " juta per orang per tahun — cermin daya beli masyarakat.");
+        setInd("ppp", ppp, "PPP · " + y, dPpp[0] ? [dPpp[0].replace(/^([+−])/, "$1Rp"), dPpp[1]] : null, "Sekitar Rp" + fmt(ppp / 1000, 2) + " juta per orang per tahun, sudah disesuaikan dengan daya beli.");
         var ikg = angka(v.ikg); if (!isNaN(ikg)) setInd("ikg", ikg, "IKG · " + y);
         return String(y);
       },
@@ -341,12 +341,12 @@
         var naikSemua = (s.komponen || []).length === 4 && s.komponen.every(function (x) { return /^\+/.test(x.delta); });
         var konsisten = s.nilai.every(function (v, i) { return i === 0 || v >= s.nilai[i - 1]; });
         return [
-          { target: "teks.pengantar.manusia", judul: "", uraian: "Indeks Pembangunan Manusia Kutai Kartanegara tahun " + y + " mencapai **" + fmt(ipm, 2) + "** — kategori " + kat + (konsisten ? ", dan meningkat konsisten sejak " + tahunDari(s.label[0]) + "." : ", " + arah(ipmL, ipm, 2) + " dibanding " + yl + ".") },
-          { target: narasiTarget("manusia", /^ipm\b|indeks pembangunan manusia/i), judul: "IPM — " + fmt(ipm, 2), uraian: "Skor IPM tergolong kategori " + kat + (ipm >= 80 ? " (80 ke atas)" : ipm >= 70 ? " (70–80)" : ipm >= 60 ? " (60–70)" : " (di bawah 60)") + ", " + arah(ipmL, ipm, 2) + " dari " + fmt(ipmL, 2) + " pada " + yl + ". " + (naikSemua ? "Seluruh komponen penyusunnya meningkat, menandakan **pembangunan manusia di Kukar berjalan merata** di bidang kesehatan, pendidikan, dan daya beli." : "Perkembangan komponen penyusunnya belum seragam — lihat kartu komponen IPM.") },
-          uhh ? { target: narasiTarget("manusia", /umur harapan hidup|uhh/i), judul: "Umur Harapan Hidup — " + fmt(uhh.value, 2) + " tahun", uraian: "Bayi yang lahir pada " + y + " diperkirakan dapat hidup hingga " + fmt(uhh.value, 2) + " tahun" + (uhh.tag ? " (" + uhh.tag + " dibanding " + yl + ")" : "") + " — cermin derajat kesehatan masyarakat: akses layanan medis, sanitasi, dan gizi." } : null,
-          hls ? { target: narasiTarget("manusia", /harapan lama sekolah|hls/i), judul: "Harapan Lama Sekolah — " + fmt(hls.value, 2) + " tahun", uraian: "Anak usia 7 tahun pada " + y + " diharapkan dapat menempuh pendidikan selama " + fmt(hls.value, 2) + " tahun — setara " + jenjangHls(hls.value) + (hls.tag ? " (" + hls.tag + " dibanding " + yl + ")" : "") + "." } : null,
-          rls ? { target: narasiTarget("manusia", /rata-rata lama sekolah|rls/i), judul: "Rata-Rata Lama Sekolah — " + fmt(rls.value, 2) + " tahun", uraian: "Penduduk usia 25 tahun ke atas rata-rata bersekolah " + fmt(rls.value, 2) + " tahun — setara " + jenjangRls(rls.value) + (rls.tag ? " (" + rls.tag + ")" : "") + "." + (hls ? " Selisih " + fmt(hls.value - rls.value, 2) + " tahun dengan HLS menunjukkan generasi muda bersekolah lebih lama daripada generasi sebelumnya." : "") } : null,
-          ppp ? { target: narasiTarget("manusia", /pengeluaran/i), judul: "Pengeluaran Per Kapita — Rp" + fmt(ppp.value, 0) + " ribu", uraian: "Pengeluaran riil per kapita yang disesuaikan mencapai sekitar Rp" + fmt(ppp.value / 1000, 2) + " juta per tahun" + (ppp.tag ? " (" + ppp.tag + " dibanding " + yl + ")" : "") + " — **menggambarkan daya beli dan standar hidup** masyarakat." } : null
+          { target: "teks.pengantar.manusia", judul: "", uraian: "Indeks Pembangunan Manusia Kutai Kartanegara tahun " + y + " mencapai **" + fmt(ipm, 2) + "**, termasuk kategori " + kat + (konsisten ? ". Angkanya naik setiap tahun sejak " + tahunDari(s.label[0]) + "." : ", " + arah(ipmL, ipm, 2) + " dibanding " + yl + ".") },
+          { target: narasiTarget("manusia", /^ipm\b|indeks pembangunan manusia/i), judul: "IPM: " + fmt(ipm, 2), uraian: "Termasuk kategori " + kat + (ipm >= 80 ? " (80 ke atas)" : ipm >= 70 ? " (70–80)" : ipm >= 60 ? " (60–70)" : " (di bawah 60)") + ", " + arah(ipmL, ipm, 2) + " dari " + fmt(ipmL, 2) + " pada " + yl + ". " + (naikSemua ? "Keempat komponennya naik." : "Tidak semua komponennya naik; lihat kartu komponen IPM.") },
+          uhh ? { target: narasiTarget("manusia", /umur harapan hidup|uhh/i), judul: "Umur Harapan Hidup: " + fmt(uhh.value, 2) + " tahun", uraian: "Bayi yang lahir pada " + y + " diperkirakan hidup sampai " + fmt(uhh.value, 2) + " tahun" + (uhh.tag ? " (" + uhh.tag + " dibanding " + yl + ")" : "") + ". Angka ini dipengaruhi layanan kesehatan, sanitasi, dan gizi." } : null,
+          hls ? { target: narasiTarget("manusia", /harapan lama sekolah|hls/i), judul: "Harapan Lama Sekolah: " + fmt(hls.value, 2) + " tahun", uraian: "Anak usia 7 tahun pada " + y + " diperkirakan bersekolah " + fmt(hls.value, 2) + " tahun, setara " + jenjangHls(hls.value) + (hls.tag ? " (" + hls.tag + " dibanding " + yl + ")" : "") + "." } : null,
+          rls ? { target: narasiTarget("manusia", /rata-rata lama sekolah|rls/i), judul: "Rata-Rata Lama Sekolah: " + fmt(rls.value, 2) + " tahun", uraian: "Penduduk usia 25 tahun ke atas rata-rata bersekolah " + fmt(rls.value, 2) + " tahun, setara " + jenjangRls(rls.value) + (rls.tag ? " (" + rls.tag + ")" : "") + "." + (hls ? " Anak sekarang diperkirakan bersekolah " + fmt(hls.value - rls.value, 2) + " tahun lebih lama." : "") } : null,
+          ppp ? { target: narasiTarget("manusia", /pengeluaran/i), judul: "Pengeluaran Per Kapita: Rp" + fmt(ppp.value, 0) + " ribu", uraian: "Sekitar Rp" + fmt(ppp.value / 1000, 2) + " juta per orang per tahun" + (ppp.tag ? " (" + ppp.tag + " dibanding " + yl + ")" : "") + ". Angka ini sudah **disesuaikan dengan daya beli** supaya bisa dibandingkan antardaerah." } : null
         ].filter(Boolean);
       }
     },
@@ -364,16 +364,16 @@
         var y = tahunDari(v.tahun); if (isNaN(y)) galat.push("Tahun data harus empat angka.");
         var tpt = wajibAngka(v.tpt, "TPT", galat), tpak = wajibAngka(v.tpak, "TPAK", galat); if (galat.length) return;
         var tLama = +dasarTahun("naker", y, !!ind("tpt") && tahunDari(ind("tpt").abbr) === y, { tpt: ind("tpt") ? +ind("tpt").value : NaN }).tpt;
-        setInd("tpt", tpt, "TPT · Agustus " + y, tagTpt(tpt), (tpt < 5 ? "Relatif rendah dan terkendali" : tpt <= 7 ? "Tergolong sedang" : "Tergolong tinggi") + "; sekitar " + Math.round(tpt) + " dari 100 angkatan kerja belum terserap pasar kerja" + (isNaN(tLama) ? "." : " (" + arah(tLama, tpt, 2) + " dari tahun sebelumnya)."));
-        setInd("tpak", tpak, "TPAK · Agustus " + y, tagTpak(tpak), (tpak >= 60 ? "Lebih dari separuh" : "Kurang dari separuh") + " penduduk usia kerja aktif di pasar kerja — " + (tpak >= 65 ? "produktivitas cukup baik." : "masih ada ruang peningkatan partisipasi."));
+        setInd("tpt", tpt, "TPT · Agustus " + y, tagTpt(tpt), "Sekitar " + Math.round(tpt) + " dari 100 angkatan kerja belum mendapat pekerjaan" + (isNaN(tLama) ? "." : " (" + arah(tLama, tpt, 2) + " dari tahun sebelumnya)."));
+        setInd("tpak", tpak, "TPAK · Agustus " + y, tagTpak(tpak), (tpak >= 60 ? "Lebih dari separuh" : "Kurang dari separuh") + " penduduk usia kerja sedang bekerja atau mencari kerja.");
         return String(y);
       },
       draf: function () {
         var t = ind("tpt"), k = ind("tpak"); if (!t) return [];
         var periode = /\d{4}/.test(t.abbr) ? " (" + t.abbr.replace(/^TPT\s*·\s*/, "") + ")" : "";
         return [{ target: catatanTarget(/ketenagakerjaan|tpak|tpt/i), judul: "Ketenagakerjaan",
-          uraian: (k ? "TPAK **" + fmt(k.value, 2) + "%** menunjukkan " + (k.value >= 50 ? "lebih dari separuh" : "kurang dari separuh") + " penduduk usia kerja berpartisipasi aktif di pasar kerja; sisanya **" + fmt(100 - k.value, 2) + "%** bukan angkatan kerja (bersekolah, mengurus rumah tangga, atau lainnya). " : "") +
-            "TPT **" + fmt(t.value, 2) + "%**" + periode + " tergolong " + (t.value < 5 ? "relatif rendah dan terkendali" : t.value <= 7 ? "sedang" : "tinggi") + " — dari 100 angkatan kerja, sekitar " + Math.round(t.value) + " orang belum terserap pasar kerja." }];
+          uraian: (k ? "TPAK **" + fmt(k.value, 2) + "%**: dari 100 penduduk usia kerja, sekitar " + Math.round(k.value) + " orang bekerja atau mencari kerja. Sisanya bersekolah, mengurus rumah tangga, atau lainnya. " : "") +
+            "TPT **" + fmt(t.value, 2) + "%**" + periode + ": dari 100 angkatan kerja, sekitar " + Math.round(t.value) + " orang belum mendapat pekerjaan." }];
       }
     },
 
@@ -398,7 +398,7 @@
         var laki = angka(v.laki), per = angka(v.perempuan);
         if (!isNaN(laki) && !isNaN(per) && Math.abs(laki + per - pend) > Math.max(1000, pend * 0.01)) galat.push("Laki-laki + perempuan (" + fmt(laki + per, 0) + ") tidak sama dengan jumlah penduduk (" + fmt(pend, 0) + ").");
         var tot = 0; (D.generasi || []).forEach(function (g, i) { var n = angka(v["g" + i]); tot += isNaN(n) ? g.nilai : n; });
-        if (D.generasi && D.generasi.length && Math.abs(tot - 100) > 1.5) galat.push("Komposisi generasi berjumlah " + fmt(tot, 1) + "% — seharusnya sekitar 100%.");
+        if (D.generasi && D.generasi.length && Math.abs(tot - 100) > 1.5) galat.push("Komposisi generasi berjumlah " + fmt(tot, 1) + "%, seharusnya sekitar 100%.");
         if (galat.length) return;
         setInd("penduduk", pend, "Proyeksi penduduk pertengahan tahun " + y);
         setInd("lpp", lpp, "LPP · " + y, lpp < 1 ? ["Rendah", ""] : lpp <= 2 ? ["Moderat", ""] : ["Tinggi", "warn"]);
@@ -414,7 +414,7 @@
         return [{ target: catatanTarget(/penduduk/i), judul: "Total Penduduk Kutai Kartanegara" + (isNaN(y) ? "" : " " + y),
           uraian: "**" + fmt(p.value / 1000, 2) + " ribu jiwa**" + (lp ? " (" + fmt(lp.laki / 1000, 2) + " ribu laki-laki dan " + fmt(lp.perempuan / 1000, 2) + " ribu perempuan)" : "") +
             (l ? ", bertambah sekitar " + fmt(l.value, 2) + "% per tahun" : "") + ". " +
-            (produktif ? "Penduduk usia produktif " + produktif.value + (lansia ? " dan lansia " + lansia.value : "") + " — bonus demografi yang menjadi modal pembangunan bila lapangan kerja dan kualitas SDM terjaga." : "Jumlah populasi tergolong besar untuk ukuran kabupaten di Kalimantan Timur — modal sekaligus tantangan pembangunan.") }];
+            (produktif ? "Penduduk usia produktif " + produktif.value + (lansia ? " dan lansia " + lansia.value : "") + "." : "") }];
       }
     },
 
@@ -479,8 +479,8 @@
   }
   function ambilNarasi(target) {
     var j = target.split("."), o = D; for (var i = 0; i < j.length; i++) { if (o == null) return ""; o = o[j[i]]; }
-    if (Array.isArray(o)) return o.join(" — ");
-    if (o && typeof o === "object") return (o.judul ? o.judul + " — " : "") + (o.isi || "");
+    if (Array.isArray(o)) return o.join(": ");
+    if (o && typeof o === "object") return (o.judul ? o.judul + ": " : "") + (o.isi || "");
     return o == null ? "" : String(o);
   }
   /* Tiga bentuk sasaran: butir narasi [judul, isi]; catatan {judul, isi, warna}; teks biasa. */
@@ -501,8 +501,8 @@
     var w = el("pbPapan"); if (!w) return;
     if (!D) { w.innerHTML = '<div class="empty" style="padding:12px">Memuat isi situs…</div>'; return; }
     var basi = daftarBasi();
-    var versi = INFO && INFO.sumber === "berkas" ? " Isi yang tayang berasal dari berkas data.js di GitHub (terbit " + esc(PST.tgl(INFO.diubah_pada, true)) + "), lebih baru daripada versi server " + esc(INFO.versi) + " — terbitkan dari blok mana pun untuk menyamakan server."
-      : INFO && INFO.versi ? " Isi yang tayang: versi " + esc(INFO.versi) + (INFO.diubah_pada ? ", terbit " + esc(PST.tgl(INFO.diubah_pada, true)) : "") + "." : " Belum ada isi tersimpan di server — situs memakai berkas awalnya.";
+    var versi = INFO && INFO.sumber === "berkas" ? " Isi yang tayang berasal dari berkas data.js di GitHub (terbit " + esc(PST.tgl(INFO.diubah_pada, true)) + "), lebih baru daripada versi server " + esc(INFO.versi) + ". Terbitkan dari blok mana pun untuk menyamakan server."
+      : INFO && INFO.versi ? " Isi yang tayang: versi " + esc(INFO.versi) + (INFO.diubah_pada ? ", terbit " + esc(PST.tgl(INFO.diubah_pada, true)) : "") + "." : " Belum ada isi tersimpan di server, jadi situs memakai berkas awalnya.";
     var kepala = basi.length
       ? '<div class="msg msg--warn" style="margin:0 0 10px"><b>' + basi.length + ' blok data sudah lewat jadwal rilis BPS:</b> ' + esc(basi.map(function (b) { return b.nama; }).join(", ")) + '. Pilih bloknya di bawah untuk memperbarui.' + versi + '</div>'
       : '<div class="msg msg--ok" style="margin:0 0 10px">Semua blok masih sesuai jadwal rilis BPS.' + versi + '</div>';
@@ -531,8 +531,8 @@
     w.innerHTML = '<div class="pb-w__kepala"><div><div class="card__title" style="margin-bottom:4px">Perbarui</div><h3>' + esc(b.nama) + '</h3><p class="pb-ket">' + esc(b.ket) + ' ' + esc(b.rilis) + '</p>' +
       '<p class="pb-ket"><b>Data sekarang:</b> ' + esc(s.kini ? s.kini.teks : "–") + (s.harap ? ' · <b>Seharusnya sudah tersedia:</b> ' + esc(s.harap.teks) : "") +
       (id !== "narasi" && id !== "periode" ? ' · Tulis angka seperti di booklet: <b>56.120,50</b> (titik ribuan, koma desimal); angka lama tampil di samping tiap kotak.' : "") + '</p>' +
-      (/^(kemiskinan|ipm|naker|penduduk|pdrbTahun)$/.test(id) ? '<p class="pb-ket">Angka 10 kabupaten/kota pada kartogram dan bagian “Bandingkan” tidak diubah di sini — perbarui lewat penyunting lengkap → <b>Kabupaten/kota Kaltim</b> bila angka semua kabupaten/kota sudah tersedia.</p>' : "") +
-      (A && A.kotor() ? '<p class="pb-ket" style="color:var(--s-mohon)">' + (INFO && INFO.versi ? "Ada suntingan yang belum disimpan di penyunting lengkap — ikut diterbitkan bersama blok ini." : "Isi ini berasal dari berkas awal situs dan belum pernah diterbitkan dari Ruang Pegawai — seluruh isi ikut terbit bersama blok ini.") + '</p>' : "") + '</div>' +
+      (/^(kemiskinan|ipm|naker|penduduk|pdrbTahun)$/.test(id) ? '<p class="pb-ket">Angka 10 kabupaten/kota pada kartogram dan bagian “Bandingkan” tidak diubah di sini. Perbarui lewat penyunting lengkap → <b>Kabupaten/kota Kaltim</b> bila angka semua kabupaten/kota sudah tersedia.</p>' : "") +
+      (A && A.kotor() ? '<p class="pb-ket" style="color:var(--s-mohon)">' + (INFO && INFO.versi ? "Ada suntingan yang belum disimpan di penyunting lengkap dan akan ikut diterbitkan bersama blok ini." : "Isi ini berasal dari berkas awal situs dan belum pernah diterbitkan dari Ruang Pegawai. Seluruh isi ikut terbit bersama blok ini.") + '</p>' : "") + '</div>' +
       '<button type="button" class="btn btn--ghost btn--sm" id="pbTutup">Tutup</button></div>' +
       '<div class="pb-w__isi">' + f.isi() + '</div>' +
       (id !== "narasi" ? '<div class="pb-w__draf" id="pbDrafWadah" hidden></div>' : "") +
@@ -557,7 +557,7 @@
       var periode = terapkanAngka(); if (periode == null) return;
       diterapkan = true;
       var daftar = f.draf(); var dw = el("pbDrafWadah"); dw.hidden = false;
-      dw.innerHTML = '<div class="card__title" style="margin-bottom:6px">Draf narasi dari angka baru</div>' + (daftar.length ? '<p class="pb-ket">Kalimat di bawah disusun otomatis dari angka yang baru saja Anda isi — arah kata (naik/turun, menguat/melambat) mengikuti angkanya. Hilangkan centang bila narasi lama mau dipertahankan.</p>' + gambarDraf(daftar) : '<div class="empty" style="padding:10px">Blok ini tidak punya narasi otomatis; teks lain tetap seperti semula.</div>');
+      dw.innerHTML = '<div class="card__title" style="margin-bottom:6px">Draf narasi dari angka baru</div>' + (daftar.length ? '<p class="pb-ket">Kalimat di bawah disusun otomatis dari angka yang baru saja Anda isi. Hilangkan centang bila narasi lama mau dipertahankan.</p>' + gambarDraf(daftar) : '<div class="empty" style="padding:10px">Blok ini tidak punya narasi otomatis; teks lain tetap seperti semula.</div>');
       PST.pesan("pbMsg", "ok", "Angka diterapkan untuk periode " + periode + ". Periksa drafnya, lalu tekan Simpan & terbitkan.");
     };
     el("pbTerbit").onclick = function () {
@@ -570,12 +570,12 @@
       PST.sesi().then(function (ses) {
         D.pembaruan = D.pembaruan || {};
         D.pembaruan[id] = { periode: periode, pada: new Date().toISOString(), oleh: ses && ses.profil ? ses.profil.nama : null };
-        var catatan = "Pembaruan: " + b.nama + (periode && periode !== "ditinjau" ? " — " + periode : "");
+        var catatan = "Pembaruan: " + b.nama + (periode && periode !== "ditinjau" ? ", " + periode : "");
         el("pbTerbit").disabled = true; PST.pesan("pbMsg", "info", "Menerbitkan…");
         var selesai = function (ok) {
           el("pbTerbit").disabled = false;
           if (ok === false) {
-            PST.pesan("pbMsg", "err", "Belum terbit — lihat pesan di penyunting lengkap di bawah.");
+            PST.pesan("pbMsg", "err", "Belum terbit. Lihat pesan di penyunting lengkap di bawah.");
             var dt = PST.q(".pb-lengkap"); if (dt) { dt.open = true; } var m = el("indMsg"); if (m) m.scrollIntoView({ behavior: "smooth", block: "center" });
             return;
           }

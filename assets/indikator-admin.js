@@ -49,7 +49,7 @@
     { id: "sorotan.kemiskinan", nama: "Sorotan kemiskinan", jenis: "tabel", ket: "Tiga kotak berwarna di bagian Profil Kemiskinan.",
       kolom: [["judul", "Judul", "text"], ["nilai", "Angka besar", "text"], ["gaya", "Warna", "select", ["", "amber"]], ["ket", "Keterangan", "textarea"]] },
     { id: "kemiskinan", nama: "Kemiskinan per tahun", jenis: "deret", ket: "Deret tahunan untuk dua grafik kemiskinan. Tambah baris untuk tahun baru.",
-      label: "Tahun", seri: [["p0", "P0 — penduduk miskin (%)"], ["p1", "P1 — kedalaman"], ["p2", "P2 — keparahan"], ["garis", "Garis kemiskinan (Rp)"]],
+      label: "Tahun", seri: [["p0", "P0: penduduk miskin (%)"], ["p1", "P1: kedalaman"], ["p2", "P2: keparahan"], ["garis", "Garis kemiskinan (Rp)"]],
       ekstra: [["judul", "Judul grafik P0/P1/P2", "text"], ["sub", "Keterangan grafik", "text"], ["judulGaris", "Judul grafik garis kemiskinan", "text"], ["subGaris", "Keterangan grafik garis", "text"]] },
     { id: "pdrbTriwulan", nama: "PDRB triwulanan", jenis: "deret", label: "Triwulan", seri: [["adhb", "ADHB (miliar Rp)"], ["adhk", "ADHK (miliar Rp)"], ["lpe", "LPE (%)"]],
       ekstra: [["sub", "Keterangan grafik", "text"]] },
@@ -65,11 +65,11 @@
               ["miskin", "Miskin (%)", "number"], ["ipm", "IPM", "number?"], ["uhh", "UHH (th)", "number?"], ["hls", "HLS (th)", "number?"], ["rls", "RLS (th)", "number?"], ["ppp", "Pengeluaran/kapita (ribu Rp)", "number?"],
               ["tpt", "TPT (%)", "number?"], ["lpe", "LPE (%)", "number?"], ["pdrbKapita", "PDRB/kapita (juta Rp)", "number?"], ["gini", "Gini", "number?"],
               ["row", "Baris", "number"], ["col", "Kolom", "number"], ["home", "Kukar", "bool"]] },
-    { id: "banding", nama: "Pembanding kab/kota", jenis: "formulir", ket: "Bagian “Bandingkan”: tahun tiap angka dan angka Provinsi Kaltim sebagai pembanding. Angka per kabupaten/kota diisi di “Kabupaten/kota Kaltim”. Kosongkan yang belum ada — indikator tanpa angka tidak ditampilkan.",
+    { id: "banding", nama: "Pembanding kab/kota", jenis: "formulir", ket: "Bagian “Bandingkan”: tahun tiap angka dan angka Provinsi Kaltim sebagai pembanding. Angka per kabupaten/kota diisi di “Kabupaten/kota Kaltim”. Kosongkan yang belum ada. Indikator tanpa angka tidak ditampilkan.",
       kolom: [["tahunIpm", "Tahun IPM & komponen", "text"], ["tahunMiskin", "Tahun kemiskinan", "text"], ["tahunPenduduk", "Tahun penduduk", "text"], ["tahunTpt", "Tahun TPT", "text"], ["tahunLpe", "Tahun LPE", "text"], ["tahunPdrbKapita", "Tahun PDRB/kapita", "text"], ["tahunGini", "Tahun Gini", "text"],
               ["provIpm", "Kaltim: IPM", "number?"], ["provUhh", "Kaltim: UHH", "number?"], ["provHls", "Kaltim: HLS", "number?"], ["provRls", "Kaltim: RLS", "number?"], ["provPpp", "Kaltim: pengeluaran/kapita", "number?"], ["provMiskin", "Kaltim: miskin (%)", "number?"],
               ["provTpt", "Kaltim: TPT (%)", "number?"], ["provLpe", "Kaltim: LPE (%)", "number?"], ["provPdrbKapita", "Kaltim: PDRB/kapita", "number?"], ["provGini", "Kaltim: Gini", "number?"], ["sumber", "Sumber (kalimat)", "textarea"]] },
-    { id: "kecamatan.daftar", nama: "Kecamatan", jenis: "tabel", ket: "20 kecamatan untuk jawaban asisten PST (“penduduk Tenggarong berapa?”, “kecamatan terluas?”). Salin dari Kabupaten Kutai Kartanegara Dalam Angka: penduduk dalam jiwa, luas dalam km², desa/kelurahan = jumlah. Kosongkan yang belum ada — asisten mengarahkan ke publikasinya.",
+    { id: "kecamatan.daftar", nama: "Kecamatan", jenis: "tabel", ket: "20 kecamatan untuk jawaban asisten PST (“penduduk Tenggarong berapa?”, “kecamatan terluas?”). Salin dari Kabupaten Kutai Kartanegara Dalam Angka: penduduk dalam jiwa, luas dalam km², desa/kelurahan = jumlah. Kosongkan yang belum ada. Asisten mengarahkan ke publikasinya.",
       kolom: [["nama", "Kecamatan", "text"], ["penduduk", "Penduduk (jiwa)", "number?"], ["laki", "Laki-laki", "number?"], ["perempuan", "Perempuan", "number?"],
               ["luas", "Luas (km²)", "number?"], ["desa", "Desa", "number?"], ["kelurahan", "Kelurahan", "number?"]] },
     { id: "kecamatan", nama: "Sumber data kecamatan", jenis: "formulir", ket: "Tahun dan sumber angka kecamatan (disebut asisten di setiap jawaban).",
@@ -82,9 +82,9 @@
     { id: "teks.pengantar", nama: "Pengantar tiap bagian", jenis: "formulir",
       kolom: [["ringkasan", "Ringkasan", "textarea"], ["ekonomi", "Ekonomi", "textarea"], ["kependudukan", "Kependudukan", "textarea"], ["manusia", "Pembangunan manusia", "textarea"],
               ["kemiskinan", "Kemiskinan", "textarea"], ["rekomendasi", "Rekomendasi", "textarea"], ["sumber", "Sumber", "textarea"]] },
-    { id: "narasi.ekonomi",    nama: "Narasi ekonomi",    jenis: "pasangan", kolom: ["Judul (indikator — angka)", "Isi"] },
-    { id: "narasi.manusia",    nama: "Narasi pemb. manusia", jenis: "pasangan", kolom: ["Judul (indikator — angka)", "Isi"] },
-    { id: "narasi.pemerataan", nama: "Narasi pemerataan", jenis: "pasangan", kolom: ["Judul (indikator — angka)", "Isi"] },
+    { id: "narasi.ekonomi",    nama: "Narasi ekonomi",    jenis: "pasangan", kolom: ["Judul (indikator: angka)", "Isi"] },
+    { id: "narasi.manusia",    nama: "Narasi pemb. manusia", jenis: "pasangan", kolom: ["Judul (indikator: angka)", "Isi"] },
+    { id: "narasi.pemerataan", nama: "Narasi pemerataan", jenis: "pasangan", kolom: ["Judul (indikator: angka)", "Isi"] },
     { id: "teks.catatanKependudukan", nama: "Catatan kependudukan", jenis: "tabel",
       kolom: [["judul", "Judul", "text"], ["isi", "Isi", "textarea"], ["warna", "Warna garis", "select", ["", "teal", "amber", "plum", "green", "rose"]]] },
     { id: "teks.peta", nama: "Teks peta Kaltim", jenis: "formulir", kolom: [["judul", "Judul kartu", "text"], ["sub", "Keterangan", "text"], ["catatan", "Catatan di samping peta", "textarea"]] },
@@ -109,7 +109,7 @@
     }
     var meta = (KERJA && KERJA.meta) || {};
     if (INFO.sumber === "berkas") {
-      s.innerHTML = '<div class="msg msg--warn" style="margin:0"><b>Situs menampilkan berkas data.js</b> (terbit ' + esc(PST.tgl(INFO.diubah_pada, true)) + ') — lebih baru daripada versi server ' + esc(INFO.versi) +
+      s.innerHTML = '<div class="msg msg--warn" style="margin:0"><b>Situs menampilkan berkas data.js</b> (terbit ' + esc(PST.tgl(INFO.diubah_pada, true)) + '), lebih baru daripada versi server ' + esc(INFO.versi) +
         (INFO.server && INFO.server.diubah_pada ? ' (' + esc(PST.tgl(INFO.server.diubah_pada, true)) + ')' : '') + '. Simpan &amp; terbitkan untuk menyamakan server.</div>';
       return;
     }
@@ -389,7 +389,7 @@
             INFO = { versi: r.versi, diubah_pada: A.meta.terbit, sumber: "berkas", server: r }; gambarStatus();
             pakai(A, "berkas");
             PST.pesan("indMsg", "warn", "Berkas data.js di GitHub (terbit " + PST.tgl(A.meta.terbit, true) + ") lebih baru daripada isi server (versi " + r.versi + ", " + PST.tgl(r.diubah_pada, true) +
-              ") dan itulah yang sedang tayang di situs. Isi berkas sudah dimuat ke penyunting — tekan Simpan & terbitkan untuk menjadikannya versi server, atau lanjutkan memperbarui lewat Papan pembaruan.");
+              ") dan itulah yang sedang tayang di situs. Isi berkas sudah dimuat ke penyunting. Tekan Simpan & terbitkan untuk menjadikannya versi server, atau lanjutkan memperbarui lewat Papan pembaruan.");
             riwayat(); return;
           }
           if (perlu && A) {
@@ -401,7 +401,7 @@
       }
       return PST.muatIndikatorAwal().then(function (awal) {
         pakai(awal, "awal");
-        PST.pesan("indMsg", "warn", "Menampilkan isi dari berkas awal situs indikator. Belum ada yang tersimpan di server — periksa lalu tekan Simpan & terbitkan.");
+        PST.pesan("indMsg", "warn", "Menampilkan isi dari berkas awal situs indikator. Belum ada yang tersimpan di server. Periksa lalu tekan Simpan & terbitkan.");
       }).catch(function (e) { PST.pesan("indMsg", "err", e.message); });
     }).catch(function (e) { PST.pesan("indMsg", "err", "Gagal memuat: " + e.message); });
   }

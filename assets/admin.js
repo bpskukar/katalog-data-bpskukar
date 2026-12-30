@@ -179,7 +179,7 @@
       var wa = PST.waLink(row.no_hp, pesanWA);
       el("hasilTiket").innerHTML =
         '<div class="tiketbox"><div class="k">' + esc(t.kode_tiket) + "</div>" +
-        "<p>Kunjungan tersimpan. Berikan kode ini kepada sahabat data — ia dapat memeriksa status permintaannya " +
+        "<p>Kunjungan tersimpan. Berikan kode ini kepada sahabat data. Ia dapat memeriksa status permintaannya " +
         "di halaman Sahabat Data dengan kode tersebut dan empat digit terakhir nomor HP-nya." +
         (status === "eskalasi" ? " Jangan lupa mengangkat kebutuhannya ke papan tanya." : "") + "</p>" +
         (wa ? '<div class="btnrow" style="margin-top:12px"><a class="btn btn--sm" href="' + esc(wa) + '" target="_blank" rel="noopener">Kirim kode lewat WhatsApp</a>' +
@@ -199,7 +199,7 @@
   function muatTiket() {
     return PST.daftarKunjungan().then(function (r) {
       TIKET = r; gambarTiket();
-      el("tTiket").innerHTML = '<option value="">— tanpa tiket —</option>' + TIKET.slice(0, 60).map(function (t) {
+      el("tTiket").innerHTML = '<option value=""> (tanpa tiket) </option>' + TIKET.slice(0, 60).map(function (t) {
         return '<option value="' + esc(t.id) + '">' + esc(t.kode_tiket) + " · " + esc(t.nama) + "</option>";
       }).join("");
     }).catch(function (e) { PST.pesan("msgTiket", "err", e.message); });
@@ -215,7 +215,7 @@
     ASISTEN.usulan(t.kebutuhan).then(function (u) {
       if (!el("dUsulan") || el("dUsulan") !== w) return;              /* rincian sudah ditutup/ganti */
       if (!u || !u.teks) {
-        w.innerHTML = '<div class="usul usul--kosong">Belum ada usulan jawaban otomatis untuk permintaan ini — tulis jawabannya sendiri di kolom di atas.</div>';
+        w.innerHTML = '<div class="usul usul--kosong">Belum ada usulan jawaban otomatis untuk permintaan ini. Tulis jawabannya sendiri di kolom di atas.</div>';
         return;
       }
       w.innerHTML = '<div class="usul"><div class="usul__h"><b>Usulan jawaban otomatis</b>' +
@@ -223,7 +223,7 @@
         '<pre class="usul__t">' + esc(u.teks) + "</pre>" +
         '<div class="usul__a"><button type="button" id="uPakai">Pakai usulan ini</button>' +
         '<button type="button" id="uSalin">Salin</button></div>' +
-        '<div class="field__hint" style="margin-top:8px">Disusun dari katalog, isi indikator terbit, dan jawaban baku — <b>bukan jawaban resmi</b>. Periksa, betulkan bila perlu, baru kirim.</div></div>';
+        '<div class="field__hint" style="margin-top:8px">Disusun dari katalog, isi indikator terbit, dan jawaban baku, <b>bukan jawaban resmi</b>. Periksa, betulkan bila perlu, baru kirim.</div></div>';
       el("uPakai").onclick = function () {
         var h = el("dHasil");
         if (h.value.trim() && !confirm("Catatan penyelesaian sudah terisi. Ganti dengan usulan ini?")) return;
@@ -308,7 +308,7 @@
         baris("Kebutuhan", t.kebutuhan, true) +
         baris("Ragam data dirujuk", (t.katalog_ref || []).join(" · ")) +
         baris("Perlu surat", t.butuh_surat ? "Ya" : "") +
-        baris("Tenggat", t.tenggat ? PST.tgl(t.tenggat) + (terlambatkah(t) ? " — sudah lewat" : "") : "") +
+        baris("Tenggat", t.tenggat ? PST.tgl(t.tenggat) + (terlambatkah(t) ? ", sudah lewat" : "") : "") +
         baris("Dicatat", PST.tgl(t.dibuat, true) + (petugas ? " oleh " + petugas : "")) +
         baris("Diselesaikan", penyelesai) +
         baris("Catatan penyelesaian", t.hasil, true) +
@@ -319,7 +319,7 @@
             return '<option value="' + k + '"' + (k === t.status ? " selected" : "") + ">" + esc(B.statusTiket[k]) + "</option>";
           }).join("") + "</select></div>" +
         '<div class="field"><label class="fl">Ubah catatan penyelesaian</label>' +
-          '<textarea id="dHasil" style="min-height:60px" placeholder="Boleh menyertakan tautan — akan bisa diklik oleh sahabat data">' + esc(t.hasil || "") + "</textarea></div>" +
+          '<textarea id="dHasil" style="min-height:60px" placeholder="Boleh menyertakan tautan, akan bisa diklik oleh sahabat data">' + esc(t.hasil || "") + "</textarea></div>" +
       "</div>" +
       '<div id="dUsulan"></div>' +
       '<div class="btnrow"><button class="btn btn--sm" id="dSimpan">Simpan perubahan</button>' +
@@ -336,7 +336,7 @@
     };
     if (el("dKirim")) el("dKirim").onclick = function () {
       var jawab = el("dHasil").value.trim();
-      if (!jawab) { PST.pesan("msgDetail", "warn", "Isi dulu catatan penyelesaiannya — itu yang dikirim ke pemohon."); el("dHasil").focus(); return; }
+      if (!jawab) { PST.pesan("msgDetail", "warn", "Isi dulu catatan penyelesaiannya. Itu yang dikirim ke pemohon."); el("dHasil").focus(); return; }
       var w = window.open("", "_blank");                       /* dibuka lebih dulu supaya tidak diblokir peramban */
       PST.ubahKunjungan(id, { status: el("dStatus").value, hasil: jawab }, SESI.id)
         .then(function () {
@@ -348,7 +348,7 @@
           if (tautan) w.location.href = tautan; else w.close();
           return muatTiket();
         })
-        .then(function () { bukaTiket(id); PST.pesan("msgDetail", "ok", "Tersimpan. Jendela WhatsApp dibuka — tinggal tekan kirim."); })
+        .then(function () { bukaTiket(id); PST.pesan("msgDetail", "ok", "Tersimpan. Jendela WhatsApp dibuka. Tinggal tekan kirim."); })
         .catch(function (e) { try { w.close(); } catch (er) {} PST.pesan("msgDetail", "err", e.message); });
     };
     el("dAngkat").onclick = function () {
@@ -369,7 +369,7 @@
   function muatTanya() {
     PST.qa(".qa.is-open").forEach(function (n) { tanyaTerbuka[n.dataset.q] = true; });
     PST.daftarPertanyaan().then(function (r) {
-      if (!r.length) { el("daftarTanya").innerHTML = '<div class="empty">Belum ada pertanyaan. Bagus — berarti semuanya terjawab di meja.</div>'; return; }
+      if (!r.length) { el("daftarTanya").innerHTML = '<div class="empty">Belum ada pertanyaan. Bagus, berarti semuanya terjawab di meja.</div>'; return; }
       el("daftarTanya").innerHTML = r.map(function (p) {
         var w = { terbuka:"mohon", terjawab:"ada", ditutup:"lain" }[p.status];
         return '<div class="qa" data-q="' + esc(p.id) + '"><div class="qa__h">' +
@@ -506,10 +506,10 @@
       var top = hitung(r, function (x) { return x.katalog_ref || []; }).slice(0, 5);
       var eskalasi = r.filter(function (x) { return x.status === "eskalasi" || x.status === "proses"; }).length;
       el("rSaran").innerHTML = top.length
-        ? "<p style='margin:0 0 10px;font-size:13.5px;color:var(--ink-2)'>Lima ragam data ini paling sering diminta. Menyiapkan berkasnya lebih dulu — dalam bentuk siap kirim — akan memangkas waktu layanan paling banyak:</p><ol style='margin:0;padding-left:20px;font-size:13.5px;color:var(--ink-2);line-height:1.9'>" +
+        ? "<p style='margin:0 0 10px;font-size:13.5px;color:var(--ink-2)'>Lima ragam data ini paling sering diminta. Menyiapkan berkasnya lebih dulu (dalam bentuk siap kirim) akan memangkas waktu layanan paling banyak:</p><ol style='margin:0;padding-left:20px;font-size:13.5px;color:var(--ink-2);line-height:1.9'>" +
           top.map(function (x) {
             var d = K.DATA.filter(function (y) { return y.n === x.k; })[0];
-            return "<li><b style='color:var(--ink)'>" + esc(x.k) + "</b> — diminta " + x.n + " kali" +
+            return "<li><b style='color:var(--ink)'>" + esc(x.k) + "</b>, diminta " + x.n + " kali" +
               (d ? " · status " + esc(K.LABEL[d.st]) + " · level " + esc(d.lv) : "") + "</li>";
           }).join("") + "</ol>" +
           (eskalasi ? "<p style='margin:12px 0 0;font-size:13.5px;color:var(--s-mohon)'>Ada " + eskalasi + " permintaan yang belum tuntas. Periksa daftar tiket.</p>" : "")
@@ -594,10 +594,10 @@
       .sort(function (a, b) { return skorNarasumber(b, k.topik) - skorNarasumber(a, k.topik) || a.nama.localeCompare(b.nama); });
     var bentrok = KON.filter(function (x) { return x.id !== k.id && x.status === "dijadwalkan" && x.tanggal === k.tanggal && x.jam === k.jam; })
       .map(function (x) { return x.narasumber_id; });
-    var pilihanNara = '<option value="">— belum ditetapkan —</option>' + aktif.map(function (p) {
+    var pilihanNara = '<option value=""> (belum ditetapkan) </option>' + aktif.map(function (p) {
       var cocok = skorNarasumber(p, k.topik), sibuk = bentrok.indexOf(p.id) !== -1;
       return '<option value="' + esc(p.id) + '" data-zoom="' + esc(p.tautan_zoom || "") + '"' + (k.narasumber_id === p.id ? " selected" : "") + (sibuk ? " disabled" : "") + ">" +
-        esc(p.nama) + (cocok ? " ✓ " + esc(topikCocok(p, k.topik)) : "") + (p.tautan_zoom ? "" : " (belum ada tautan Zoom)") + (sibuk ? " — sudah ada sesi di jam ini" : "") + "</option>";
+        esc(p.nama) + (cocok ? " ✓ " + esc(topikCocok(p, k.topik)) : "") + (p.tautan_zoom ? "" : " (belum ada tautan Zoom)") + (sibuk ? ", sudah ada sesi di jam ini" : "") + "</option>";
     }).join("");
 
     el("detailKon").innerHTML =
@@ -614,7 +614,7 @@
         '<div class="field"><label class="fl">Topik (paling banyak dua)</label><div class="checks" id="dkTopik">' + PST.centang("dkTopik", TOPIK.concat(["Lainnya"]), daftarTopik(k.topik)) + "</div>" +
           '<div class="field__hint">' + (k.topik ? "Diisi sahabat data; boleh disesuaikan setelah membaca kebutuhannya." : "Sahabat data tidak memilih topik. Tetapkan di sini agar saran narasumber muncul dan rekapnya rapi.") + "</div></div>" +
         '<div class="field"><label class="fl">Narasumber</label><select id="dkNara">' + pilihanNara + "</select>" +
-          '<div class="field__hint">' + (k.topik ? "Tanda ✓ = keahliannya sesuai topik. Urutan sudah menurut kecocokan." : "Belum bisa disarankan karena permintaan ini tanpa topik — pilih topik dulu, simpan, lalu tanda ✓ akan muncul.") + "</div></div>" +
+          '<div class="field__hint">' + (k.topik ? "Tanda ✓ = keahliannya sesuai topik. Urutan sudah menurut kecocokan." : "Belum bisa disarankan karena permintaan ini tanpa topik. Pilih topik dulu, simpan, lalu tanda ✓ akan muncul.") + "</div></div>" +
         '<div class="field"><label class="fl">Status</label><select id="dkStatus">' +
           Object.keys(B.statusKonsultasi).map(function (s) { return '<option value="' + s + '"' + (s === k.status ? " selected" : "") + ">" + esc(B.statusKonsultasi[s]) + "</option>"; }).join("") + "</select></div>" +
         '<div class="field"><label class="fl">Tanggal</label><input type="date" id="dkTanggal" value="' + esc(k.tanggal) + '"></div>' +
@@ -635,10 +635,10 @@
       var t = dipilihTopik.length ? dipilihTopik.join(" · ") : null;
       var nara = el("dkNara"), dipilih = nara.value;
       var urut = aktif.slice().sort(function (a, b) { return skorNarasumber(b, t) - skorNarasumber(a, t) || a.nama.localeCompare(b.nama); });
-      nara.innerHTML = '<option value="">— belum ditetapkan —</option>' + urut.map(function (p) {
+      nara.innerHTML = '<option value=""> (belum ditetapkan) </option>' + urut.map(function (p) {
         var cocok = skorNarasumber(p, t), sibuk = bentrok.indexOf(p.id) !== -1;
         return '<option value="' + esc(p.id) + '" data-zoom="' + esc(p.tautan_zoom || "") + '"' + (dipilih === p.id ? " selected" : "") + (sibuk ? " disabled" : "") + ">" +
-          esc(p.nama) + (cocok ? " ✓ " + esc(topikCocok(p, t)) : "") + (p.tautan_zoom ? "" : " (belum ada tautan Zoom)") + (sibuk ? " — sudah ada sesi di jam ini" : "") + "</option>";
+          esc(p.nama) + (cocok ? " ✓ " + esc(topikCocok(p, t)) : "") + (p.tautan_zoom ? "" : " (belum ada tautan Zoom)") + (sibuk ? ", sudah ada sesi di jam ini" : "") + "</option>";
       }).join("");
     };
     el("dkTopik").onchange();

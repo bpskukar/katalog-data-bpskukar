@@ -45,14 +45,14 @@
     el("soStatus").innerHTML =
       '<div class="so-status">' +
         "<div><b>Kunci Web API BPS</b><div>" + pil(s.kunci_terpasang, "terpasang " + (s.kunci_awal || ""), "belum diisi") + "</div></div>" +
-        "<div><b>Ekstensi http</b><div>" + pil(s.http_tersedia, "aktif", "belum aktif — Dashboard › Database › Extensions › http") + "</div></div>" +
+        "<div><b>Ekstensi http</b><div>" + pil(s.http_tersedia, "aktif", "belum aktif, Dashboard › Database › Extensions › http") + "</div></div>" +
         "<div><b>Jadwal harian 02.00 WITA</b><div>" + pil(s.cron_tersedia && s.sinkron_aktif, s.cron_tersedia ? "aktif" : "pg_cron belum aktif", s.cron_tersedia ? "dimatikan" : "pg_cron belum aktif") + "</div></div>" +
         "<div><b>Sinkron terakhir</b><div>" + esc(s.sinkron_terakhir ? tgl(s.sinkron_terakhir) : "belum pernah") + "</div></div>" +
       "</div>" +
       (s.demo ? '<div class="msg msg--warn" style="margin-top:10px">Mode demo: tidak ada panggilan Web API sungguhan. Alur bisa dicoba, hasilnya tiruan.</div>' : "") +
       (admin ? '<div class="btnrow" style="margin-top:12px;align-items:flex-end">' +
           '<div class="field" style="margin:0;flex:1;min-width:260px"><label class="fl" for="soKunci">Kunci API (daftar gratis di webapi.bps.go.id → Profil → Aplikasi → Generate Key)</label>' +
-          '<input type="password" id="soKunci" placeholder="' + (s.kunci_terpasang ? "sudah terpasang — isi hanya bila ingin mengganti" : "tempel kunci di sini") + '" autocomplete="off"></div>' +
+          '<input type="password" id="soKunci" placeholder="' + (s.kunci_terpasang ? "sudah terpasang, isi hanya bila ingin mengganti" : "tempel kunci di sini") + '" autocomplete="off"></div>' +
           '<button type="button" class="btn btn--sm" id="soSimpanKunci">Simpan kunci</button>' +
           '<button type="button" class="btn btn--ghost btn--sm" id="soUji">Uji kunci</button>' +
           '<button type="button" class="btn btn--ghost btn--sm" id="soJadwal">' + (s.sinkron_aktif ? "Matikan jadwal" : "Nyalakan jadwal") + "</button>" +
@@ -127,11 +127,11 @@
         '<div class="card" style="padding:14px 16px"><div class="card__title">' + esc((p.var && p.var.label) || "Variabel " + f.var_id) + (p.var && p.var.unit ? " (" + esc(p.var.unit) + ")" : "") + "</div>" +
         '<div style="font-size:13px;color:var(--ink-2);display:grid;gap:6px">' +
           "<div><b>Wilayah (" + esc(p.labelvervar || "vervar") + "):</b> " + (p.vervar || []).map(function (x) { return esc(x.label) + " [" + esc(x.val) + "]"; }).join(", ") + "</div>" +
-          opsi(p.turvar, "Turunan variabel — klik untuk memilih", "soTurvar") + opsi(p.turtahun, "Turunan tahun — klik untuk memilih", "soTurtahun") +
+          opsi(p.turvar, "Turunan variabel, klik untuk memilih", "soTurvar") + opsi(p.turtahun, "Turunan tahun, klik untuk memilih", "soTurtahun") +
           "<div><b>Tahun tersedia:</b> " + (p.tahun || []).map(function (x) { return esc(x.label); }).join(", ") + "</div>" +
           (wil
             ? "<div><b>Nilai tahun terakhir per wilayah (" + esc(p.per_wilayah && p.per_wilayah.tahun) + "):</b> " + Object.keys((p.per_wilayah && p.per_wilayah.wilayah) || {}).map(function (k) { var w = p.per_wilayah.wilayah[k]; return esc(w.label) + " = " + esc(w.nilai); }).join("; ") + "</div>"
-            : "<div><b>Deret untuk Kukar (yang akan dipakai):</b> " + (p.deret && Object.keys(p.deret).length ? Object.keys(p.deret).sort().map(function (t) { return esc(t) + ": " + esc(p.deret[t]); }).join(" · ") : '<span style="color:var(--s-tidak)">kosong — periksa vervar/turunan</span>') + "</div>") +
+            : "<div><b>Deret untuk Kukar (yang akan dipakai):</b> " + (p.deret && Object.keys(p.deret).length ? Object.keys(p.deret).sort().map(function (t) { return esc(t) + ": " + esc(p.deret[t]); }).join(" · ") : '<span style="color:var(--s-tidak)">kosong, periksa vervar/turunan</span>') + "</div>") +
           '<div class="field__hint">Bandingkan satuannya dengan yang tampil di situs. Bila API dalam ribu tetapi kartu dalam jiwa, isi pengali 1000 (atau 0.001 untuk sebaliknya).</div>' +
         "</div></div>";
       PST.qa(".so-pilih", el("soPratinjauHasil")).forEach(function (b) { b.onclick = function () { el(b.dataset.isi).value = b.dataset.v; pratinjau(); }; });

@@ -101,7 +101,7 @@
     });
     var t = (k.innerText || k.textContent || "").replace(/\n{3,}/g, "\n\n").trim();
     var tanya = div.dataset.tanya || "";
-    return t + "\n\n— Asisten PST BPS Kabupaten Kutai Kartanegara" + (tanya ? "\nTanya sendiri: " + location.origin + DASAR_KATALOG + "?tanya=" + encodeURIComponent(tanya) : "");
+    return t + "\n\nAsisten PST BPS Kabupaten Kutai Kartanegara" + (tanya ? "\nTanya sendiri: " + location.origin + DASAR_KATALOG + "?tanya=" + encodeURIComponent(tanya) : "");
   }
   isi.addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
@@ -161,7 +161,7 @@
 
   function sapa() {
     var s = petugas
-      ? "Halo, rekan petugas. Ketik kebutuhan sahabat data untuk mencari di katalog, atau pilih kartu jawaban baku di bawah — jawabannya bisa disalin."
+      ? "Halo, rekan petugas. Ketik kebutuhan sahabat data untuk mencari di katalog, atau pilih kartu jawaban baku di bawah. Jawabannya bisa disalin."
       : "Halo! Saya asisten PST BPS Kutai Kartanegara. Tanyakan angka (\u201cberapa IPM Kukar?\u201d), arti istilah, data yang tersedia, atau ajukan permintaan data dan konsultasi langsung di sini.";
     pesanBot(esc(s), petugas ? CHIPS_PETUGAS.concat(CHIPS_AWAL.slice(0, 2)) : CHIPS_AWAL, { alat: false });
   }
@@ -413,7 +413,7 @@
           (home !== -1 ? " Kutai Kartanegara: <b>" + satuan(m, urut[home].v) + "</b>, peringkat " + (home + 1) + " dari " + n + (m.arah === "rendah" ? " (diurutkan dari yang terendah)." : ".") : ""));
     } else if (home !== -1) {
       var k = urut[home];
-      html += "<b>" + esc(m.label) + " Kutai Kartanegara" + (th ? " " + esc(th) : "") + ": " + satuan(m, k.v) + " — peringkat " + (home + 1) + " dari " + n + " kabupaten/kota se-Kaltim</b>";
+      html += "<b>" + esc(m.label) + " Kutai Kartanegara" + (th ? " " + esc(th) : "") + ": " + satuan(m, k.v) + ", peringkat " + (home + 1) + " dari " + n + " kabupaten/kota se-Kaltim</b>";
       html += ket(m.arah === "rendah" ? "Diurutkan dari yang terendah (peringkat 1 = paling rendah)." : m.arah === "tinggi" ? "Diurutkan dari yang tertinggi." : "Diurutkan dari yang terbesar.");
     } else html += "<b>" + esc(m.label) + " per kabupaten/kota se-Kaltim" + (th ? " " + esc(th) : "") + "</b>";
     html += '<ol class="cb__urut">' + urut.map(function (x, i) {
@@ -423,7 +423,7 @@
     var prov = m.prov && IND.banding ? IND.banding[m.prov] : null;
     if (prov != null && prov !== "" && home !== -1) {
       var selisih = urut[home].v - Number(prov);
-      html += ket("Kalimantan Timur: <b>" + satuan(m, Number(prov)) + "</b> — Kukar " + (Math.abs(selisih) < Math.pow(10, -m.dec) / 2 ? "sama dengan" : (selisih > 0 ? "di atas" : "di bawah")) + " provinsi (" + fmtTanda(selisih, m.dec) + (m.unit === "%" ? " poin" : "") + ").");
+      html += ket("Kalimantan Timur: <b>" + satuan(m, Number(prov)) + "</b>, Kukar " + (Math.abs(selisih) < Math.pow(10, -m.dec) / 2 ? "sama dengan" : (selisih > 0 ? "di atas" : "di bawah")) + " provinsi (" + fmtTanda(selisih, m.dec) + (m.unit === "%" ? " poin" : "") + ").");
     }
     html += tautanIndikator(it, [{ u: T_IND + "#bandingkan", l: "Grafik perbandingan 10 kab/kota" }]);
     if (IND.banding && IND.banding.sumber) html += ket("Sumber: " + esc(IND.banding.sumber), "margin-top:8px;color:var(--cb-ink-3)");
@@ -444,7 +444,7 @@
       var s = kukar.v - Number(prov);
       html += "<b>" + esc(m.label) + (th ? " " + esc(th) : "") + "</b>" +
         ket("Kutai Kartanegara: <b>" + satuan(m, kukar.v) + "</b><br>Kalimantan Timur: <b>" + satuan(m, Number(prov)) + "</b>") +
-        ket("Selisih " + fmtTanda(s, m.dec) + (m.unit === "%" ? " poin" : "") + " — Kukar " + (Math.abs(s) < Math.pow(10, -m.dec) / 2 ? "sama dengan provinsi" : (s > 0 ? "di atas" : "di bawah") + " angka provinsi") +
+        ket("Selisih " + fmtTanda(s, m.dec) + (m.unit === "%" ? " poin" : "") + ", Kukar " + (Math.abs(s) < Math.pow(10, -m.dec) / 2 ? "sama dengan provinsi" : (s > 0 ? "di atas" : "di bawah") + " angka provinsi") +
           (baik(kukar.v, Number(prov)) === null ? "" : baik(kukar.v, Number(prov)) ? " (lebih baik)" : " (kurang baik)") + ".");
     } else {
       if (!lain.length) return jawabPeringkat(p, it);
@@ -453,7 +453,7 @@
       html += ket(semua.map(function (x) { return esc(x.r.nama) + ": <b>" + satuan(m, x.v) + "</b>"; }).join("<br>"));
       if (kukar && lain.length === 1) {
         var d = kukar.v - lain[0].v, b2 = baik(kukar.v, lain[0].v);
-        html += ket("Selisih " + fmtTanda(d, m.dec) + (m.unit === "%" ? " poin" : "") + " — Kukar " + (Math.abs(d) < Math.pow(10, -m.dec) / 2 ? "sama dengan" : d > 0 ? "lebih tinggi dari" : "lebih rendah dari") + " " + esc(lain[0].r.nama) + (b2 === null ? "" : b2 ? " (lebih baik)" : " (kurang baik)") + ".");
+        html += ket("Selisih " + fmtTanda(d, m.dec) + (m.unit === "%" ? " poin" : "") + ", Kukar " + (Math.abs(d) < Math.pow(10, -m.dec) / 2 ? "sama dengan" : d > 0 ? "lebih tinggi dari" : "lebih rendah dari") + " " + esc(lain[0].r.nama) + (b2 === null ? "" : b2 ? " (lebih baik)" : " (kurang baik)") + ".");
       }
       var urut = urutBanding(m), pos = {}; urut.forEach(function (x, i) { pos[x.r.nama] = i + 1; });
       html += ket("Peringkat se-Kaltim (" + urut.length + " kab/kota): " + semua.map(function (x) { return esc(x.r.nama) + " ke-" + pos[x.r.nama]; }).join(", ") + ".", "color:var(--cb-ink-3)");
@@ -552,7 +552,7 @@
     if (semua.length >= 2) {
       var kecil = /\b(terkecil|tersedikit|paling (kecil|sedikit)|terendah)\b/.test(t);
       semua.sort(function (a, b) { return kecil ? a.v - b.v : b.v - a.v; });
-      html += "<b>" + esc(m.label) + " per kecamatan" + (meta.tahun ? " " + esc(meta.tahun) : "") + " — " + (kecil ? "terkecil" : "terbesar") + ": " + esc(semua[0].x.nama) + " (" + fmtAngka(semua[0].v, m.dec) + " " + esc(m.unit) + ")</b>";
+      html += "<b>" + esc(m.label) + " per kecamatan" + (meta.tahun ? " " + esc(meta.tahun) : "") + ", " + (kecil ? "terkecil" : "terbesar") + ": " + esc(semua[0].x.nama) + " (" + fmtAngka(semua[0].v, m.dec) + " " + esc(m.unit) + ")</b>";
       html += '<ol class="cb__urut">' + semua.map(function (y) { return "<li>" + esc(y.x.nama) + " <span>" + fmtAngka(y.v, m.dec) + "</span></li>"; }).join("") + "</ol>";
       html += ket("Sumber: " + esc(meta.sumber || "BPS Kabupaten Kutai Kartanegara"), "margin-top:8px;color:var(--cb-ink-3)") + tautanHtml(tautanTabel);
       return pesanBot(html, [["Penduduk Tenggarong", "penduduk kecamatan Tenggarong berapa?"], ["Minta data lengkap", "ajukan permintaan data " + m.label + " per kecamatan"]], { jenis: "kecamatan", tanya: p.asli });
@@ -670,8 +670,8 @@
     if (sahabat) { ALUR.d.nama = sahabat.profil.nama || sahabat.email; ALUR.d.no_hp = sahabat.profil.no_hp || ""; ALUR.d.email = sahabat.email; }
     if (ALUR.d.kebutuhan.length >= 8) return swalayanDulu(ALUR.d.kebutuhan);
     ALUR.langkah = "kebutuhan";
-    tanyaAlur("Baik. Tuliskan data atau informasi apa yang Anda butuhkan — sebut nama datanya, level wilayah (kabupaten/kecamatan/desa), dan tahunnya. Contoh: <i>jumlah penduduk per desa di Kecamatan Loa Kulu 2024</i>." +
-      ket("Kalau ternyata sudah tersedia dan bisa diunduh sendiri, saya tunjukkan langsung — tidak perlu menunggu petugas.", "margin-top:6px"));
+    tanyaAlur("Baik. Tuliskan data atau informasi apa yang Anda butuhkan. Sebut nama datanya, level wilayah (kabupaten/kecamatan/desa), dan tahunnya. Contoh: <i>jumlah penduduk per desa di Kecamatan Loa Kulu 2024</i>." +
+      ket("Kalau ternyata sudah tersedia dan bisa diunduh sendiri, saya tunjukkan langsung, tidak perlu menunggu petugas.", "margin-top:6px"));
   }
 
   /* ------------------------------------------------- layanan mandiri (swalayan)
@@ -722,7 +722,7 @@
     return out;
   }
 
-  var CHIP_SWALAYAN = [["Ya, sudah ketemu", "__cukup"], ["Belum sesuai — teruskan ke petugas", "__lanjut"], ["Batal", "batal"]];
+  var CHIP_SWALAYAN = [["Ya, sudah ketemu", "__cukup"], ["Belum sesuai, teruskan ke petugas", "__lanjut"], ["Batal", "batal"]];
   function tanyaSwalayan(html, chipsBaru) {
     ALUR.langkah = "swalayan";
     tanyaAlur(html, chipsBaru || CHIP_SWALAYAN);
@@ -737,7 +737,7 @@
     if (k.jenis === "indikator") {
       jawabIndikator(k.p, k.ci);
       d.ditawarkan = ["Angka " + k.ci.it.label + " (situs Indikator Strategis)"];
-      return tanyaSwalayan("Angka di atas <b>sudah terbit</b> dan boleh langsung dipakai — tinggal cantumkan sumbernya. Apakah itu yang Anda butuhkan?");
+      return tanyaSwalayan("Angka di atas <b>sudah terbit</b> dan boleh langsung dipakai. Tinggal cantumkan sumbernya. Apakah itu yang Anda butuhkan?");
     }
     if (k.jenis === "pengetahuan") {
       jawabButir(k.b, teks);
@@ -746,12 +746,12 @@
     if (k.jenis === "tersedia") {
       catatTawaran(teks, k.pilih.map(function (x) { return x.d; }));
       return tanyaSwalayan(catatanKoreksi(k.p) +
-        "<b>Sebentar — sepertinya ini sudah tersedia</b> dan bisa Anda unduh sendiri sekarang, tanpa menunggu petugas:" +
+        "<b>Sebentar, sepertinya ini sudah tersedia</b> dan bisa Anda unduh sendiri sekarang, tanpa menunggu petugas:" +
         k.pilih.map(function (x) { return kartuKatalog(x.d); }).join("") +
         ket("Apakah ini yang Anda cari?", "margin-top:8px"));
     }
     if (k.jenis === "resmi") {
-      var htmlR = catatanKoreksi(k.p) + "Yang Anda minta ada di katalog kami, tetapi <b>tidak bisa diunduh langsung</b> — statusnya <i>Permintaan resmi</i>, jadi memang perlu diteruskan ke petugas:" +
+      var htmlR = catatanKoreksi(k.p) + "Yang Anda minta ada di katalog kami, tetapi <b>tidak bisa diunduh langsung</b>. Statusnya <i>Permintaan resmi</i>, jadi memang perlu diteruskan ke petugas:" +
         k.pilih.map(function (x) { return kartuKatalog(x.d); }).join("") +
         ket("Saya lanjutkan permintaannya, ya.", "margin-top:8px");
       pesanBot(htmlR, [], { alat: false });
@@ -759,7 +759,7 @@
     }
     if (k.jenis === "terbatas") {
       var htmlT = catatanKoreksi(k.p) + (k.b ? PST.linkify(k.b.jawab) + tautanHtml(k.b.tautan) + ket("Yang paling mendekati di katalog:", "margin-top:10px;color:var(--cb-ink-3)")
-        : "Yang paling mendekati di katalog — perhatikan statusnya:");
+        : "Yang paling mendekati di katalog, perhatikan statusnya:");
       htmlT += k.pilih.map(function (x) { return kartuKatalog(x.d); }).join("");
       catatTawaran(teks, k.pilih.map(function (x) { return x.d; }));
       return tanyaSwalayan(htmlT + ket("Apakah ini sudah cukup, atau permintaannya tetap saya teruskan ke petugas?", "margin-top:8px"),
@@ -783,7 +783,7 @@
     return location.origin + DASAR_KATALOG + u;
   }
   function barisKatalog(d) {
-    var t = "• " + d.n + " — " + (d.lv !== "\u2014" ? "level terendah " + d.lv + ", " : "") + d.pd + " (sumber: " + d.sm + ")";
+    var t = "• " + d.n + ": " + (d.lv !== "\u2014" ? "level terendah " + d.lv + ", " : "") + d.pd + " (sumber: " + d.sm + ")";
     (d.ln || []).slice(0, 2).forEach(function (x) { t += "\n  " + x.l + ": " + urlPenuh(x.u); });
     return t;
   }
@@ -831,9 +831,9 @@
   function selesaiSwalayan() {
     var keb = ALUR.d.kebutuhan, jns = ALUR.d.hasilSwalayan; ALUR = null;
     var tutup = jns === "terbatas"
-      ? "Baik. Maaf yang Anda cari belum bisa kami sediakan — penjelasan di atas biasanya cukup untuk dicantumkan sebagai keterangan di laporan." +
+      ? "Baik. Maaf yang Anda cari belum bisa kami sediakan. Penjelasan di atas biasanya cukup untuk dicantumkan sebagai keterangan di laporan." +
         ket("Kalau perlu bantuan memilih angka pengganti yang paling mendekati, ajukan konsultasi daring; petugas kami bisa menemani menafsirkannya.", "margin-top:6px")
-      : "Senang bisa membantu — berarti tidak perlu menunggu petugas." +
+      : "Senang bisa membantu." +
         ket("Kalau nanti perlu rincian yang tidak ada di situ (tahun lain, wilayah lebih rinci, atau pecahan tertentu), tulis saja di sini; permintaan seperti itu saya teruskan ke petugas PST.", "margin-top:6px");
     pesanBot(tutup,
       [["Tanya data lain", "data apa saja yang tersedia"], ["Konsultasi daring", "mau konsultasi daring lewat zoom"], ["Cek status tiket", "cek status tiket saya"]], { alat: false });
@@ -852,7 +852,7 @@
     if (l === "konfirmasi") {
       var h = "<b>Periksa dulu:</b>" + ket("<b>Kebutuhan:</b> " + esc(d.kebutuhan) + "<br><b>Nama:</b> " + esc(d.nama) + "<br><b>HP:</b> " + esc(d.no_hp) + (d.pemanfaatan ? "<br><b>Keperluan:</b> " + esc(d.pemanfaatan) : ""), "margin-top:6px") +
         (d.ditawarkan && d.ditawarkan.length ? ket("Petugas akan diberi tahu bahwa Anda sudah melihat: " + esc(d.ditawarkan.join("; ")) + ".", "color:var(--cb-ink-3)") : "") +
-        ket("Setelah dikirim, petugas PST menghubungi Anda — biasanya dalam 3 hari kerja. Data yang tersedia bebas biaya.", "color:var(--cb-ink-3)");
+        ket("Setelah dikirim, petugas PST menghubungi Anda, biasanya dalam 3 hari kerja. Data yang tersedia bebas biaya.", "color:var(--cb-ink-3)");
       return tanyaAlur(h, [["Kirim permintaan", "__kirim"], ["Ubah kebutuhan", "__ubah:kebutuhan"], ["Ubah nomor HP", "__ubah:hp"], CHIP_BATAL]);
     }
   }
@@ -861,7 +861,7 @@
     pesanBot("Mengirim permintaan…", [], { alat: false });
     /* petugas perlu tahu apa yang sudah ditawarkan asisten, supaya tidak mengulang */
     var keb = d.kebutuhan;
-    if (d.ditawarkan && d.ditawarkan.length) keb += "\n\n— Asisten sudah menunjukkan: " + d.ditawarkan.join("; ") + ". Pemohon menyatakan belum sesuai.";
+    if (d.ditawarkan && d.ditawarkan.length) keb += "\n\nAsisten sudah menunjukkan: " + d.ditawarkan.join("; ") + ". Pemohon menyatakan belum sesuai.";
     PST.ajukanPermintaan({ nama: d.nama, no_hp: d.no_hp, email: d.email || null, kebutuhan: keb, pemanfaatan: d.pemanfaatan || null, halaman: location.pathname }).then(function (kode) {
       if (PST.catatAsisten) PST.catatAsisten({ pertanyaan: d.kebutuhan, jenis: "tiket-baru", halaman: location.pathname, sesi: SESI }).catch(function () {});
       pesanBot("<b>Permintaan terkirim.</b> Kode tiket Anda: <span class=\"kode\">" + esc(kode) + "</span>" +
@@ -906,7 +906,7 @@
       var jam = a.jam.filter(function (j) { return !ALUR.terpakai[d.tanggal + " " + j]; });
       return tanyaAlur("Tanggal <b>" + esc(PST.tgl(d.tanggal)) + "</b>. Pilih <b>jam</b> (WITA):", jam.map(function (j) { return [j, "__jam:" + j]; }).concat([["Ganti tanggal", "__ubah:tanggal"], CHIP_BATAL]));
     }
-    if (l === "kebutuhan") return tanyaAlur("Ceritakan <b>apa yang ingin dikonsultasikan</b> — data apa, untuk keperluan apa — supaya kami menyiapkan narasumber yang tepat.");
+    if (l === "kebutuhan") return tanyaAlur("Ceritakan <b>apa yang ingin dikonsultasikan</b> (data apa, untuk keperluan apa) supaya kami bisa menyiapkan narasumbernya.");
     if (l === "nama") return tanyaAlur("Siapa nama Anda?");
     if (l === "hp") return tanyaAlur("Nomor HP/WhatsApp yang bisa dihubungi? Tautan Zoom dan konfirmasi jadwal dikirim ke nomor ini.");
     if (l === "topik") {
@@ -956,7 +956,7 @@
       if (ALUR.jenis === "tiket") kirimTiket(); else kirimKonsultasi();
       return true;
     }
-    var hpSalah = "Nomor HP tampaknya belum benar — tulis angkanya saja, misalnya <i>0812xxxxxxx</i>.";
+    var hpSalah = "Nomor HP tampaknya belum benar. Tulis angkanya saja, misalnya <i>0812xxxxxxx</i>.";
     if (ALUR.jenis === "tiket") {
       if (l === "kebutuhan") { if (t.length < 8) tanyaAlur("Tolong tulis kebutuhannya sedikit lebih jelas (nama data, wilayah, tahun)."); else swalayanDulu(t); return true; }
       if (l === "swalayan") {
@@ -988,7 +988,7 @@
       if (!j || ALUR.aturan.jam.indexOf(j) === -1 || ALUR.terpakai[d.tanggal + " " + j]) langkahKonsultasi("jam"); else { d.jam = j; langkahKonsultasi("kebutuhan"); }
       return true;
     }
-    if (l === "kebutuhan") { if (t.length < 8) tanyaAlur("Ceritakan sedikit lebih jelas, ya — data apa dan untuk apa."); else { d.kebutuhan = t; langkahKonsultasi("nama"); } return true; }
+    if (l === "kebutuhan") { if (t.length < 8) tanyaAlur("Ceritakan sedikit lebih jelas, ya: data apa dan untuk apa."); else { d.kebutuhan = t; langkahKonsultasi("nama"); } return true; }
     if (l === "nama") { if (t.length < 2 || /^\d+$/.test(t)) tanyaAlur("Tulis nama Anda, ya."); else { d.nama = t; langkahKonsultasi("hp"); } return true; }
     if (l === "hp") { if (hp.length < 9 || hp.length > 15) tanyaAlur(hpSalah); else { d.no_hp = t; langkahKonsultasi("topik"); } return true; }
     if (l === "topik") {
@@ -1029,7 +1029,7 @@
     }
     if (kodeTunggu && /^\d{4}$/.test(t)) { var k = kodeTunggu; kodeTunggu = null; return cekKode(k, t); }
     if (/\b(cek|status|periksa)\b/i.test(t) && /\btiket\b/i.test(t)) {
-      return pesanBot("Ketik kode tiket Anda — bentuknya <span class='kode'>PST-2609-0042</span> untuk permintaan data atau <span class='kode'>KON-2609-0007</span> untuk konsultasi daring — lalu empat digit terakhir nomor HP Anda. Boleh sekaligus dalam satu pesan.", [], { alat: false });
+      return pesanBot("Ketik kode tiket Anda (bentuknya <span class='kode'>PST-2609-0042</span> untuk permintaan data atau <span class='kode'>KON-2609-0007</span> untuk konsultasi daring), lalu empat digit terakhir nomor HP Anda. Boleh sekaligus dalam satu pesan.", [], { alat: false });
     }
 
     var p = pahami(t), n = p.niat, e = p.ent;
@@ -1135,10 +1135,10 @@
       var ada3 = hasil.some(function (x) { return x.d.st === "ada"; });
       catatTawaran(p.teks, hasil.map(function (x) { return x.d; }));
       return pesanBot(catatanKoreksi(p) +
-        (ada3 ? "Ini yang cocok di katalog — yang berstatus <b>Unduh di web</b> bisa langsung diambil dari tautannya:" :
+        (ada3 ? "Ini yang cocok di katalog. Yang berstatus <b>Unduh di web</b> bisa langsung diambil dari tautannya:" :
                "Ini yang paling mendekati di katalog:") +
         hasil.map(function (x) { return kartuKatalog(x.d); }).join("") +
-        ket("Bukan yang dicari, atau perlu rincian lain? Ajukan permintaan data — petugas yang mencarikan.", "margin-top:8px;color:var(--cb-ink-3)"),
+        ket("Bukan yang dicari, atau perlu rincian lain? Ajukan permintaan data, petugas yang mencarikan.", "margin-top:8px;color:var(--cb-ink-3)"),
         [["Ajukan permintaan data ini", "ajukan permintaan data " + kebutuhan], ["Konsultasi daring", "mau konsultasi daring lewat zoom"], ["Cek status tiket", "cek status tiket saya"]], { jenis: "katalog", skor: hasil[0].skor, tanya: p.asli });
     }
     if (hasil.length) {
@@ -1146,10 +1146,10 @@
       /* hanya kata umum yang cocok (mis. "desa"): anggap belum terjawab, tetapi tunjukkan yang agak dekat */
       return pesanBot(catatanKoreksi(p) + "Saya belum menemukan <b>" + esc(kebutuhan) + "</b> di katalog. Yang agak mendekati:" +
         hasil.slice(0, 2).map(function (x) { return kartuKatalog(x.d); }).join("") +
-        ket("Kalau bukan itu, ajukan permintaan data — petugas PST yang mencarikan, termasuk data instansi lain bila kami tahu sumbernya.", "margin-top:8px;color:var(--cb-ink-3)"),
+        ket("Kalau bukan itu, ajukan permintaan data, petugas PST yang mencarikan, termasuk data instansi lain bila kami tahu sumbernya.", "margin-top:8px;color:var(--cb-ink-3)"),
         [["Ajukan permintaan data ini", "ajukan permintaan data " + kebutuhan], ["Konsultasi daring", "mau konsultasi daring lewat zoom"], ["Lihat katalog lengkap", "data apa saja yang tersedia"]], { jenis: "kosong", skor: hasil[0].skor, tanya: p.asli });
     }
-    return pesanBot(catatanKoreksi(p) + "Saya belum menemukan itu di katalog. Coba sebutkan nama datanya — misalnya <i>jumlah penduduk per kecamatan</i>, <i>angka kemiskinan</i>, atau <i>PDRB</i> — atau ajukan permintaan data supaya petugas yang mencarikan.",
+    return pesanBot(catatanKoreksi(p) + "Saya belum menemukan itu di katalog. Coba sebutkan nama datanya, misalnya <i>jumlah penduduk per kecamatan</i>, <i>angka kemiskinan</i>, atau <i>PDRB</i>, atau ajukan permintaan data supaya petugas yang mencarikan.",
       [["Ajukan permintaan data", "ajukan permintaan data " + kebutuhan], ["Lihat katalog lengkap", "data apa saja yang tersedia"], ["Konsultasi daring", "mau konsultasi daring lewat zoom"], ["Hubungi PST", "jam layanan dan alamat PST"]], { jenis: "kosong", skor: 0, tanya: p.asli });
   }
 

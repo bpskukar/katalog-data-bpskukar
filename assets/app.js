@@ -648,7 +648,7 @@ window.PST = (function () {
       var s = document.createElement("script");
       s.src = TAUTAN_PINTAR.indikator + "assets/data.js";
       s.onload = function () { window.INDIKATOR_AWAL ? ok(window.INDIKATOR_AWAL) : gagal(new Error("Berkas data.js tidak berisi INDIKATOR_AWAL.")); };
-      s.onerror = function () { janjiAwal = null; gagal(new Error("Tidak bisa memuat " + s.src + " — pastikan situs indikator sudah terpasang di alamat itu.")); };
+      s.onerror = function () { janjiAwal = null; gagal(new Error("Tidak bisa memuat " + s.src + ". Pastikan situs indikator sudah terpasang di alamat itu.")); };
       document.head.appendChild(s);
     });
     return janjiAwal;
@@ -896,7 +896,7 @@ window.PST = (function () {
   function spandukDemo() {
     if (GAGAL_MUAT) {
       return '<div class="msg msg--err" style="margin:0;border-radius:0;padding:11px 22px;font-size:13px">' +
-        '<b>Tidak tersambung ke basis data.</b> Pustaka Supabase gagal dimuat dari cdn.jsdelivr.net — ' +
+        '<b>Tidak tersambung ke basis data.</b> Pustaka Supabase gagal dimuat dari cdn.jsdelivr.net, ' +
         'biasanya karena jaringan kantor memblokirnya. Catatan yang dibuat sekarang <b>tidak akan tersimpan</b>. ' +
         'Muat ulang halaman, atau unduh berkas pustakanya dan letakkan di folder assets/ (lihat PANDUAN-PASANG.md).</div>';
     }

@@ -36,7 +36,7 @@
           '<div class="tb__j"><span class="tb__jenis' + (t.sumber === "api" ? " api" : "") + '">' + esc(JENIS[t.jenis] || t.jenis) + (t.sumber === "api" ? " · API" : "") + "</span>" +
             (t.tautan ? '<a class="lnk" href="' + esc(t.tautan) + '" target="_blank" rel="noopener">' + esc(t.judul) + "</a>" : esc(t.judul)) + "</div>" +
           (t.ringkas ? '<div class="tb__m">' + esc(t.ringkas) + "</div>" : "") +
-          '<div class="tb__m">' + (t.aktif === false ? "Disembunyikan dari beranda. " : "") + (lewat ? "Agenda sudah lewat — tidak tampil di beranda. " : "") + "</div>" +
+          '<div class="tb__m">' + (t.aktif === false ? "Disembunyikan dari beranda. " : "") + (lewat ? "Agenda sudah lewat, tidak tampil di beranda. " : "") + "</div>" +
           '<div class="tb__aksi">' +
             '<button type="button" data-aksi="aktif">' + (t.aktif === false ? "Tampilkan" : "Sembunyikan") + "</button>" +
             '<button type="button" data-aksi="ubah">' + (t.sumber === "api" ? "Ringkasan" : "Ubah") + "</button>" +
@@ -69,7 +69,7 @@
       if (lama && lama.sumber !== "api") row.id = lama.id;
       if (!row.id && (!row.judul || !row.tanggal)) { PST.pesan("msgTerbitan", "warn", "Judul dan tanggal wajib diisi."); return; }
       el("tbSimpan").disabled = true;
-      PST.simpanTerbitan(row).then(function () { PST.pesan("msgTerbitan", "ok", "Tersimpan — tampil di beranda."); isiForm(null); return muat(); })
+      PST.simpanTerbitan(row).then(function () { PST.pesan("msgTerbitan", "ok", "Tersimpan, tampil di beranda."); isiForm(null); return muat(); })
         .catch(function (er) { PST.pesan("msgTerbitan", "err", er.message); }).then(function () { el("tbSimpan").disabled = false; });
     };
     el("tbDaftar").addEventListener("click", function (e) {
