@@ -23,12 +23,12 @@
 <title>Katalog Data & Layanan PST · PINTAR Kukar</title>
 
 <!-- Bingkai & tema bersama PINTAR Kukar: satu salinan di akar domain (repositori beranda) -->
-<script src="/assets/pintar.js?v=20261231b" data-situs="katalog"></script>
+<script src="/assets/pintar.js?v=20261231c" data-situs="katalog"></script>
 <link rel="preload" href="/assets/huruf/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/huruf/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/pintar.css?v=20261231b">
-<link rel="stylesheet" href="assets/theme.css?v=20261231b">
-<link rel="stylesheet" href="assets/asisten.css?v=20261231b">
+<link rel="stylesheet" href="/assets/pintar.css?v=20261231c">
+<link rel="stylesheet" href="assets/theme.css?v=20261231c">
+<link rel="stylesheet" href="assets/asisten.css?v=20261231c">
 
 <style>
 /* saringan: dua baris tipis yang menempel di bawah bilah; topik digulir ke samping */
@@ -97,36 +97,32 @@ h2.katalog-kepala { margin-top:56px; }
 </head>
 <body>
 
-<section class="hero">
-  <div class="hero__in hero__grid">
-    <div>
-      <p class="kicker">BPS Kabupaten Kutai Kartanegara · Pelayanan Statistik Terpadu</p>
-      <h1>Katalog Data BPS Kutai Kartanegara</h1>
-      <p class="lede">Daftar data yang bisa diperoleh dari BPS Kabupaten Kutai Kartanegara. Setiap data dilengkapi tingkat wilayah, periode, cara mendapatkannya, dan tautan ke publikasi atau tabelnya.</p>
-      <div class="pcari">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-        <input type="search" id="q" placeholder="Cari data, misalnya kemiskinan, PDRB, atau upah" aria-label="Cari ragam data">
-      </div>
-      <div class="pcontoh">Sering dicari:
-        <button type="button" data-cari="penduduk miskin">penduduk miskin</button>
-        <button type="button" data-cari="jumlah penduduk">jumlah penduduk</button>
-        <button type="button" data-cari="PDRB">PDRB</button>
-        <button type="button" data-cari="IPM">IPM</button>
-        <button type="button" data-cari="desa">data per desa</button>
-      </div>
+<section class="hero hero--tumpu">
+  <div class="hero__in">
+    <h1>Katalog Data BPS Kutai Kartanegara</h1>
+    <p class="lede">Daftar data yang bisa diperoleh dari BPS Kabupaten Kutai Kartanegara. Setiap data dilengkapi tingkat wilayah, periode, cara mendapatkannya, dan tautan ke publikasi atau tabelnya.</p>
+    <div class="pcari">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input type="search" id="q" placeholder="Cari data, misalnya kemiskinan, PDRB, atau upah" aria-label="Cari ragam data">
     </div>
-    <aside class="hpanel" aria-label="Isi katalog">
-      <p class="hpanel__j">Isi katalog</p>
-      <p class="hpanel__k" id="katTgl">Diperbarui 31 Desember 2026</p>
-      <div class="mini-grid">
-        <div class="mini"><div class="mini__value" id="nTotal">89</div><div class="mini__label">ragam data terdaftar</div></div>
-        <div class="mini"><div class="mini__value ada" id="nAda">58</div><div class="mini__label">bisa diunduh langsung</div></div>
-        <div class="mini"><div class="mini__value mohon" id="nMohon">6</div><div class="mini__label">lewat permintaan resmi</div></div>
-        <div class="mini"><div class="mini__value tidak" id="nTidak">10</div><div class="mini__label">tidak tersedia di kabupaten</div></div>
-      </div>
-    </aside>
+    <div class="pcontoh">Sering dicari:
+      <button type="button" data-cari="penduduk miskin">penduduk miskin</button>
+      <button type="button" data-cari="jumlah penduduk">jumlah penduduk</button>
+      <button type="button" data-cari="PDRB">PDRB</button>
+      <button type="button" data-cari="IPM">IPM</button>
+      <button type="button" data-cari="desa">data per desa</button>
+    </div>
   </div>
 </section>
+
+<div class="wrap tumpu">
+  <div class="papan" aria-label="Isi katalog">
+    <div class="papan__i"><span class="papan__l">Ragam data terdaftar</span><span class="papan__n" id="nTotal">89</span><span class="papan__k" id="katTgl">Diperbarui 31 Desember 2026</span></div>
+    <div class="papan__i"><span class="papan__l">Bisa diunduh langsung</span><span class="papan__n" id="nAda">58</span><span class="papan__k">sudah terbit di laman BPS</span></div>
+    <div class="papan__i"><span class="papan__l">Lewat permintaan resmi</span><span class="papan__n" id="nMohon">6</span><span class="papan__k">diajukan ke PST BPS Kukar</span></div>
+    <div class="papan__i"><span class="papan__l">Tidak tersedia di kabupaten</span><span class="papan__n" id="nTidak">10</span><span class="papan__k">sebagian ada di tingkat provinsi</span></div>
+  </div>
+</div>
 
 <div class="wrap isi">
 
@@ -212,15 +208,15 @@ h2.katalog-kepala { margin-top:56px; }
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" crossorigin="anonymous"></script>
-<script src="assets/config.js?v=20261231b"></script>
-<script src="assets/katalog.js?v=20261231b"></script>
-<script src="assets/cari.js?v=20261231b"></script>
-<script src="assets/pengetahuan.js?v=20261231b"></script>
-<script src="assets/descan-tahu.js?v=20261231b"></script>
-<script src="assets/glosarium.js?v=20261231b"></script>
-<script src="assets/terbitan-awal.js?v=20261231b"></script>
-<script src="assets/paham.js?v=20261231b"></script>
-<script src="assets/app.js?v=20261231b"></script>
+<script src="assets/config.js?v=20261231c"></script>
+<script src="assets/katalog.js?v=20261231c"></script>
+<script src="assets/cari.js?v=20261231c"></script>
+<script src="assets/pengetahuan.js?v=20261231c"></script>
+<script src="assets/descan-tahu.js?v=20261231c"></script>
+<script src="assets/glosarium.js?v=20261231c"></script>
+<script src="assets/terbitan-awal.js?v=20261231c"></script>
+<script src="assets/paham.js?v=20261231c"></script>
+<script src="assets/app.js?v=20261231c"></script>
 <script>
 (function () {
   "use strict";
@@ -383,6 +379,6 @@ h2.katalog-kepala { margin-top:56px; }
   }
 })();
 </script>
-<script src="assets/chat.js?v=20261231b"></script>
+<script src="assets/chat.js?v=20261231c"></script>
 </body>
 </html>
