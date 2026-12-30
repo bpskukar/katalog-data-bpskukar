@@ -136,7 +136,7 @@ Yang mengikatnya:
   repositori ini lewat jalur `/katalog-data-bpskukar/assets/config.js`, jadi kunci Supabase
   cukup diisi di satu tempat.
 - **Angka diperbarui sendiri**: bagian yang dipetakan ke tabel dinamis **Web API BPS**
-  (angka kartu, deret grafik tahunan, kartogram) ditarik tiap hari pukul 02.00 WITA dari
+  (angka kartu, deret grafik tahunan, peta) ditarik tiap hari pukul 02.00 WITA dari
   dalam basis data dan diterbitkan otomatis bila ada rilis baru; narasi dan sorotan tetap
   ditulis pegawai. Panel *Sumber otomatis* di tab Indikator mengatur pemetaannya.
 

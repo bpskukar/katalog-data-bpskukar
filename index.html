@@ -23,12 +23,12 @@
 <title>Katalog Data & Layanan PST · PINTAR Kukar</title>
 
 <!-- Bingkai & tema bersama PINTAR Kukar: satu salinan di akar domain (repositori beranda) -->
-<script src="/assets/pintar.js?v=20261231c" data-situs="katalog"></script>
+<script src="/assets/pintar.js?v=20261231d" data-situs="katalog"></script>
 <link rel="preload" href="/assets/huruf/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/huruf/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/pintar.css?v=20261231c">
-<link rel="stylesheet" href="assets/theme.css?v=20261231c">
-<link rel="stylesheet" href="assets/asisten.css?v=20261231c">
+<link rel="stylesheet" href="/assets/pintar.css?v=20261231d">
+<link rel="stylesheet" href="assets/theme.css?v=20261231d">
+<link rel="stylesheet" href="assets/asisten.css?v=20261231d">
 
 <style>
 /* saringan: dua baris tipis yang menempel di bawah bilah; topik digulir ke samping */
@@ -98,20 +98,24 @@ h2.katalog-kepala { margin-top:56px; }
 <body>
 
 <section class="hero hero--tumpu">
-  <div class="hero__in">
-    <h1>Katalog Data BPS Kutai Kartanegara</h1>
-    <p class="lede">Daftar data yang bisa diperoleh dari BPS Kabupaten Kutai Kartanegara. Setiap data dilengkapi tingkat wilayah, periode, cara mendapatkannya, dan tautan ke publikasi atau tabelnya.</p>
-    <div class="pcari">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-      <input type="search" id="q" placeholder="Cari data, misalnya kemiskinan, PDRB, atau upah" aria-label="Cari ragam data">
+  <div class="hero__in hero__dua">
+    <div>
+      <h1>Katalog Data BPS Kutai Kartanegara</h1>
+      <p class="lede">Daftar data yang bisa diperoleh dari BPS Kabupaten Kutai Kartanegara. Setiap data dilengkapi tingkat wilayah, periode, cara mendapatkannya, dan tautan ke publikasi atau tabelnya.</p>
+      <div class="pcari">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input type="search" id="q" placeholder="Cari data, misalnya kemiskinan, PDRB, atau upah" aria-label="Cari ragam data">
+      </div>
+      <div class="pcontoh">Sering dicari:
+        <button type="button" data-cari="penduduk miskin">penduduk miskin</button>
+        <button type="button" data-cari="jumlah penduduk">jumlah penduduk</button>
+        <button type="button" data-cari="PDRB">PDRB</button>
+        <button type="button" data-cari="IPM">IPM</button>
+        <button type="button" data-cari="desa">data per desa</button>
+      </div>
     </div>
-    <div class="pcontoh">Sering dicari:
-      <button type="button" data-cari="penduduk miskin">penduduk miskin</button>
-      <button type="button" data-cari="jumlah penduduk">jumlah penduduk</button>
-      <button type="button" data-cari="PDRB">PDRB</button>
-      <button type="button" data-cari="IPM">IPM</button>
-      <button type="button" data-cari="desa">data per desa</button>
-    </div>
+    <!-- jumlah ragam data tiap topik; memilih satu = menyaring daftar di bawah -->
+    <div class="hero__gambar topik" id="topikGrafik"></div>
   </div>
 </section>
 
@@ -208,15 +212,15 @@ h2.katalog-kepala { margin-top:56px; }
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" crossorigin="anonymous"></script>
-<script src="assets/config.js?v=20261231c"></script>
-<script src="assets/katalog.js?v=20261231c"></script>
-<script src="assets/cari.js?v=20261231c"></script>
-<script src="assets/pengetahuan.js?v=20261231c"></script>
-<script src="assets/descan-tahu.js?v=20261231c"></script>
-<script src="assets/glosarium.js?v=20261231c"></script>
-<script src="assets/terbitan-awal.js?v=20261231c"></script>
-<script src="assets/paham.js?v=20261231c"></script>
-<script src="assets/app.js?v=20261231c"></script>
+<script src="assets/config.js?v=20261231d"></script>
+<script src="assets/katalog.js?v=20261231d"></script>
+<script src="assets/cari.js?v=20261231d"></script>
+<script src="assets/pengetahuan.js?v=20261231d"></script>
+<script src="assets/descan-tahu.js?v=20261231d"></script>
+<script src="assets/glosarium.js?v=20261231d"></script>
+<script src="assets/terbitan-awal.js?v=20261231d"></script>
+<script src="assets/paham.js?v=20261231d"></script>
+<script src="assets/app.js?v=20261231d"></script>
 <script>
 (function () {
   "use strict";
@@ -238,6 +242,20 @@ h2.katalog-kepala { margin-top:56px; }
     b.setAttribute("aria-pressed", "false"); b.textContent = t;
     fTopik.appendChild(b);
   });
+
+  /* grafik topik di kepala halaman */
+  (function () {
+    var w = document.getElementById("topikGrafik"), n = {}, besar = 0;
+    DATA.forEach(function (d) { n[d.t] = (n[d.t] || 0) + 1; besar = Math.max(besar, n[d.t]); });
+    w.innerHTML = '<div class="topik__j"><b>Isi katalog menurut topik</b><span>Ragam data</span></div>' + topik.map(function (t) {
+      return '<button type="button" data-t="' + esc(t) + '" aria-label="' + esc(t) + ": " + n[t] + ' ragam data. Tampilkan"><span>' + esc(t) + '</span><i style="--p:' + Math.round(n[t] / besar * 100) + '%"></i><b>' + n[t] + "</b></button>";
+    }).join("");
+    w.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-t]"); if (!b) return;
+      PST.qa("#fTopik .fbtn").forEach(function (x) { if (x.dataset.v === b.dataset.t) x.click(); });
+      document.querySelector(".katalog-kepala").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  })();
 
   /* daftar */
   var html = "";
@@ -379,6 +397,6 @@ h2.katalog-kepala { margin-top:56px; }
   }
 })();
 </script>
-<script src="assets/chat.js?v=20261231c"></script>
+<script src="assets/chat.js?v=20261231d"></script>
 </body>
 </html>

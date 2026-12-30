@@ -313,7 +313,7 @@ PINTAR Kukar menyatukan tiga situs di satu domain `bpskukar.github.io`: beranda 
 
 Cara kerja tab Indikator:
 
-- Kiri: daftar bagian (kartu indikator, sorotan, deret kemiskinan/PDRB/IPM, kartogram,
+- Kiri: daftar bagian (kartu indikator, sorotan, deret kemiskinan/PDRB/IPM, peta,
   teks, narasi, rekomendasi, sumber). Kanan: tabel/formulir bagian yang dipilih.
 - **Pratinjau** membuka situs indikator dengan isi yang sedang disunting (hanya terlihat di
   peramban ini, belum terbit). **Simpan & terbitkan** menulis ke server; situs indikator dan
@@ -349,7 +349,7 @@ sehingga pegawai tidak perlu mengetik ulang setiap rilis. Pembagiannya:
 |---|---|
 | Angka kartu indikator + tahun pada keterangannya (mis. "IPM · Tahun 2026") | Catatan singkat, label kecil ("Turun dari 7,28%"), ikon, warna |
 | Deret grafik tahunan: kemiskinan (P0/P1/P2/garis), IPM, PDRB tahunan (ADHB/ADHK/LPE) | Judul & keterangan grafik, PDRB triwulanan |
-| Kartogram Kaltim: angka kemiskinan dan penduduk per kabupaten/kota | Sorotan (kotak berwarna), narasi, rekomendasi, pengantar, sumber |
+| Peta Kaltim: angka kemiskinan dan penduduk per kabupaten/kota | Sorotan (kotak berwarna), narasi, rekomendasi, pengantar, sumber |
 
 Setiap penarikan yang menemukan angka baru menerbitkan **versi baru** dengan catatan
 "Otomatis: Web API BPS …" — tercatat di *Riwayat versi* (bisa dipulihkan) dan di *Log sinkron*.

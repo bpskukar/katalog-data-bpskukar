@@ -11,12 +11,12 @@
 <meta name="apple-mobile-web-app-title" content="PINTAR Kukar">
 <meta name="mobile-web-app-capable" content="yes">
 <!-- Bingkai & tema bersama PINTAR Kukar: satu salinan di akar domain (repositori beranda) -->
-<script src="/assets/pintar.js?v=20261231c" data-situs="pegawai"></script>
+<script src="/assets/pintar.js?v=20261231d" data-situs="pegawai"></script>
 <link rel="preload" href="/assets/huruf/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/huruf/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/pintar.css?v=20261231c">
-<link rel="stylesheet" href="assets/theme.css?v=20261231c">
-<link rel="stylesheet" href="assets/asisten.css?v=20261231c">
+<link rel="stylesheet" href="/assets/pintar.css?v=20261231d">
+<link rel="stylesheet" href="assets/theme.css?v=20261231d">
+<link rel="stylesheet" href="assets/asisten.css?v=20261231d">
 <style>
 /* tab menempel di bawah bilah supaya pindah tab tidak perlu menggulir balik ke atas */
 .tabs { position:sticky; top:var(--atas); z-index:20; display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; margin:-36px calc(-1 * var(--tepi)) 26px; padding:0 calc(var(--tepi) - 10px); background:var(--bg); border-bottom:1px solid var(--line-2); }
@@ -417,7 +417,7 @@
       </div>
 
       <details class="pb-lengkap">
-        <summary>Penyunting lengkap: semua bagian situs (angka, grafik, teks, kartogram, kecamatan)</summary>
+        <summary>Penyunting lengkap: semua bagian situs (angka, grafik, teks, peta, kecamatan)</summary>
       <div class="ind-wrap">
         <aside class="card" style="padding:14px 14px 10px">
           <div id="indStatus"></div>
@@ -449,7 +449,7 @@
 
           <div id="subOtomatis" hidden>
             <p class="sec__note">Angka yang dipetakan di sini ditarik dari <b>tabel dinamis Web API BPS</b> setiap hari pukul 02.00 WITA dan diterbitkan otomatis bila ada angka baru
-              (versi baru + catatan “Otomatis”). Yang bisa otomatis: angka kartu, deret grafik tahunan, dan kartogram. Narasi, sorotan, dan rekomendasi tetap ditulis pegawai.</p>
+              (versi baru + catatan “Otomatis”). Yang bisa otomatis: angka kartu, deret grafik tahunan, dan peta. Narasi, sorotan, dan rekomendasi tetap ditulis pegawai.</p>
             <div id="soMsg"></div>
             <div class="card" style="margin-bottom:14px"><div class="card__title">Sambungan</div><div id="soStatus"><div class="empty" style="padding:10px">Memuat…</div></div></div>
 
@@ -630,21 +630,21 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" crossorigin="anonymous"></script>
-<script src="assets/config.js?v=20261231c"></script>
-<script src="assets/katalog.js?v=20261231c"></script>
-<script src="assets/cari.js?v=20261231c"></script>
-<script src="assets/pengetahuan.js?v=20261231c"></script>
-<script src="assets/descan-tahu.js?v=20261231c"></script>
-<script src="assets/glosarium.js?v=20261231c"></script>
-<script src="assets/paham.js?v=20261231c"></script>
-<script src="assets/app.js?v=20261231c"></script>
-<script src="assets/admin.js?v=20261231c"></script>
-<script src="assets/terbitan-awal.js?v=20261231c"></script>
-<script src="assets/indikator-admin.js?v=20261231c"></script>
-<script src="assets/pembaruan-admin.js?v=20261231c"></script>
-<script src="assets/terbitan-admin.js?v=20261231c"></script>
-<script src="assets/asisten-admin.js?v=20261231c"></script>
-<script src="assets/sumber-otomatis.js?v=20261231c"></script>
-<script src="assets/chat.js?v=20261231c"></script>
+<script src="assets/config.js?v=20261231d"></script>
+<script src="assets/katalog.js?v=20261231d"></script>
+<script src="assets/cari.js?v=20261231d"></script>
+<script src="assets/pengetahuan.js?v=20261231d"></script>
+<script src="assets/descan-tahu.js?v=20261231d"></script>
+<script src="assets/glosarium.js?v=20261231d"></script>
+<script src="assets/paham.js?v=20261231d"></script>
+<script src="assets/app.js?v=20261231d"></script>
+<script src="assets/admin.js?v=20261231d"></script>
+<script src="assets/terbitan-awal.js?v=20261231d"></script>
+<script src="assets/indikator-admin.js?v=20261231d"></script>
+<script src="assets/pembaruan-admin.js?v=20261231d"></script>
+<script src="assets/terbitan-admin.js?v=20261231d"></script>
+<script src="assets/asisten-admin.js?v=20261231d"></script>
+<script src="assets/sumber-otomatis.js?v=20261231d"></script>
+<script src="assets/chat.js?v=20261231d"></script>
 </body>
 </html>
