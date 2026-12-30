@@ -9,7 +9,7 @@
   position: fixed; right: 18px; bottom: calc(var(--bawah, 0px) + 18px); z-index: 180;
   font-family: "Inter", "Inter Pengganti", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 14px; line-height: 1.5; color: var(--cb-ink);
-  --cb-biru: var(--rupa, #1D5FAD); --cb-biru-2: var(--hero-b, #1A569F); --cb-biru-tua: var(--rupa-tua, #0F3B6E); --cb-wash: var(--rupa-wash, #E8F0FB);
+  --cb-biru: var(--rupa, #1D5FAD); --cb-biru-2: var(--rupa-2, #1A569F); --cb-biru-tua: var(--rupa-tua, #0F3B6E); --cb-wash: var(--rupa-wash, #E8F0FB);
   --cb-bg: #F4F7FB; --cb-panel: #FFFFFF; --cb-line: #E1E8F0; --cb-line-2: #C9D5E3;
   --cb-ink: #1B2A3F; --cb-ink-2: #46556B; --cb-ink-3: #64748B; --cb-link: var(--rupa-teks, #17519A); --cb-teks-biru: var(--rupa-teks, #17519A);
   --cb-ada: #1E7A44; --cb-ada-bg: #E3F5EA; --cb-mohon: #8A5208; --cb-mohon-bg: #FFF1DD;
@@ -17,7 +17,7 @@
   --cb-bayang: 0 8px 28px rgba(15,59,110,.18);
 }
 :root[data-theme="dark"] .cb {
-  --cb-biru: var(--rupa, #2B69BA); --cb-biru-2: var(--hero-c, #1B4A83); --cb-biru-tua: var(--rupa-tua, #0B1E36); --cb-wash: var(--rupa-wash, #1B2E48);
+  --cb-biru: var(--rupa, #2B69BA); --cb-biru-2: var(--rupa-2, #1B4A83); --cb-biru-tua: var(--rupa-tua, #0B1E36); --cb-wash: var(--rupa-wash, #1B2E48);
   --cb-bg: #0F1A2A; --cb-panel: #172436; --cb-line: #2A3B52; --cb-line-2: #3A4F6B;
   --cb-ink: #E8EEF6; --cb-ink-2: #C3CEDD; --cb-ink-3: #9AA9BE; --cb-link: var(--rupa-teks, #8FC1F7); --cb-teks-biru: var(--rupa-teks, #8FC1F7);
   --cb-ada: #7EDCA6; --cb-ada-bg: #173626; --cb-mohon: #F5C270; --cb-mohon-bg: #3A2A10;
@@ -45,7 +45,7 @@
 .cb__panel[hidden] { display: none; }
 .cb__kepala {
   display: flex; justify-content: space-between; align-items: center; padding: 14px 16px;
-  background: linear-gradient(112deg, var(--hero-a, #0F3B6E), var(--hero-c, #1D5FAD)); color: #fff;
+  background: var(--bingkai, #0F3B6E); color: #fff;
 }
 .cb__kepala b { display: block; font-family: "Plus Jakarta Sans", "Jakarta Pengganti", sans-serif; font-size: 14px; }
 .cb__kepala span { font-size: 11px; color: rgba(255,255,255,.8); }

@@ -15,8 +15,6 @@
 
 /* ---------------- kepala bagian ---------------- */
 .head { padding:0; }
-.head h1 { font-weight:800; font-size:clamp(1.7rem,3vw,2.2rem); line-height:1.15; letter-spacing:-.026em; margin:0 0 12px; text-wrap:balance; }
-.head p { margin:0; max-width:66ch; color:var(--ink-2); }
 h2.sec, .legend h2 { font:800 clamp(1.3rem,2.4vw,1.6rem)/1.2 var(--f-disp); letter-spacing:-.022em; margin:0 0 6px; }
 .sec__note { color:var(--ink-2); font-size:15px; margin:0 0 20px; max-width:72ch; }
 .isi { padding-block:36px 72px; }
@@ -45,11 +43,11 @@ h2.sec, .legend h2 { font:800 clamp(1.3rem,2.4vw,1.6rem)/1.2 var(--f-disp); lett
 .summary { display:grid; grid-template-columns:repeat(4,1fr); background:var(--panel); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--bayang); overflow:hidden; }
 .summary > div { padding:18px 20px; border-left:1px solid var(--line); }
 .summary > div:first-child { border-left:0; }
-.summary .n, .mini__value.ada, .mini__value.mohon, .mini__value.tidak { font-variant-numeric:tabular-nums; }
+.summary .n { font-variant-numeric:tabular-nums; }
 .summary .n { font:800 1.9rem/1 var(--f-disp); letter-spacing:-.03em; color:var(--rupa-teks); }
 .summary .l { font-size:13.5px; color:var(--ink-3); margin-top:7px; line-height:1.4; }
-.n.ada, .mini__value.ada { color:var(--s-ada) !important; } .n.mohon, .mini__value.mohon { color:var(--s-mohon) !important; }
-.n.tidak, .mini__value.tidak { color:var(--s-tidak) !important; } .n.prov { color:var(--s-prov) !important; }
+.n.ada { color:var(--s-ada) !important; } .n.mohon { color:var(--s-mohon) !important; }
+.n.tidak { color:var(--s-tidak) !important; } .n.prov { color:var(--s-prov) !important; }
 
 /* ---------------- kendali form ---------------- */
 label.fl, span.fl { display:block; font:600 13px/1.4 var(--f-disp); color:var(--ink); margin:0 0 6px; }
