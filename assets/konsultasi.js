@@ -8,8 +8,7 @@
   var HARI = ["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
 
   el("spanduk").innerHTML = PST.spandukDemo();
-  el("kontak").innerHTML = "<b>" + esc(K.NAMA_SATKER) + "</b> &mdash; " + esc(K.ALAMAT) + " · " + esc(K.TELEPON) + " · " + esc(K.JAM_LAYANAN) + ".";
-  PST.sesi().then(function (s) { el("navbar").innerHTML = PST.nav("konsultasi.html", s); PST.pasangKeluar();
+  PST.sesi().then(function (s) { PST.nav("konsultasi.html", s);
     if (s && s.jenis === "sahabat") {
       el("kNama").value = s.profil.nama || ""; el("kHp").value = s.profil.no_hp || ""; el("kEmail").value = s.email || "";
       el("kInstansi").value = s.profil.nama_instansi || "";

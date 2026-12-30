@@ -8,15 +8,11 @@
 
   el("spanduk").innerHTML = PST.spandukDemo();
   el("jamLayanan").textContent = K.JAM_LAYANAN;
-  el("kontak").innerHTML = "<b>" + esc(K.NAMA_SATKER) + "</b> &mdash; " + esc(K.ALAMAT) +
-    " · telepon " + esc(K.TELEPON) + " · surel <a href='mailto:" + esc(K.SUREL) + "'>" + esc(K.SUREL) + "</a>" +
-    " · " + esc(K.JAM_LAYANAN) + ".";
   el("dKategori").innerHTML = '<option value=""></option>' + PST.opsi(B.kategoriInstansi);
   el("pGuna").innerHTML = '<option value=""></option>' + PST.opsi(B.pemanfaatan);
 
   PST.sesi().then(function (s) {
-    el("navbar").innerHTML = PST.nav("sahabat.html", s);
-    PST.pasangKeluar();
+    PST.nav("sahabat.html", s);
     if (s && s.jenis === "sahabat") { SESI = s; masukAkun(); }
     else if (s && s.jenis === "pegawai") {
       el("kotakAkun").innerHTML = '<div class="card__title">Anda masuk sebagai pegawai</div>' +

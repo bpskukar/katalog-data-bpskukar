@@ -13,8 +13,7 @@
   el("spanduk").innerHTML = PST.spandukDemo();
 
   PST.sesi().then(function (s) {
-    el("navbar").innerHTML = PST.nav("admin.html", s);
-    PST.pasangKeluar();
+    PST.nav("admin.html", s);
     if (s && s.jenis === "pegawai") { SESI = s; mulai(); }
     else if (s && s.jenis === "sahabat") { location.href = "sahabat.html"; }
     else if (s && s.jenis === "nonaktif") {
@@ -34,9 +33,9 @@
   };
 
   function mulai() {
-    el("scRuang").hidden = false;
+    el("scRuang").hidden = false; el("ketMasuk").hidden = true;
     var d = new Date();
-    el("hariIni").textContent = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"][d.getDay()] +
+    el("hariIni").textContent = " · " + ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"][d.getDay()] +
       ", " + PST.tgl(d.toISOString()) + " · petugas: " + (SESI.profil.nama || SESI.email);
 
     isiPilihan();

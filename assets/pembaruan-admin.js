@@ -140,6 +140,24 @@
   function tagGini(v) { return v < 0.3 ? ["Ketimpangan rendah", "good"] : v <= 0.5 ? ["Ketimpangan sedang", ""] : ["Ketimpangan tinggi", "warn"]; }
   function tagP0(baru, lama) { if (isNaN(lama)) return ["", ""]; return baru <= lama ? ["Turun dari " + fmt(lama, 2) + "%", "good"] : ["Naik dari " + fmt(lama, 2) + "%", "warn"]; }
   function tagDelta(baru, lama, dec, satuan) { if (isNaN(lama)) return ["", ""]; var d = baru - lama; return [(d >= 0 ? "+" : "−") + fmt(Math.abs(d), dec) + (satuan ? " " + satuan : ""), d >= 0 ? "good" : "warn"]; }
+  /* Angka tahun sebelumnya, disimpan di D.pembaruan.dasar. Tanpa ini, menerapkan tahun yang
+     sama dua kali (misalnya membetulkan salah ketik) membandingkan angka baru dengan dirinya
+     sendiri sehingga kenaikannya tertulis 0,00. */
+  function dasarTahun(blok, y, tahunSama, kini, komponen) {
+    D.pembaruan = D.pembaruan || {}; var semua = D.pembaruan.dasar = D.pembaruan.dasar || {}, d = semua[blok];
+    if (tahunSama) {
+      if (d && d.tahun === y - 1) return Object.assign({}, kini, d);
+      if (!komponen) { Object.keys(kini).forEach(function (k) { kini[k] = NaN; }); return kini; }
+      /* data lama tanpa dasar: mundurkan dari kenaikan yang tercatat di komponen */
+      ["uhh", "hls", "rls", "ppp"].forEach(function (k, j) {
+        var c = komponen[j], m = c && String(c.delta || "").match(/([+−-])\s*(?:Rp)?\s*([\d.,]+)/);
+        kini[k] = m && angka(m[2]) ? +kini[k] - (m[1] === "+" ? 1 : -1) * angka(m[2]) : NaN;
+      });
+      return kini;
+    }
+    semua[blok] = Object.assign({ tahun: y - 1 }, kini); delete semua[blok].ipm;
+    return kini;
+  }
   function setInd(id, nilai, abbr, tag, note) {
     var it = ind(id); if (!it) return;
     if (nilai != null && !isNaN(nilai)) it.value = nilai;
@@ -295,6 +313,7 @@
         if (galat.length) return;
         var s = D.ipm, lama = { ipm: last(s.nilai), uhh: ind("uhh") && ind("uhh").value, hls: ind("hls") && ind("hls").value, rls: ind("rls") && ind("rls").value, ppp: ind("ppp") && ind("ppp").value };
         var i = s.label.map(tahunDari).indexOf(y);
+        lama = dasarTahun("ipm", y, i >= 0, lama, s.komponen);
         if (i >= 0) { s.nilai[i] = ipm; lama.ipm = i > 0 ? s.nilai[i - 1] : NaN; } else dorong(s, ["nilai"], String(y), { nilai: ipm }, 5);
         s.judul = "Perkembangan IPM " + tahunDari(s.label[0]) + "–" + y;
         var dUhh = tagDelta(uhh, +lama.uhh, 2, "tahun"), dHls = tagDelta(hls, +lama.hls, 2, "tahun"), dRls = tagDelta(rls, +lama.rls, 2, "tahun"), dPpp = tagDelta(ppp, +lama.ppp, 0, "ribu");
@@ -344,7 +363,7 @@
       terapkan: function (v, galat) {
         var y = tahunDari(v.tahun); if (isNaN(y)) galat.push("Tahun data harus empat angka.");
         var tpt = wajibAngka(v.tpt, "TPT", galat), tpak = wajibAngka(v.tpak, "TPAK", galat); if (galat.length) return;
-        var tLama = ind("tpt") ? +ind("tpt").value : NaN;
+        var tLama = +dasarTahun("naker", y, !!ind("tpt") && tahunDari(ind("tpt").abbr) === y, { tpt: ind("tpt") ? +ind("tpt").value : NaN }).tpt;
         setInd("tpt", tpt, "TPT · Agustus " + y, tagTpt(tpt), (tpt < 5 ? "Relatif rendah dan terkendali" : tpt <= 7 ? "Tergolong sedang" : "Tergolong tinggi") + "; sekitar " + Math.round(tpt) + " dari 100 angkatan kerja belum terserap pasar kerja" + (isNaN(tLama) ? "." : " (" + arah(tLama, tpt, 2) + " dari tahun sebelumnya)."));
         setInd("tpak", tpak, "TPAK · Agustus " + y, tagTpak(tpak), (tpak >= 60 ? "Lebih dari separuh" : "Kurang dari separuh") + " penduduk usia kerja aktif di pasar kerja — " + (tpak >= 65 ? "produktivitas cukup baik." : "masih ada ruang peningkatan partisipasi."));
         return String(y);

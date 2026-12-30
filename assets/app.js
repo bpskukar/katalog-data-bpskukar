@@ -881,36 +881,17 @@ window.PST = (function () {
   }
 
   /* ---------------------------------------------------------------- navigasi */
+  /* Bilah dan menu situs ini digambar /assets/pintar.js (sama di keempat situs, sudah tampil
+     sejak awal halaman). Di sini tinggal menaruh nama dan tombol Keluar bila sedang masuk.
+     Mengembalikan teks kosong agar pemanggil lama yang memakai innerHTML tetap aman. */
   function nav(aktif, s) {
-    var kanan = "";
-    if (s) {
-      kanan = '<span class="nav__who">' + esc(s.profil && s.profil.nama ? s.profil.nama : s.email) +
-              (s.jenis === "pegawai" ? "" : " · sahabat data") + '</span>' +
-              '<button class="btn btn--ghost btn--sm" id="btnKeluar">Keluar</button>';
+    if (window.PINTAR && PINTAR.pengguna) {
+      if (s) PINTAR.pengguna(s.profil && s.profil.nama ? s.profil.nama : s.email, s.jenis === "pegawai" ? "" : "sahabat data", function () { keluar().then(function () { location.reload(); }); });
+      else PINTAR.pengguna(null);
     }
-    /* Tautan ke situs saudara (Indikator Strategis, beranda) ada di bilah PINTAR di atas,
-       jadi menu ini hanya memuat halaman situs katalog sendiri. */
-    var t = [
-      ["index.html",     "Katalog Data"],
-      ["glosarium.html", "Glosarium"],
-      ["konsultasi.html","Konsultasi Daring"],
-      ["sahabat.html",   "Sahabat Data"],
-      ["admin.html",     "Ruang Pegawai"]
-    ].map(function (x) {
-      return '<a href="' + x[0] + '"' + (x[0] === aktif ? ' aria-current="page"' : "") + ">" + x[1] + "</a>";
-    }).join("");
-    /* Logo resmi: letakkan berkas assets/logo-bps.png (dari aset kantor). Bila tidak
-       ada, gambar disembunyikan dan hanya tulisan yang tampil. */
-    return '<nav class="nav"><div class="nav__in">' +
-           '<a class="nav__brand" href="index.html"><img src="assets/logo-bps.png" alt="" onerror="this.style.display=\'none\'">' +
-           '<span><b>PST BPS Kutai Kartanegara</b><span>Pelayanan Statistik Terpadu</span></span></a>' +
-           t + '<span class="nav__right">' + kanan + "</span></div></nav>";
+    return "";
   }
-
-  function pasangKeluar() {
-    var b = el("btnKeluar");
-    if (b) b.onclick = function () { keluar().then(function () { location.reload(); }); };
-  }
+  function pasangKeluar() { /* tombolnya sudah dipasang nav() */ }
 
   function spandukDemo() {
     if (GAGAL_MUAT) {

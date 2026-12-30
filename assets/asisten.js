@@ -13,11 +13,13 @@
   if (window.ASISTEN_PEMUAT) return;
   var skripIni = document.currentScript;
   var DASAR = (skripIni && skripIni.src && skripIni.src.replace(/assets\/asisten\.js.*$/, "")) || "/katalog-data-bpskukar/";
+  /* berkas mesin dimuat dengan ?v= yang sama supaya memakai salinan yang sudah tersimpan */
+  var CAP = ((skripIni && skripIni.src || "").match(/\?v=\w+/) || [""])[0];
   var janji = null;
 
   function tagCss() {
-    if (document.querySelector('link[href$="asisten.css"]')) return;
-    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = DASAR + "assets/asisten.css";
+    if (document.querySelector('link[href*="asisten.css"]')) return;
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = DASAR + "assets/asisten.css" + CAP;
     document.head.appendChild(l);
   }
   function muatSkrip(src) {
@@ -30,16 +32,16 @@
   /* [pengecekan sudah ada, sumber] — berurutan */
   var URUTAN = [
     [function () { return !!window.supabase; }, "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js", true],
-    [function () { return !!window.KONFIG; }, DASAR + "assets/config.js"],
-    [function () { return !!window.KATALOG; }, DASAR + "assets/katalog.js"],
-    [function () { return !!window.CARI; }, DASAR + "assets/cari.js"],
-    [function () { return !!window.PENGETAHUAN; }, DASAR + "assets/pengetahuan.js"],
-    [function () { return !!window.PENGETAHUAN_DESCAN; }, DASAR + "assets/descan-tahu.js"],
-    [function () { return !!window.GLOSARIUM; }, DASAR + "assets/glosarium.js"],
-    [function () { return !!window.TERBITAN_AWAL; }, DASAR + "assets/terbitan-awal.js", true],
-    [function () { return !!window.PAHAM; }, DASAR + "assets/paham.js"],
-    [function () { return !!window.PST; }, DASAR + "assets/app.js"],
-    [function () { return !!window.ASISTEN; }, DASAR + "assets/chat.js"]
+    [function () { return !!window.KONFIG; }, DASAR + "assets/config.js" + CAP],
+    [function () { return !!window.KATALOG; }, DASAR + "assets/katalog.js" + CAP],
+    [function () { return !!window.CARI; }, DASAR + "assets/cari.js" + CAP],
+    [function () { return !!window.PENGETAHUAN; }, DASAR + "assets/pengetahuan.js" + CAP],
+    [function () { return !!window.PENGETAHUAN_DESCAN; }, DASAR + "assets/descan-tahu.js" + CAP],
+    [function () { return !!window.GLOSARIUM; }, DASAR + "assets/glosarium.js" + CAP],
+    [function () { return !!window.TERBITAN_AWAL; }, DASAR + "assets/terbitan-awal.js" + CAP, true],
+    [function () { return !!window.PAHAM; }, DASAR + "assets/paham.js" + CAP],
+    [function () { return !!window.PST; }, DASAR + "assets/app.js" + CAP],
+    [function () { return !!window.ASISTEN; }, DASAR + "assets/chat.js" + CAP]
   ];
   function muat() {
     if (window.ASISTEN) return Promise.resolve();

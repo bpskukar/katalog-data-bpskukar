@@ -11,7 +11,7 @@
 (function () {
   "use strict";
   var P = (window.PENGETAHUAN = window.PENGETAHUAN || []);
-  var SITUS = "https://bpskukar.github.io/desa-cantik-bpskukar/";
+  var SITUS = "https://pintar.datakukar.com/desa-cantik-bpskukar/";
   var KELAS = SITUS + "kelas.html";
 
   P.push(
