@@ -126,16 +126,16 @@ Perbaikannya: unduh pustaka Supabase sekali, simpan ke dalam repositori.
    <script src="assets/supabase.js"></script>
    ```
 
-Huruf pada halaman diambil dari Google Fonts. Bila itu juga diblokir, tampilan tetap
-terbaca — peramban akan memakai huruf bawaan sistem.
+Huruf disimpan sendiri di repositori beranda (`/assets/huruf/`), jadi tidak bergantung pada
+Google Fonts.
 
-## Logo resmi di bilah atas
+## Logo resmi di kaki halaman
 
-Bilah atas menampilkan logo dari berkas `assets/logo-bps.png`. Berkas itu **tidak disertakan**
+Kaki halaman keempat situs menampilkan logo dari berkas `assets/logo-bps.png`. Berkas itu **tidak disertakan**
 di repositori — ambil dari aset resmi kantor (logo BPS atau logo BPS Kabupaten Kutai Kartanegara),
 simpan sebagai PNG dengan latar transparan, tinggi sekitar 80–120 piksel, lalu unggah ke folder
-`assets/` dengan nama persis `logo-bps.png`. Selama berkasnya belum ada, hanya tulisan
-"PST BPS Kutai Kartanegara" yang tampil — tidak ada yang rusak.
+`assets/` dengan nama persis `logo-bps.png`. Selama berkasnya belum ada, logonya tidak
+ditampilkan — tidak ada yang rusak.
 
 ## Memasang pembaruan
 
@@ -155,6 +155,7 @@ Setiap kali ada berkas baru di repositori, ada dua hal yang mungkin perlu diperb
 | Pembaruan 08 — asisten PST yang lebih pintar & bertindak: salah ketik, bahasa sehari-hari, pertanyaan lanjutan, bandingkan/peringkat/tren kab-kota, angka kecamatan, publikasi & BRS, permintaan data & konsultasi dari obrolan, salin/WhatsApp/👍👎, catatan pertanyaan di Ruang Pegawai; menu bilah PINTAR tiga pintu; tata letak HP kecil; service worker selalu memeriksa versi berkas | semua `.html`, `assets/*` (baru: `paham.js`, `asisten-admin.js`), `supabase/*` — **plus** repositori indikator (`data.js`, `pintar.js`, `style.css`) & beranda (`pintar.js`, `sw.js`, `index.html`) | jalankan `supabase/perbaikan-07.sql`, lalu ikuti bagian *Asisten yang bertindak dan belajar* di bawah |
 | Pembaruan 09 — asisten menjawab sendiri permintaan yang datanya sudah tersedia; petugas hanya menerima yang belum bisa dijawab otomatis | `assets/chat.js`, `assets/asisten-admin.js`, `admin.html`, dokumen | tidak ada |
 | Pembaruan 10 — tiket yang masuk langsung diberi **usulan jawaban otomatis** untuk diperiksa petugas, plus tombol *Simpan & kirim ke WhatsApp* ke nomor pemohon | `assets/chat.js`, `assets/admin.js`, `admin.html`, dokumen | tidak ada |
+| Pembaruan 17 — tema bersama & perpindahan mulus: satu `pintar.css`/`pintar.js` di repositori beranda untuk keempat situs, bilah tampil sejak awal, bilah bawah HP, perbaikan pembanding wizard IPM/ketenagakerjaan | semua `.html`, `assets/theme.css`, `asisten.css`, `asisten.js`, `app.js`, `admin.js`, `pembaruan-admin.js`, `konsultasi.js`, `sahabat.js`, `descan-tahu.js`; `assets/pintar.js` dihapus (pasang repositori beranda **lebih dulu**) | tidak ada |
 
 Cara menjalankan skrip pembaruan basis data: buka SQL Editor → New query → tempel seluruh
 isi berkasnya → Run. Semua skrip pembaruan aman dijalankan ulang dan tidak menghapus data.
@@ -328,13 +329,14 @@ Cara kerja tab Indikator:
 Tema terang/gelap: tombolnya di bilah PINTAR (kanan atas) di ketiga situs. Pilihan tersimpan
 di peramban pengguna dengan kunci `kukar-theme`; karena satu domain, ketiga situs mengikutinya.
 
-Menu bilah PINTAR hanya memuat tiga pintu — **Beranda**, **Indikator Strategis**, **Katalog Data &
-Layanan PST** (daftar `MENU` di `pintar.js`). Menu di dalam tiap situs (Glosarium, Konsultasi
-Daring, Sahabat Data, Ruang Pegawai) ada di bilah situsnya sendiri supaya tidak ganda; halaman
+Bilah PINTAR dua lapis dan sama di semua situs: lapis pertama pindah situs — **Beranda**,
+**Indikator Strategis**, **Katalog Data & Layanan PST**, **Desa Cantik** (daftar `MENU` di
+`pintar.js`); lapis kedua menu di dalam situs (daftar `SUB`). Di HP lapis pertama menjadi bilah
+bawah. Halaman
 konsultasi/sahabat/glosarium/ruang pegawai menyalakan butir *Katalog Data & Layanan PST*.
 
-Bila nama repositori diubah, sesuaikan tiga hal: objek `TAUTAN` di `assets/pintar.js` (lalu
-salin ke ketiga repositori), tag `<script src="/katalog-data-bpskukar/assets/config.js">` di
+Bila nama repositori diubah, sesuaikan tiga hal: objek `TAUTAN` di `assets/pintar.js`
+(repositori beranda), tag `<script src="/katalog-data-bpskukar/assets/config.js">` di
 situs indikator dan beranda, serta nilai `indikator_url`/`pintu_url`/`situs_url` di tabel
 `pengaturan`.
 
@@ -414,8 +416,9 @@ membuat orang kembali:
 ### Pasang sebagai aplikasi (PWA)
 
 Manifest dan service worker tinggal di repositori beranda (`bpskukar.github.io`) sehingga satu
-pemasangan mencakup ketiga situs. Setiap kali ada berkas situs yang berubah, naikkan nilai `VERSI`
-di `sw.js` (mis. `pintar-2026-10-01a`) agar salinan lama di perangkat pengunjung dibersihkan.
+pemasangan mencakup ketiga situs. Setiap kali ada berkas situs yang berubah, naikkan nilai `V`
+di `sw.js` dan `?v=…` di halaman HTML dengan angka yang sama (mis. `20270115`) agar pengunjung
+langsung mendapat yang baru; kalau lupa, mereka mendapatnya satu kali buka lebih lambat.
 Data Supabase tidak pernah disimpan service worker.
 
 ## Asisten PST di semua situs & mode gelap (pembaruan 07)
@@ -532,7 +535,7 @@ nomor HP.
 | Seminggu sekali | Ruang Pegawai → **Pertanyaan asisten**: lihat yang belum terjawab / dinilai 👎, tambahkan jawaban atau sinonim, tandai ditangani |
 | Seminggu sekali | Tab yang sama, saringan *Permintaan data*: bila banyak permintaan jadi tiket padahal datanya ada, biasanya status atau tautan di `assets/katalog.js` perlu dirapikan |
 | Kukar Dalam Angka terbit (Februari) | Isi/perbarui bagian **Kecamatan** di tab Indikator (penduduk, luas, desa/kelurahan per kecamatan) |
-| Ada berkas situs yang diubah | Naikkan `VERSI` di `sw.js` (repositori beranda) |
+| Ada berkas situs yang diubah | Naikkan `V` di `sw.js` (repositori beranda) dan `?v=…` di halaman HTML yang memuatnya |
 | Token gateway WA diganti | `update public.pengaturan set nilai = '…' where kunci = 'wa_token'` |
 
 ## Cadangan data

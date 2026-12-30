@@ -4,51 +4,51 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Glosarium statistik BPS Kutai Kartanegara: arti IPM, TPT, PDRB, garis kemiskinan, P0/P1/P2, dan cara membaca angkanya dengan benar.">
-<meta name="theme-color" content="#2F5FA8">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Glosarium & cara membaca angka · PINTAR Kukar">
 <meta property="og:description" content="Arti IPM, TPT, PDRB, garis kemiskinan, dan cara membaca angkanya — bahasa awam, dari BPS Kutai Kartanegara.">
-<meta property="og:url" content="https://bpskukar.github.io/katalog-data-bpskukar/glosarium.html">
+<meta property="og:url" content="https://pintar.datakukar.com/katalog-data-bpskukar/glosarium.html">
 <meta property="og:locale" content="id_ID">
-<meta property="og:image" content="https://bpskukar.github.io/katalog-data-bpskukar/assets/og-katalog.png">
+<meta property="og:image" content="https://pintar.datakukar.com/katalog-data-bpskukar/assets/og-katalog.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Glosarium & cara membaca angka · PINTAR Kukar">
 <meta name="twitter:description" content="Arti IPM, TPT, PDRB, garis kemiskinan, dan cara membaca angkanya — bahasa awam, dari BPS Kutai Kartanegara.">
-<meta name="twitter:image" content="https://bpskukar.github.io/katalog-data-bpskukar/assets/og-katalog.png">
+<meta name="twitter:image" content="https://pintar.datakukar.com/katalog-data-bpskukar/assets/og-katalog.png">
 <title>Glosarium · PINTAR Kukar</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%231D5FAD'/><path d='M22 82V46a28 28 0 0 1 56 0v36M40 82V60a10 10 0 0 1 20 0v22M14 82h72' fill='none' stroke='white' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/assets/ikon/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="PINTAR Kukar">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<script src="assets/pintar.js" data-situs="katalog"></script>
-<link rel="stylesheet" href="assets/theme.css">
-<link rel="stylesheet" href="assets/asisten.css">
+<!-- Bingkai & tema bersama PINTAR Kukar: satu salinan di akar domain (repositori beranda) -->
+<script src="/assets/pintar.js?v=20261231" data-situs="glosarium"></script>
+<link rel="preload" href="/assets/huruf/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/huruf/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/pintar.css?v=20261231">
+<link rel="stylesheet" href="assets/theme.css?v=20261231">
+<link rel="stylesheet" href="assets/asisten.css?v=20261231">
 <style>
-.gl-cari { display:flex; gap:10px; align-items:center; margin-top:-26px; position:relative; z-index:2; }
-.gl-cari input { flex:1; min-width:0; padding:13px 16px; border-radius:14px; border:1px solid var(--line-2); background:var(--panel); color:var(--ink); font:15px var(--f-ui); box-shadow:var(--bayang); }
-.gl-cari input:focus { outline:2px solid var(--biru); outline-offset:1px; }
-.gl-kel { display:flex; flex-wrap:wrap; gap:7px; margin:14px 0 18px; }
-.gl-kel button { padding:7px 12px; background:var(--panel); border:1px solid var(--line-2); border-radius:999px; font:500 12.5px var(--f-ui); color:var(--ink-2); cursor:pointer; }
-.gl-kel button[aria-pressed="true"], .gl-kel button[aria-pressed="true"]:hover { background:var(--biru); border-color:var(--biru); color:#fff; font-weight:600; }
+.gl-cari input { padding:14px 20px; border-radius:999px; }
+.gl-kel { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 20px; }
+.gl-kel button { padding:8px 14px; background:var(--panel); border:1px solid var(--line-2); border-radius:999px; font:600 13px/1.2 var(--f-disp); color:var(--ink-2); cursor:pointer; transition:border-color .15s, color .15s; }
+.gl-kel button:hover { border-color:var(--rupa); color:var(--rupa-teks); }
+.gl-kel button[aria-pressed="true"], .gl-kel button[aria-pressed="true"]:hover { background:var(--rupa); border-color:var(--rupa); color:#fff; }
+#glDaftar { min-height:70vh; }
 .gl-jml { font-size:13px; color:var(--ink-3); margin-bottom:10px; }
-.gl { border:1px solid var(--line); background:var(--panel); border-radius:var(--r); box-shadow:var(--bayang); margin-bottom:10px; scroll-margin-top:calc(var(--pintar-h) + 80px); }
+.gl { border:1px solid var(--line); background:var(--panel); border-radius:var(--r); box-shadow:var(--bayang); margin-bottom:10px; }
 .gl summary { list-style:none; cursor:pointer; padding:14px 18px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
 .gl summary::-webkit-details-marker { display:none; }
 .gl summary::after { content:"+"; margin-left:auto; font:600 18px var(--f-disp); color:var(--ink-3); }
 .gl[open] summary::after { content:"–"; }
-.gl__nama { font-family:var(--f-disp); font-weight:600; font-size:15px; color:var(--ink); }
+.gl__nama { font:700 15.5px/1.35 var(--f-disp); color:var(--ink); }
 .gl__singkat { font-family:var(--f-mono); font-size:11.5px; padding:2px 8px; border-radius:999px; background:var(--biru-wash); color:var(--biru-teks); }
-.gl__kel { font-size:11.5px; color:var(--ink-3); }
+.gl__kel { font-size:13px; color:var(--ink-3); }
 .gl__isi { padding:0 18px 16px; border-top:1px solid var(--line); }
-.gl__b { display:grid; grid-template-columns:150px 1fr; gap:6px 14px; padding:10px 0; border-bottom:1px dashed var(--line); font-size:14px; line-height:1.6; color:var(--ink-2); }
+.gl__b { display:grid; grid-template-columns:150px 1fr; gap:6px 14px; padding:10px 0; border-bottom:1px solid var(--line); font-size:14.5px; line-height:1.6; color:var(--ink-2); }
 .gl__b:last-of-type { border-bottom:0; }
-.gl__b b { font-family:var(--f-disp); font-weight:600; font-size:12.5px; color:var(--ink-3); text-transform:uppercase; letter-spacing:.04em; padding-top:3px; }
+.gl__b b { font:700 13.5px/1.6 var(--f-disp); color:var(--ink); }
 .gl__b.keliru b { color:var(--peringatan-teks); }
 .gl__aksi { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
 .gl__aksi a { font-size:13px; }
@@ -59,10 +59,9 @@
 </style>
 </head>
 <body>
-<div id="navbar"></div>
 <div id="spanduk"></div>
 
-<section class="hero hero--tipis"><div class="hero__in"><header class="head" style="padding:0">
+<section class="hero hero--tipis"><div class="hero__in"><header class="head">
     <div class="head__kicker">BPS Kabupaten Kutai Kartanegara · Pelayanan Statistik Terpadu</div>
     <h1>Glosarium &amp; cara membaca angka</h1>
     <p>
@@ -71,7 +70,7 @@
       resmi rujuk publikasi BPS.
     </p>
   </header></div></section>
-<div class="wrap">
+<div class="wrap isi">
   <div class="gl-cari"><input type="search" id="glCari" placeholder="Cari istilah — misal: ipm, garis kemiskinan, kenapa APK bisa lebih dari 100%" aria-label="Cari istilah"></div>
   <div class="gl-kel" id="glKel" role="group" aria-label="Kelompok"></div>
   <div class="gl-jml" id="glJml"></div>
@@ -86,19 +85,20 @@
     </div>
   </section>
 
-  <footer class="colophon"><p id="kontak"></p></footer>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="assets/config.js"></script>
-<script src="assets/katalog.js"></script>
-<script src="assets/cari.js"></script>
-<script src="assets/pengetahuan.js"></script>
-<script src="assets/descan-tahu.js"></script>
-<script src="assets/glosarium.js"></script>
-<script src="assets/terbitan-awal.js"></script>
-<script src="assets/paham.js"></script>
-<script src="assets/app.js"></script>
+<footer class="kaki"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" crossorigin="anonymous"></script>
+<script src="assets/config.js?v=20261231"></script>
+<script src="assets/katalog.js?v=20261231"></script>
+<script src="assets/cari.js?v=20261231"></script>
+<script src="assets/pengetahuan.js?v=20261231"></script>
+<script src="assets/descan-tahu.js?v=20261231"></script>
+<script src="assets/glosarium.js?v=20261231"></script>
+<script src="assets/terbitan-awal.js?v=20261231"></script>
+<script src="assets/paham.js?v=20261231"></script>
+<script src="assets/app.js?v=20261231"></script>
 <script>
 (function () {
   "use strict";
@@ -111,8 +111,7 @@
   var kel = "", q = "";
 
   el("spanduk").innerHTML = PST.spandukDemo();
-  el("kontak").innerHTML = "<b>" + esc(K.NAMA_SATKER) + "</b> &mdash; " + esc(K.ALAMAT) + " · " + esc(K.TELEPON) + " · " + esc(K.JAM_LAYANAN) + ".";
-  PST.sesi().then(function (s) { el("navbar").innerHTML = PST.nav("glosarium.html", s); PST.pasangKeluar(); });
+  PST.sesi().then(function (s) { PST.nav("glosarium.html", s); });
 
   function sorot(t) {
     t = esc(t);
@@ -194,6 +193,6 @@
   window.addEventListener("hashchange", function () { var h = (location.hash || "").replace("#", ""), t = document.getElementById(h); if (t) { t.open = true; t.scrollIntoView({ block: "start" }); } });
 })();
 </script>
-<script src="assets/chat.js"></script>
+<script src="assets/chat.js?v=20261231"></script>
 </body>
 </html>

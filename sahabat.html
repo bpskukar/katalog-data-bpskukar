@@ -4,31 +4,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Periksa status permintaan data Anda ke BPS Kabupaten Kutai Kartanegara dengan kode tiket PST.">
-<meta name="theme-color" content="#2F5FA8">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sahabat Data · PINTAR Kukar">
 <meta property="og:description" content="Cek status permintaan data dan konsultasi dengan kode tiket, atau masuk sebagai sahabat data.">
-<meta property="og:url" content="https://bpskukar.github.io/katalog-data-bpskukar/sahabat.html">
+<meta property="og:url" content="https://pintar.datakukar.com/katalog-data-bpskukar/sahabat.html">
 <meta property="og:locale" content="id_ID">
-<meta property="og:image" content="https://bpskukar.github.io/katalog-data-bpskukar/assets/og-katalog.png">
+<meta property="og:image" content="https://pintar.datakukar.com/katalog-data-bpskukar/assets/og-katalog.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sahabat Data · PINTAR Kukar">
 <meta name="twitter:description" content="Cek status permintaan data dan konsultasi dengan kode tiket, atau masuk sebagai sahabat data.">
-<meta name="twitter:image" content="https://bpskukar.github.io/katalog-data-bpskukar/assets/og-katalog.png">
+<meta name="twitter:image" content="https://pintar.datakukar.com/katalog-data-bpskukar/assets/og-katalog.png">
 <title>Sahabat Data · PINTAR Kukar</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%231D5FAD'/><path d='M22 82V46a28 28 0 0 1 56 0v36M40 82V60a10 10 0 0 1 20 0v22M14 82h72' fill='none' stroke='white' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/assets/ikon/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="PINTAR Kukar">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<script src="assets/pintar.js" data-situs="sahabat"></script>
-<link rel="stylesheet" href="assets/theme.css">
-<link rel="stylesheet" href="assets/asisten.css">
+<!-- Bingkai & tema bersama PINTAR Kukar: satu salinan di akar domain (repositori beranda) -->
+<script src="/assets/pintar.js?v=20261231" data-situs="sahabat"></script>
+<link rel="preload" href="/assets/huruf/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/huruf/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/pintar.css?v=20261231">
+<link rel="stylesheet" href="assets/theme.css?v=20261231">
+<link rel="stylesheet" href="assets/asisten.css?v=20261231">
 <style>
 .lini { border-left:2px solid var(--line-2); margin-left:9px; padding-left:20px; }
 .lini__i { position:relative; padding-bottom:18px; }
@@ -43,10 +43,9 @@
 </style>
 </head>
 <body>
-<div id="navbar"></div>
 <div id="spanduk"></div>
 
-<section class="hero hero--tipis"><div class="hero__in"><header class="head" style="padding:0">
+<section class="hero hero--tipis"><div class="hero__in"><header class="head">
     <div class="head__kicker">BPS Kabupaten Kutai Kartanegara · Pelayanan Statistik Terpadu</div>
     <h1>Sahabat data</h1>
     <p>
@@ -55,9 +54,9 @@
       tanpa perlu menelepon atau datang lagi.
     </p>
   </header></div></section>
-<div class="wrap">
+<div class="wrap isi">
 
-  <div class="grid grid--2" style="align-items:start;margin-top:-26px;position:relative;z-index:2">
+  <div class="grid grid--2" style="align-items:start">
 
     <!-- ---- cek tiket tanpa akun ---- -->
     <div class="card">
@@ -148,25 +147,27 @@
     </div>
   </section>
 
-  <footer class="colophon">
-    <p id="kontak"></p>
+</div>
+
+<footer class="kaki">
+  <div class="wrap kaki__catatan">
     <p>Layanan resmi BPS secara daring: <a href="https://pst.bps.go.id">pst.bps.go.id</a> ·
       data mikro <a href="https://silastik.bps.go.id">silastik.bps.go.id</a> ·
       rekomendasi kegiatan statistik <a href="https://romantik.web.bps.go.id">romantik.web.bps.go.id</a>.</p>
-  </footer>
-</div>
+  </div>
+</footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="assets/config.js"></script>
-<script src="assets/katalog.js"></script>
-<script src="assets/cari.js"></script>
-<script src="assets/pengetahuan.js"></script>
-<script src="assets/descan-tahu.js"></script>
-<script src="assets/glosarium.js"></script>
-<script src="assets/terbitan-awal.js"></script>
-<script src="assets/paham.js"></script>
-<script src="assets/app.js"></script>
-<script src="assets/sahabat.js"></script>
-<script src="assets/chat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" crossorigin="anonymous"></script>
+<script src="assets/config.js?v=20261231"></script>
+<script src="assets/katalog.js?v=20261231"></script>
+<script src="assets/cari.js?v=20261231"></script>
+<script src="assets/pengetahuan.js?v=20261231"></script>
+<script src="assets/descan-tahu.js?v=20261231"></script>
+<script src="assets/glosarium.js?v=20261231"></script>
+<script src="assets/terbitan-awal.js?v=20261231"></script>
+<script src="assets/paham.js?v=20261231"></script>
+<script src="assets/app.js?v=20261231"></script>
+<script src="assets/sahabat.js?v=20261231"></script>
+<script src="assets/chat.js?v=20261231"></script>
 </body>
 </html>

@@ -4,18 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Katalog ketersediaan data BPS Kabupaten Kutai Kartanegara: ragam data, level wilayah terendah, periode, sumber survei, tautan langsung, dan cara memperolehnya.">
-<meta name="theme-color" content="#2F5FA8">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Katalog Data & Layanan PST · PINTAR Kukar">
 <meta property="og:description" content="Periksa di sini lebih dulu sebelum mengajukan permintaan data ke BPS Kutai Kartanegara.">
 <meta property="og:locale" content="id_ID">
-<meta property="og:image" content="https://bpskukar.github.io/katalog-data-bpskukar/assets/og-katalog.png">
+<meta property="og:image" content="https://pintar.datakukar.com/katalog-data-bpskukar/assets/og-katalog.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Katalog Data & Layanan PST · PINTAR Kukar">
 <meta name="twitter:description" content="Cari dulu apa yang tersedia di BPS Kutai Kartanegara — unduh, minta data, atau konsultasi lewat Zoom.">
-<meta name="twitter:image" content="https://bpskukar.github.io/katalog-data-bpskukar/assets/og-katalog.png">
+<meta name="twitter:image" content="https://pintar.datakukar.com/katalog-data-bpskukar/assets/og-katalog.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%231D5FAD'/><path d='M22 82V46a28 28 0 0 1 56 0v36M40 82V60a10 10 0 0 1 20 0v22M14 82h72' fill='none' stroke='white' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/assets/ikon/apple-touch-icon.png">
@@ -23,133 +22,116 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>Katalog Data & Layanan PST · PINTAR Kukar</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<script src="assets/pintar.js" data-situs="katalog"></script>
-<link rel="stylesheet" href="assets/theme.css">
-<link rel="stylesheet" href="assets/asisten.css">
+<!-- Bingkai & tema bersama PINTAR Kukar: satu salinan di akar domain (repositori beranda) -->
+<script src="/assets/pintar.js?v=20261231" data-situs="katalog"></script>
+<link rel="preload" href="/assets/huruf/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/huruf/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/pintar.css?v=20261231">
+<link rel="stylesheet" href="assets/theme.css?v=20261231">
+<link rel="stylesheet" href="assets/asisten.css?v=20261231">
 
 <style>
-.draft { background:var(--s-mohon-bg); border-bottom:1px solid #F5D9A8; color:var(--ink); }
-.draft__in { max-width:1100px; margin-inline:auto; padding:10px 22px; display:flex; gap:12px; align-items:flex-start; font-size:13px; line-height:1.55; }
-.draft__tag { font-family:var(--f-disp); font-size:10.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--s-mohon); border:1px solid var(--s-mohon); border-radius:999px; padding:2px 9px; flex-shrink:0; margin-top:2px; }
+/* saringan: dua baris tipis yang menempel di bawah bilah; topik digulir ke samping */
+h2.katalog-kepala { margin-top:56px; }
+.controls { position:sticky; top:var(--atas); z-index:15; background:var(--bg); padding:12px 0; border-bottom:1px solid var(--line); display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
+.fgroup { display:flex; gap:7px; align-items:center; min-width:0; }
+#fTopik { overflow-x:auto; scrollbar-width:none; margin-inline:calc(-1 * var(--tepi)); padding-inline:var(--tepi); mask-image:linear-gradient(90deg, transparent 0, #000 var(--tepi), #000 calc(100% - 44px), transparent 100%); }
+#fTopik::-webkit-scrollbar { display:none; }
+#fLevel { flex-wrap:wrap; }
+.fbaris { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; }
+.fgroup__lbl { font:600 13px/1 var(--f-disp); color:var(--ink-3); margin-right:4px; }
+.fbtn { flex-shrink:0; font:600 13px/1.2 var(--f-disp); padding:8px 14px; background:var(--panel); border:1px solid var(--line-2); border-radius:999px; color:var(--ink-2); cursor:pointer; transition:border-color .15s, color .15s; }
+.fbtn:hover { border-color:var(--rupa); color:var(--rupa-teks); }
+.fbtn[aria-pressed="true"], .fbtn[aria-pressed="true"]:hover { background:var(--rupa); border-color:var(--rupa); color:#fff; }
+.fbtn:focus-visible { outline-offset:-3px; }
+.countline { font-size:13.5px; color:var(--ink-3); margin-left:auto; white-space:nowrap; }
 
-.hero__cari { position:relative; max-width:640px; margin-top:24px; }
-.hero__cari input { padding:15px 18px 15px 48px; font-size:15.5px; border-radius:999px; border:0; box-shadow:0 10px 30px rgba(0,0,0,.18); background:#fff; color:var(--ink); }
-.hero__cari input:focus { box-shadow:0 10px 30px rgba(0,0,0,.22), 0 0 0 4px rgba(255,255,255,.35); }
-.hero__cari svg { position:absolute; left:18px; top:50%; transform:translateY(-50%); width:18px; height:18px; color:var(--ink-3); pointer-events:none; }
-.hero__contoh { margin-top:12px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:12.5px; color:rgba(255,255,255,.92); }
-.hero__contoh button { background:rgba(0,0,0,.16); border:1px solid rgba(255,255,255,.35); color:#fff; border-radius:999px; padding:4px 11px; font:500 12px var(--f-ui); cursor:pointer; }
-.hero__contoh button:hover { background:rgba(255,255,255,.26); }
-
-.summary.angkat { margin-top:-30px; position:relative; z-index:2; }
-
-.controls { position:sticky; top:calc(64px + var(--pintar-h, 0px)); z-index:15; background:var(--bg); padding:14px 0 12px; margin-top:26px; border-bottom:1px solid var(--line); }
-.filterrow { display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
-.fgroup { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
-.fgroup__lbl { font-family:var(--f-disp); font-size:12px; font-weight:500; color:var(--ink-3); margin-right:2px; }
-.fbtn { font-family:var(--f-ui); font-size:12.5px; font-weight:500; padding:5px 12px; background:var(--panel); border:1px solid var(--line-2); border-radius:999px; color:var(--ink-2); cursor:pointer; transition:.15s; }
-.fbtn:hover { border-color:var(--biru); color:var(--link); }
-.fbtn[aria-pressed="true"], .fbtn[aria-pressed="true"]:hover { background:var(--biru); border-color:var(--biru); color:#fff; }
-.fbtn:focus-visible { outline:2px solid var(--biru); outline-offset:2px; }
-.countline { font-size:12.5px; color:var(--ink-3); margin-left:auto; white-space:nowrap; }
-
-#list { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--bayang); margin-top:16px; padding:4px 20px 8px; }
-.grouptitle { font-family:var(--f-disp); font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--link); padding:22px 0 8px; border-bottom:2px solid var(--biru-wash); }
+#list { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--bayang); margin-top:16px; padding:0 24px 10px; }
+.grouptitle { font:800 16px/1.35 var(--f-disp); letter-spacing:-.012em; color:var(--rupa-teks); padding:28px 0 10px; border-bottom:1px solid var(--line-2); }
 .grouptitle.is-off { display:none; }
 
 .row { display:grid; grid-template-columns:1fr 108px 118px 120px; gap:16px; align-items:baseline; padding:13px 0; border-bottom:1px solid var(--line); cursor:pointer; }
-.row:hover { background:var(--sunk); margin-inline:-20px; padding-inline:20px; }
+.row:hover { background:var(--bg); margin-inline:-24px; padding-inline:24px; }
 .row.is-off { display:none; }
 .row:focus-visible { outline:2px solid var(--biru); outline-offset:-2px; }
-.row__name { font-weight:600; font-size:14.5px; color:var(--ink); line-height:1.35; }
-.row__src { font-size:12px; color:var(--ink-3); margin-top:2px; }
-.row__flag { display:inline-block; font-size:10px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--s-mohon); background:var(--s-mohon-bg); border-radius:999px; padding:1px 7px; margin-left:7px; vertical-align:1px; }
+.row__name { font-weight:600; font-size:15px; color:var(--ink); line-height:1.35; }
+.row__src { font-size:13px; color:var(--ink-3); margin-top:2px; }
+.row__flag { display:inline-block; font:700 11.5px/1.4 var(--f-disp); color:var(--s-mohon); background:var(--s-mohon-bg); border-radius:999px; padding:2px 8px; margin-left:8px; vertical-align:1px; }
 .row__cocok { color:var(--s-ada); background:var(--s-ada-bg); }
-.row__tautan { display:inline-block; font-size:10.5px; font-weight:500; color:var(--s-ada); margin-left:7px; vertical-align:1px; }
-.cell { font-size:12.5px; color:var(--ink-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.row__tautan { display:inline-block; font-size:12px; font-weight:500; color:var(--s-ada); margin-left:7px; vertical-align:1px; }
+.cell { font-size:13.5px; color:var(--ink-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
-.detail { grid-column:1/-1; display:none; padding:6px 0 12px; font-size:14px; color:var(--ink-2); max-width:78ch; line-height:1.6; }
+.detail { grid-column:1/-1; display:none; padding:6px 0 12px; font-size:14.5px; color:var(--ink-2); max-width:78ch; line-height:1.6; }
 .row.is-open .detail { display:block; }
-.row.is-open { background:var(--biru-wash); margin-inline:-20px; padding-inline:20px; }
-.detail__menu { font-size:12px; color:var(--ink-3); margin-top:9px; }
+.row.is-open { background:var(--rupa-wash); margin-inline:-24px; padding-inline:24px; }
+.detail__menu { font-size:13px; color:var(--ink-3); margin-top:9px; }
 .detail__ln { margin-top:10px; display:flex; flex-direction:column; gap:5px; align-items:flex-start; }
-.detail__ln a { font-size:13px; font-weight:500; color:var(--link); text-decoration:none; }
+.detail__ln a { font-size:14px; font-weight:500; color:var(--link); text-decoration:none; }
 .detail__ln a:hover { text-decoration:underline; }
 .detail__ln a::before { content:"→ "; opacity:.6; }
 
 .kecgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:10px; }
-.kecgrid a { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:11px 14px; font-size:13.5px; font-weight:500; color:var(--ink); text-decoration:none; display:flex; justify-content:space-between; gap:8px; align-items:baseline; box-shadow:var(--bayang); transition:.15s; }
-.kecgrid a:hover { border-color:var(--biru); color:var(--link); transform:translateY(-2px); }
-.kecgrid span { font-size:11px; color:var(--ink-3); }
+.kecgrid a { background:var(--panel); border:1px solid var(--line); border-radius:var(--r-s); padding:12px 15px; font:600 14px/1.35 var(--f-disp); color:var(--ink); text-decoration:none; display:flex; justify-content:space-between; gap:8px; align-items:baseline; transition:border-color .15s, color .15s; }
+.kecgrid a:hover { border-color:var(--rupa); color:var(--rupa-teks); }
+.kecgrid span { font:400 12.5px/1 var(--f-ui); color:var(--ink-3); }
 
-.legend { margin-top:44px; }
-.legend h2 { font-family:var(--f-disp); font-weight:600; font-size:1.3rem; margin:0 0 16px; letter-spacing:-.01em; }
-.legend__grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
-.legend__item { font-size:13.5px; color:var(--ink-2); line-height:1.55; background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:16px; }
+.legend { margin-top:56px; }
+.legend__grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px 28px; margin-top:18px; }
+.legend__item { font-size:14px; color:var(--ink-2); line-height:1.55; }
 .legend__item .pill { margin-bottom:8px; }
 
 @media (max-width:780px){
   .row { grid-template-columns:1fr auto; gap:8px 12px; }
-  .row .cell.lvl { grid-row:2; font-size:11px; }
-  .row .cell.per { grid-row:2; text-align:right; }
+  .row .cell.lvl { grid-row:2; font-size:12.5px; }
+  .row .cell.per { grid-row:2; text-align:right; font-size:12.5px; }
   .row .stat { grid-row:1; grid-column:2; }
-  .countline { margin-left:0; width:100%; }
-  .controls { top:calc(56px + var(--pintar-h, 0px)); }
-  .summary.angkat { margin-top:-18px; }
+  h2.katalog-kepala { margin-top:40px; }
+  /* HP: hanya baris topik yang ikut menempel, supaya daftar tetap lega */
+  .controls { display:contents; }
+  #fTopik { position:sticky; top:var(--atas); z-index:15; background:var(--bg); padding-block:10px; }
+  .fbtn { padding-inline:12px; }
+  #list { padding-inline:18px; } .row:hover, .row.is-open { margin-inline:-18px; padding-inline:18px; }
+  .fgroup__lbl { display:none; }
 }
 </style>
 </head>
 <body>
 
-<div id="navbar"></div>
-
-<div class="draft" id="draftBanner">
-  <div class="draft__in">
-    <span class="draft__tag">Rancangan</span>
-    <span>
-      <b>Sebagian isi katalog masih menunggu pengesahan petugas.</b> Baris bertanda
-      <span class="row__flag" style="margin-left:0">perlu cek</span>
-      belum dipastikan dan sebaiknya tidak dijanjikan ke pengguna sebelum dikonfirmasi.
-      Sisanya sudah ditautkan langsung ke publikasi atau tabel yang terbit di
-      <a class="lnk" href="https://kukarkab.bps.go.id">kukarkab.bps.go.id</a>.
-    </span>
-  </div>
-</div>
-
 <section class="hero">
-  <div class="hero__in">
-    <div class="head__kicker">BPS Kabupaten Kutai Kartanegara · Pelayanan Statistik Terpadu</div>
-    <h1 style="font-family:var(--f-disp);font-weight:700;font-size:clamp(1.9rem,4.5vw,2.7rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px;max-width:20ch">Cari dulu di sini sebelum meminta data</h1>
-    <p style="max-width:62ch;font-size:15.5px;margin:0">
-      Katalog ragam data yang dapat diperoleh dari BPS Kabupaten Kutai Kartanegara — lengkap dengan
-      level wilayah terendah, cara memperolehnya, dan tautan langsung ke publikasi atau tabelnya.
-    </p>
-    <div class="hero__cari">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-      <input type="search" id="q" placeholder="Cari ragam data — misal: kemiskinan, penduduk, PDRB, desa, upah" aria-label="Cari ragam data">
+  <div class="hero__in hero__grid">
+    <div>
+      <p class="kicker">BPS Kabupaten Kutai Kartanegara · Pelayanan Statistik Terpadu</p>
+      <h1>Cari dulu di sini sebelum meminta data</h1>
+      <p class="lede">Katalog ragam data yang dapat diperoleh dari BPS Kabupaten Kutai Kartanegara — lengkap dengan
+        level wilayah terendah, cara memperolehnya, dan tautan langsung ke publikasi atau tabelnya.</p>
+      <div class="pcari">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input type="search" id="q" placeholder="Cari ragam data — misal: kemiskinan, PDRB, upah" aria-label="Cari ragam data">
+      </div>
+      <div class="pcontoh">Sering dicari:
+        <button type="button" data-cari="penduduk miskin">penduduk miskin</button>
+        <button type="button" data-cari="jumlah penduduk">jumlah penduduk</button>
+        <button type="button" data-cari="PDRB">PDRB</button>
+        <button type="button" data-cari="IPM">IPM</button>
+        <button type="button" data-cari="desa">data per desa</button>
+      </div>
     </div>
-    <div class="hero__contoh">Sering dicari:
-      <button type="button" data-cari="penduduk miskin">penduduk miskin</button>
-      <button type="button" data-cari="jumlah penduduk">jumlah penduduk</button>
-      <button type="button" data-cari="PDRB">PDRB</button>
-      <button type="button" data-cari="IPM">IPM</button>
-      <button type="button" data-cari="desa">data per desa</button>
-    </div>
+    <aside class="hpanel" aria-label="Isi katalog">
+      <p class="hpanel__j">Isi katalog</p>
+      <p class="hpanel__k">Setiap ragam data ditandai cara memperolehnya.</p>
+      <div class="mini-grid">
+        <div class="mini"><div class="mini__value" id="nTotal">89</div><div class="mini__label">ragam data terdaftar</div></div>
+        <div class="mini"><div class="mini__value ada" id="nAda">58</div><div class="mini__label">bisa diunduh langsung</div></div>
+        <div class="mini"><div class="mini__value mohon" id="nMohon">6</div><div class="mini__label">lewat permintaan resmi</div></div>
+        <div class="mini"><div class="mini__value tidak" id="nTidak">10</div><div class="mini__label">tidak tersedia di kabupaten</div></div>
+      </div>
+    </aside>
   </div>
 </section>
 
-<div class="wrap">
+<div class="wrap isi">
 
-  <div class="summary angkat">
-    <div><div class="n" id="nTotal">0</div><div class="l">ragam data terdaftar</div></div>
-    <div><div class="n ada" id="nAda">0</div><div class="l">bisa diunduh langsung</div></div>
-    <div><div class="n mohon" id="nMohon">0</div><div class="l">melalui permintaan resmi</div></div>
-    <div><div class="n tidak" id="nTidak">0</div><div class="l">tidak tersedia di kabupaten</div></div>
-  </div>
-
-  <section style="margin-top:28px">
+  <section>
     <h2 class="sec">Layanan PST</h2>
     <p class="sec__note">Seluruh layanan konsultasi dan perpustakaan gratis. Pilih yang Anda butuhkan.</p>
     <div class="layanan">
@@ -158,11 +140,11 @@
         <b>Konsultasi daring</b><span>Bicara dengan pegawai BPS lewat Zoom. Pilih jadwal sendiri, paling cepat untuk besok.</span>
       </a>
       <a href="sahabat.html">
-        <div class="layanan__ikon oranye"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><rect x="3" y="4" width="18" height="16" rx="2"/></svg></div>
+        <div class="layanan__ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><rect x="3" y="4" width="18" height="16" rx="2"/></svg></div>
         <b>Cek status permintaan</b><span>Masukkan kode tiket PST atau KON dan empat digit terakhir nomor HP Anda.</span>
       </a>
       <a href="#tanya" onclick="var b=document.getElementById('cbBuka');if(b){b.click();return false;}">
-        <div class="layanan__ikon hijau"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.2A8 8 0 1 1 21 12z"/></svg></div>
+        <div class="layanan__ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.2A8 8 0 1 1 21 12z"/></svg></div>
         <b>Tanya asisten PST</b><span>Jawaban cepat dari katalog dan jawaban baku — apakah data ada, cara memintanya, jam layanan.</span>
       </a>
       <a href="/indikator-strategis-bpskukar/" id="kartuIndikator">
@@ -172,11 +154,13 @@
     </div>
   </section>
 
+  <h2 class="sec katalog-kepala">Daftar ragam data</h2>
+  <p class="sec__note" style="margin-bottom:8px">Buka satu baris untuk melihat penjelasan dan tautannya.</p>
   <div class="controls">
-    <div class="filterrow">
-      <div class="fgroup" id="fTopik"><span class="fgroup__lbl">Topik</span>
-        <button class="fbtn" data-v="all" aria-pressed="true">Semua</button></div>
-      <div class="fgroup" id="fLevel"><span class="fgroup__lbl">Level</span>
+    <div class="fgroup" id="fTopik" role="group" aria-label="Saring topik">
+      <button class="fbtn" data-v="all" aria-pressed="true">Semua topik</button></div>
+    <div class="fbaris">
+      <div class="fgroup" id="fLevel" role="group" aria-label="Saring level wilayah"><span class="fgroup__lbl">Sampai level</span>
         <button class="fbtn" data-v="all" aria-pressed="true">Semua</button>
         <button class="fbtn" data-v="Desa" aria-pressed="false">Desa</button>
         <button class="fbtn" data-v="Kecamatan" aria-pressed="false">Kecamatan</button>
@@ -213,7 +197,10 @@
     </div>
   </section>
 
-  <footer class="colophon">
+</div>
+
+<footer class="kaki">
+  <div class="wrap kaki__catatan">
     <p><b>Catatan level wilayah</b> &mdash; Level terendah menunjukkan sampai satuan wilayah mana angka masih
       layak disajikan. Survei berbasis sampel seperti Susenas dan Sakernas dirancang mewakili tingkat
       kabupaten, sehingga angkanya tidak dapat diturunkan ke kecamatan atau desa meskipun respondennya
@@ -227,34 +214,29 @@
       Susenas, Sakernas, Podes, Sensus Penduduk 2020, Sensus Pertanian 2023, dan penghitungan PDRB.</p>
     <p><b>Status halaman</b> &mdash; Alat bantu internal PST, bukan publikasi resmi Badan Pusat Statistik.
       Untuk keperluan resmi gunakan publikasi asli dari laman BPS.</p>
-    <p><b>PINTAR Kukar</b> &mdash; Situs ini gerbang layanan dari Pusat Informasi &amp; Layanan Statistik Terpadu BPS Kabupaten Kutai Kartanegara,
-      bersama <a href="/indikator-strategis-bpskukar/">Indikator Strategis</a> (gerbang angka) dan <a href="/">beranda PINTAR</a>.
-      Layanan resmi BPS pusat: <a href="https://pst.bps.go.id">pst.bps.go.id</a>.</p>
-  </footer>
+  </div>
+</footer>
 
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="assets/config.js"></script>
-<script src="assets/katalog.js"></script>
-<script src="assets/cari.js"></script>
-<script src="assets/pengetahuan.js"></script>
-<script src="assets/descan-tahu.js"></script>
-<script src="assets/glosarium.js"></script>
-<script src="assets/terbitan-awal.js"></script>
-<script src="assets/paham.js"></script>
-<script src="assets/app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" crossorigin="anonymous"></script>
+<script src="assets/config.js?v=20261231"></script>
+<script src="assets/katalog.js?v=20261231"></script>
+<script src="assets/cari.js?v=20261231"></script>
+<script src="assets/pengetahuan.js?v=20261231"></script>
+<script src="assets/descan-tahu.js?v=20261231"></script>
+<script src="assets/glosarium.js?v=20261231"></script>
+<script src="assets/terbitan-awal.js?v=20261231"></script>
+<script src="assets/paham.js?v=20261231"></script>
+<script src="assets/app.js?v=20261231"></script>
 <script>
 (function () {
   "use strict";
 
-  var MODE_RANCANGAN = false;   /* semua baris sudah diperiksa (Sep 2026); spanduk rancangan disembunyikan */
+  var MODE_RANCANGAN = false;   /* semua baris sudah diperiksa (Sep 2026) */
   var DATA = window.KATALOG.DATA, LABEL = window.KATALOG.LABEL, KEC = window.KATALOG.KECAMATAN;
   var esc = PST.esc;
   var state = { q:"", topik:"all", level:"all" };
 
-  document.getElementById("navbar").innerHTML = PST.nav("index.html", null);
-  if (!MODE_RANCANGAN) document.getElementById("draftBanner").remove();
+  PST.sesi().then(function (s) { PST.nav("index.html", s); });   /* nama & tombol keluar di bilah atas bila sedang masuk */
 
   /* saringan topik */
   var topik = [];
@@ -377,7 +359,7 @@
   document.getElementById("q").addEventListener("input", function () {
     state.q = this.value.trim().toLowerCase(); saring();
   });
-  PST.qa(".hero__contoh button").forEach(function (b) {
+  PST.qa(".pcontoh button").forEach(function (b) {
     b.onclick = function () {
       var q = document.getElementById("q"); q.value = b.dataset.cari;
       state.q = b.dataset.cari.toLowerCase(); saring();
@@ -406,6 +388,6 @@
   }
 })();
 </script>
-<script src="assets/chat.js"></script>
+<script src="assets/chat.js?v=20261231"></script>
 </body>
 </html>

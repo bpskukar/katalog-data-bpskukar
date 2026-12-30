@@ -4,7 +4,7 @@ Alat bantu Pelayanan Statistik Terpadu: katalog ketersediaan data yang bisa dibu
 saja, ditambah ruang kerja pegawai untuk mencatat kunjungan, saling membantu menjawab,
 dan merekap kebutuhan sahabat data.
 
-🔗 <https://bpskukar.github.io/katalog-data-bpskukar/>
+🔗 <https://pintar.datakukar.com/katalog-data-bpskukar/>
 
 ---
 
@@ -114,14 +114,14 @@ Statistik Terpadu), payung yang menyatukan dua situs BPS Kukar di satu domain:
 
 | Situs | Peran | Alamat |
 |---|---|---|
-| Beranda PINTAR | pintu masuk: pencarian terpadu angka + data, angka sorotan, tautan layanan | `bpskukar.github.io/` |
-| Indikator Strategis | gerbang **angka** (dashboard booklet, warna oranye) | `bpskukar.github.io/indikator-strategis-bpskukar/` |
-| Katalog Data & PST (repositori ini) | gerbang **layanan** (katalog, tiket, konsultasi, asisten, ruang pegawai; warna biru BPS) | `bpskukar.github.io/katalog-data-bpskukar/` |
+| Beranda PINTAR | pintu masuk: pencarian terpadu angka + data, angka sorotan, tautan layanan | `pintar.datakukar.com/` |
+| Indikator Strategis | gerbang **angka** (dashboard booklet, warna oranye) | `pintar.datakukar.com/indikator-strategis-bpskukar/` |
+| Katalog Data & PST (repositori ini) | gerbang **layanan** (katalog, tiket, konsultasi, asisten, ruang pegawai; warna biru BPS) | `pintar.datakukar.com/katalog-data-bpskukar/` |
 
 Yang mengikatnya:
 
-- **Bilah atas bersama** (`assets/pintar.js`, berkas identik di tiga repositori): nama
-  keluarga, menu tiga pintu (Beranda · Indikator Strategis · Katalog Data & Layanan PST), dan satu tombol **tema terang/gelap**. Karena satu domain, pilihan
+- **Bingkai bersama** (`/assets/pintar.js` dan `/assets/pintar.css`, satu salinan di repositori
+  beranda): bilah atas, menu tiap situs, kaki halaman, dan satu tombol **tema terang/gelap**. Karena satu domain, pilihan
   tema tersimpan bersama — ganti di satu situs, situs lain ikut, tab yang terbuka pun ikut.
 - **Dari angka ke layanan, satu klik**: setiap kartu indikator punya tautan *Minta data
   lengkap* (membuka katalog dengan `?q=` terisi) dan *Tanya PST* (membuka asisten di
@@ -183,7 +183,6 @@ sahabat.html            portal konsumen data
 glosarium.html          glosarium & cara membaca angka
 assets/
   config.js             sambungan Supabase & klasifikasi baku BPS  ← satu-satunya yang perlu diisi
-  pintar.js             bilah PINTAR Kukar + tema sinkron (identik di 3 repositori)
   indikator-admin.js    tab Indikator di ruang pegawai (penyunting isi situs indikator)
   sumber-otomatis.js    panel Sumber otomatis: pemetaan ke variabel Web API BPS, tarik sekarang, log
   katalog.js            isi katalog: 89 ragam data + 20 kecamatan
@@ -198,7 +197,7 @@ assets/
   terbitan-awal.js      terbitan & agenda awal untuk beranda (cadangan bila server tak terjangkau)
   terbitan-admin.js     tab Terbitan & agenda di ruang pegawai
   konsultasi.js         logika formulir konsultasi
-  theme.css             sistem tampilan bersama
+  theme.css             komponen khas katalog; tema dasarnya dari /assets/pintar.css (repositori beranda)
   app.js                lapisan data (Supabase, dengan cadangan mode demo)
   admin.js              logika ruang pegawai
   sahabat.js            logika portal sahabat data
@@ -216,9 +215,9 @@ IDE-PENGEMBANGAN.md     usulan pengembangan lanjutan
 
 Tidak ada proses build. Cukup `git push`, GitHub Pages menerbitkannya.
 
-Tampilannya mengikuti gaya portal PST BPS (pst.bps.go.id): bilah putih berlogo, hero gradasi
-biru dengan kotak pencarian, kartu layanan membulat, tombol pil biru, huruf Poppins. Logo resmi
-diambil dari `assets/logo-bps.png` yang ditambahkan sendiri oleh kantor.
+Tampilannya memakai tema bersama PINTAR Kukar (satu susunan untuk semua situs, warna biru untuk
+situs ini). Logo resmi di kaki halaman diambil dari `assets/logo-bps.png` yang ditambahkan sendiri
+oleh kantor.
 
 ## Memasang
 

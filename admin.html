@@ -10,20 +10,23 @@
 <link rel="apple-touch-icon" href="/assets/ikon/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="PINTAR Kukar">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<script src="assets/pintar.js" data-situs="pegawai"></script>
-<link rel="stylesheet" href="assets/theme.css">
-<link rel="stylesheet" href="assets/asisten.css">
+<!-- Bingkai & tema bersama PINTAR Kukar: satu salinan di akar domain (repositori beranda) -->
+<script src="/assets/pintar.js?v=20261231" data-situs="pegawai"></script>
+<link rel="preload" href="/assets/huruf/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/huruf/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/pintar.css?v=20261231">
+<link rel="stylesheet" href="assets/theme.css?v=20261231">
+<link rel="stylesheet" href="assets/asisten.css?v=20261231">
 <style>
-.tabs { display:flex; gap:4px; background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:4px; margin:22px 0 22px; flex-wrap:wrap; box-shadow:var(--bayang); width:fit-content; max-width:100%; }
-.tabs button {
-  font-family:var(--f-disp); font-size:13px; font-weight:500; padding:8px 16px; border-radius:999px;
-  background:transparent; border:0; color:var(--ink-2); cursor:pointer; transition:.15s; white-space:nowrap;
-}
-.tabs button:hover { color:var(--link); background:var(--biru-wash); }
-.tabs button[aria-selected="true"] { color:#fff; background:var(--biru); font-weight:600; }
+/* tab menempel di bawah bilah supaya pindah tab tidak perlu menggulir balik ke atas */
+.tabs { position:sticky; top:var(--atas); z-index:20; display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; margin:-36px calc(-1 * var(--tepi)) 26px; padding:0 calc(var(--tepi) - 10px); background:var(--bg); border-bottom:1px solid var(--line-2); }
+.tabs::-webkit-scrollbar { display:none; }
+.tabs button { position:relative; flex-shrink:0; font:600 13.5px/1.2 var(--f-disp); padding:16px 10px; background:transparent; border:0; color:var(--ink-2); cursor:pointer; white-space:nowrap; }
+.tabs button:hover { color:var(--rupa-teks); }
+.tabs button[aria-selected="true"] { color:var(--rupa-teks); }
+.tabs button[aria-selected="true"]::after { content:""; position:absolute; left:10px; right:10px; bottom:-1px; height:3px; border-radius:3px 3px 0 0; background:var(--rupa); }
+.tabs button:focus-visible { outline-offset:-3px; }
+@media (max-width:780px) { .tabs { margin-top:-26px; } }
 .panel[hidden] { display:none; }
 
 .cocok { border:1px solid var(--line); border-radius:var(--r-s); background:var(--sunk); margin-top:8px; overflow:hidden; }
@@ -34,7 +37,7 @@
 .cocok__a:hover { text-decoration:underline; }
 .cocok__meta { font-size:11px; color:var(--ink-3); }
 .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:7px; }
-.chip { display:inline-flex; gap:6px; align-items:center; font-size:12.5px; border:1px solid var(--line-2); border-radius:999px; padding:4px 10px; background:var(--biru-wash); color:var(--biru-tua); }
+.chip { display:inline-flex; gap:6px; align-items:center; font-size:12.5px; border:1px solid var(--line-2); border-radius:999px; padding:4px 10px; background:var(--rupa-wash); color:var(--rupa-teks); }
 .chip button { background:none; border:0; color:var(--ink-3); cursor:pointer; font-size:14px; line-height:1; padding:0; }
 .chip button:hover { color:var(--s-tidak); }
 
@@ -49,8 +52,8 @@
 .qa__m { font-size:11.5px; color:var(--ink-3); margin-top:4px; font-weight:400; }
 .qa__b { display:none; padding:0 16px 16px; border-top:1px solid var(--line); }
 .qa.is-open .qa__b { display:block; }
-.jwb { border-left:3px solid var(--line-2); border-radius:0 var(--r-s) var(--r-s) 0; padding:11px 14px; margin-top:12px; font-size:13.5px; color:var(--ink-2); background:var(--sunk); }
-.jwb.is-best { border-left-color:var(--s-ada); background:var(--s-ada-bg); }
+.jwb { border-radius:var(--r-s); padding:11px 14px; margin-top:12px; font-size:13.5px; color:var(--ink-2); background:var(--sunk); }
+.jwb.is-best { background:var(--s-ada-bg); }
 .jwb__m { font-size:11.5px; color:var(--ink-3); margin-bottom:5px; }
 
 .bar { display:flex; align-items:center; gap:10px; margin-bottom:7px; font-size:13px; }
@@ -69,7 +72,11 @@
 .rank:nth-child(1) .rank__no { color:var(--oranye); }
 .rank:nth-child(1) .rank__p { color:var(--oranye); }
 
-.masuk { max-width:420px; margin:60px auto; }
+.wrap.isi { min-height:calc(100vh - 340px); }
+.masuk { display:grid; grid-template-columns:minmax(0,440px) minmax(0,1fr); gap:28px 56px; align-items:center; }
+.masuk__ket { display:grid; gap:18px; max-width:44ch; color:var(--ink-2); }
+.masuk__ket p { margin:0; } .masuk__ket b { font-family:var(--f-disp); color:var(--ink); }
+@media (max-width:780px) { .masuk { grid-template-columns:minmax(0,1fr); } }
 .kon { border:1px solid var(--line); background:var(--panel); border-radius:var(--r); box-shadow:var(--bayang); padding:13px 15px; margin-bottom:10px; cursor:pointer; display:grid; grid-template-columns:1fr auto; gap:6px 12px; transition:.15s; }
 .kon:hover { border-color:var(--biru); }
 .kon.is-on { border-color:var(--biru); box-shadow:0 0 0 3px var(--biru-wash); }
@@ -127,7 +134,7 @@
 .pb-blok { text-align:left; border:1px solid var(--line-2); background:var(--panel); border-radius:12px; padding:12px 14px; cursor:pointer; display:grid; gap:4px; font-family:var(--f-ui); color:var(--ink); transition:.15s; }
 .pb-blok:hover { border-color:var(--biru); box-shadow:var(--bayang); }
 .pb-blok b { font-family:var(--f-disp); font-size:14px; line-height:1.3; }
-.pb-blok__s { font-size:10.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--s-ada); }
+.pb-blok__s { font:700 12px/1.4 var(--f-disp); color:var(--s-ada); }
 .pb-blok__s--netral { color:var(--ink-3); }
 .pb-blok--basi { border-color:#F5D9A8; background:var(--s-mohon-bg); }
 .pb-blok--basi .pb-blok__s { color:var(--s-mohon); }
@@ -209,20 +216,21 @@
 </style>
 </head>
 <body>
-<div id="navbar"></div>
 <div id="spanduk"></div>
 
-<div class="wrap wrap--wide">
+<section class="hero hero--tipis"><div class="hero__in">
+  <p class="kicker">Pelayanan Statistik Terpadu<span id="hariIni"></span></p>
+  <h1>Ruang pegawai</h1>
+  <p class="lede" id="ketMasuk">Tempat petugas PST mencatat kunjungan sahabat data, membantu menjawab kebutuhan yang belum terjawab, memperbarui indikator, dan melihat rekap.</p>
+</div></section>
+
+<div class="wrap isi">
 
   <!-- ============ LOGIN ============ -->
   <section id="scMasuk" hidden>
     <div class="masuk">
-      <div class="head" style="padding:0 0 22px">
-        <div class="head__kicker">BPS Kukar · Pelayanan Statistik Terpadu</div>
-        <h1 style="font-size:1.9rem">Ruang pegawai</h1>
-        <p style="font-size:14px">Masuk untuk mencatat kunjungan sahabat data, membantu menjawab kebutuhan yang belum terjawab, dan melihat rekap.</p>
-      </div>
       <div class="card">
+        <div class="card__title">Masuk</div>
         <div id="msgMasuk"></div>
         <form id="formMasuk">
           <div class="field"><label class="fl" for="mEmail">Surel dinas</label>
@@ -231,18 +239,16 @@
             <input type="password" id="mSandi" required autocomplete="current-password"></div>
           <button class="btn" style="width:100%" type="submit">Masuk</button>
         </form>
-        <p class="field__hint" style="margin-top:14px">Akun dibuat oleh admin. Sahabat data (konsumen data) masuk lewat <a class="lnk" href="sahabat.html">halaman sahabat data</a>.</p>
+      </div>
+      <div class="masuk__ket">
+        <p><b>Belum punya akun?</b><br>Akun pegawai dibuat oleh admin PST.</p>
+        <p><b>Bukan pegawai?</b><br>Pengguna data masuk dan mengecek tiket lewat <a class="lnk" href="sahabat.html">halaman Sahabat Data</a>.</p>
       </div>
     </div>
   </section>
 
   <!-- ============ RUANG PEGAWAI ============ -->
   <section id="scRuang" hidden>
-    <header class="head" style="padding:34px 0 0">
-      <div class="head__kicker">Pelayanan Statistik Terpadu · <span id="hariIni"></span></div>
-      <h1 style="font-size:2.1rem">Ruang pegawai</h1>
-    </header>
-
     <div class="tabs" role="tablist">
       <button role="tab" data-p="pCatat"   aria-selected="true">Catat kunjungan</button>
       <button role="tab" data-p="pTiket"   aria-selected="false">Daftar tiket</button>
@@ -401,7 +407,6 @@
       <div class="card pb-card">
         <div class="pb-kepala">
           <div>
-            <div class="card__title" style="margin-bottom:4px">Pembaruan berkala</div>
             <h3>Papan pembaruan</h3>
             <p class="pb-ket">Tiap blok data dibandingkan dengan jadwal rilis BPS. Pilih blok yang mau diperbarui — hanya angka yang berubah yang ditanyakan,
               label dan draf narasi disusun otomatis dari angkanya, lalu satu tombol untuk menerbitkan.</p>
@@ -614,30 +619,32 @@
       <div class="card" style="padding:0" id="papanPeringkat"></div>
     </div>
   </section>
+</div>
 
-  <footer class="colophon">
+<footer class="kaki">
+  <div class="wrap kaki__catatan">
     <p><b>Kerahasiaan</b> &mdash; Halaman ini memuat nama dan kontak orang. Jangan dibagikan ke luar kantor.
       Keterangan yang dapat mengidentifikasi responden survei tetap dilindungi Pasal 21 dan 24 Undang-Undang Nomor 16 Tahun 1997.</p>
     <p><b>Klasifikasi isian</b> &mdash; Mengikuti Blok I kuesioner Survei Kebutuhan Data (VKD25) agar rekap PST sebanding dengan hasil SKD BPS pusat.</p>
-  </footer>
-</div>
+  </div>
+</footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="assets/config.js"></script>
-<script src="assets/katalog.js"></script>
-<script src="assets/cari.js"></script>
-<script src="assets/pengetahuan.js"></script>
-<script src="assets/descan-tahu.js"></script>
-<script src="assets/glosarium.js"></script>
-<script src="assets/paham.js"></script>
-<script src="assets/app.js"></script>
-<script src="assets/admin.js"></script>
-<script src="assets/terbitan-awal.js"></script>
-<script src="assets/indikator-admin.js"></script>
-<script src="assets/pembaruan-admin.js"></script>
-<script src="assets/terbitan-admin.js"></script>
-<script src="assets/asisten-admin.js"></script>
-<script src="assets/sumber-otomatis.js"></script>
-<script src="assets/chat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" crossorigin="anonymous"></script>
+<script src="assets/config.js?v=20261231"></script>
+<script src="assets/katalog.js?v=20261231"></script>
+<script src="assets/cari.js?v=20261231"></script>
+<script src="assets/pengetahuan.js?v=20261231"></script>
+<script src="assets/descan-tahu.js?v=20261231"></script>
+<script src="assets/glosarium.js?v=20261231"></script>
+<script src="assets/paham.js?v=20261231"></script>
+<script src="assets/app.js?v=20261231"></script>
+<script src="assets/admin.js?v=20261231"></script>
+<script src="assets/terbitan-awal.js?v=20261231"></script>
+<script src="assets/indikator-admin.js?v=20261231"></script>
+<script src="assets/pembaruan-admin.js?v=20261231"></script>
+<script src="assets/terbitan-admin.js?v=20261231"></script>
+<script src="assets/asisten-admin.js?v=20261231"></script>
+<script src="assets/sumber-otomatis.js?v=20261231"></script>
+<script src="assets/chat.js?v=20261231"></script>
 </body>
 </html>
