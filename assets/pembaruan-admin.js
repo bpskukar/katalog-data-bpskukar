@@ -531,7 +531,7 @@
     w.innerHTML = '<div class="pb-w__kepala"><div><div class="card__title" style="margin-bottom:4px">Perbarui</div><h3>' + esc(b.nama) + '</h3><p class="pb-ket">' + esc(b.ket) + ' ' + esc(b.rilis) + '</p>' +
       '<p class="pb-ket"><b>Data sekarang:</b> ' + esc(s.kini ? s.kini.teks : "–") + (s.harap ? ' · <b>Seharusnya sudah tersedia:</b> ' + esc(s.harap.teks) : "") +
       (id !== "narasi" && id !== "periode" ? ' · Tulis angka seperti di booklet: <b>56.120,50</b> (titik ribuan, koma desimal); angka lama tampil di samping tiap kotak.' : "") + '</p>' +
-      (/^(kemiskinan|ipm|naker|penduduk|pdrbTahun)$/.test(id) ? '<p class="pb-ket">Angka 10 kabupaten/kota pada kartogram dan bagian “Bandingkan” tidak diubah di sini. Perbarui lewat penyunting lengkap → <b>Kabupaten/kota Kaltim</b> bila angka semua kabupaten/kota sudah tersedia.</p>' : "") +
+      (/^(kemiskinan|ipm|naker|penduduk|pdrbTahun)$/.test(id) ? '<p class="pb-ket">Angka 10 kabupaten/kota pada peta dan bagian “Bandingkan” tidak diubah di sini. Perbarui lewat penyunting lengkap → <b>Kabupaten/kota Kaltim</b> bila angka semua kabupaten/kota sudah tersedia.</p>' : "") +
       (A && A.kotor() ? '<p class="pb-ket" style="color:var(--s-mohon)">' + (INFO && INFO.versi ? "Ada suntingan yang belum disimpan di penyunting lengkap dan akan ikut diterbitkan bersama blok ini." : "Isi ini berasal dari berkas awal situs dan belum pernah diterbitkan dari Ruang Pegawai. Seluruh isi ikut terbit bersama blok ini.") + '</p>' : "") + '</div>' +
       '<button type="button" class="btn btn--ghost btn--sm" id="pbTutup">Tutup</button></div>' +
       '<div class="pb-w__isi">' + f.isi() + '</div>' +

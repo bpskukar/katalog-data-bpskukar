@@ -96,7 +96,7 @@
     var kartu = ((KERJA && KERJA.indikator) || []).map(function (it) { return '<option value="kartu:' + esc(it.id) + '">Kartu · ' + esc(it.label) + "</option>"; }).join("");
     el("soTarget").innerHTML = '<optgroup label="Kartu indikator (angka tahun terakhir)">' + kartu + "</optgroup>" +
       '<optgroup label="Deret grafik tahunan">' + TARGET_DERET.map(function (t) { return '<option value="' + t[0] + '">' + esc(t[1]) + "</option>"; }).join("") + "</optgroup>" +
-      '<optgroup label="Per kabupaten/kota Kaltim (kartogram & Bandingkan)">' + TARGET_WILAYAH.map(function (t) { return '<option value="' + t[0] + '">' + esc(t[1]) + "</option>"; }).join("") + "</optgroup>";
+      '<optgroup label="Per kabupaten/kota Kaltim (peta & Bandingkan)">' + TARGET_WILAYAH.map(function (t) { return '<option value="' + t[0] + '">' + esc(t[1]) + "</option>"; }).join("") + "</optgroup>";
   }
   function bacaForm() {
     return { target: el("soTarget").value, domain: el("soDomainPeta").value, var_id: parseInt(el("soVar").value, 10) || null, var_label: el("soVarLabel").value.trim() || null,

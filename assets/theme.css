@@ -15,6 +15,14 @@
 
 /* ---------------- kepala bagian ---------------- */
 .head { padding:0; }
+.topik { min-height:330px; }
+.topik__j { display:flex; justify-content:space-between; align-items:baseline; padding-bottom:8px; margin-bottom:6px; border-bottom:1px solid rgba(255,255,255,.18); font-size:13px; color:var(--bingkai-teks); }
+.topik__j b { font:700 15px/1.4 var(--f-disp); color:#fff; }
+.topik button { display:grid; grid-template-columns:228px minmax(0,1fr) 24px; align-items:center; gap:12px; width:calc(100% + 20px); margin-inline:-10px; padding:4px 10px; min-height:26px; border:0; border-radius:7px; background:none; color:#fff; font:500 13px/1.3 var(--f-ui); text-align:left; cursor:pointer; transition:background-color .15s; }
+.topik button:hover { background:rgba(255,255,255,.1); } .topik button:focus-visible { outline:3px solid #fff; outline-offset:-2px; }
+.topik button i { height:9px; border-radius:0 5px 5px 0; width:var(--p); background:#6FA6E6; } .topik button:hover i { background:#fff; }
+.topik button b { font:700 13.5px/1 var(--f-disp); text-align:right; font-variant-numeric:tabular-nums; }
+@media (max-width:980px) { .topik { display:none; } }   /* di HP saringan topik sudah ada tepat di atas daftar */
 h2.sec, .legend h2 { font:800 clamp(1.3rem,2.4vw,1.6rem)/1.2 var(--f-disp); letter-spacing:-.022em; margin:0 0 6px; }
 .sec__note { color:var(--ink-2); font-size:15px; margin:0 0 20px; max-width:72ch; }
 .isi { padding-block:36px 72px; }

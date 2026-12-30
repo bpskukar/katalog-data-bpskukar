@@ -60,11 +60,11 @@
     { id: "ipm.komponen", nama: "Komponen IPM", jenis: "tabel", kolom: [["nama", "Komponen", "text"], ["nilai", "Nilai (teks)", "text"], ["satuan", "Satuan", "text"], ["delta", "Perubahan", "text"]] },
     { id: "generasi", nama: "Komposisi generasi", jenis: "tabel", kolom: [["nama", "Generasi", "text"], ["nilai", "Persen", "number"], ["ket", "Keterangan", "text"]] },
     { id: "demografiStat", nama: "Angka demografi", jenis: "tabel", kolom: [["label", "Keterangan", "text"], ["value", "Nilai (teks)", "text"]] },
-    { id: "wilayah", nama: "Kabupaten/kota Kaltim", jenis: "tabel", ket: "Kartogram. Baris/kolom = posisi kotak (1–5 / 1–3). Centang “Kukar” pada Kutai Kartanegara.",
+    { id: "wilayah", nama: "Kabupaten/kota Kaltim", jenis: "tabel", ket: "Dipakai peta Kaltim, papan “Posisi Kukar”, dan bagian “Bandingkan”. Letak di peta mengikuti Kode BPS. Centang “Kukar” pada Kutai Kartanegara.",
       kolom: [["nama", "Nama", "text"], ["kode", "Kode", "text"], ["bps", "Kode BPS", "text"], ["laki", "Laki-laki (ribu)", "number"], ["perempuan", "Perempuan (ribu)", "number"],
               ["miskin", "Miskin (%)", "number"], ["ipm", "IPM", "number?"], ["uhh", "UHH (th)", "number?"], ["hls", "HLS (th)", "number?"], ["rls", "RLS (th)", "number?"], ["ppp", "Pengeluaran/kapita (ribu Rp)", "number?"],
               ["tpt", "TPT (%)", "number?"], ["lpe", "LPE (%)", "number?"], ["pdrbKapita", "PDRB/kapita (juta Rp)", "number?"], ["gini", "Gini", "number?"],
-              ["row", "Baris", "number"], ["col", "Kolom", "number"], ["home", "Kukar", "bool"]] },
+              ["home", "Kukar", "bool"]] },
     { id: "banding", nama: "Pembanding kab/kota", jenis: "formulir", ket: "Bagian “Bandingkan”: tahun tiap angka dan angka Provinsi Kaltim sebagai pembanding. Angka per kabupaten/kota diisi di “Kabupaten/kota Kaltim”. Kosongkan yang belum ada. Indikator tanpa angka tidak ditampilkan.",
       kolom: [["tahunIpm", "Tahun IPM & komponen", "text"], ["tahunMiskin", "Tahun kemiskinan", "text"], ["tahunPenduduk", "Tahun penduduk", "text"], ["tahunTpt", "Tahun TPT", "text"], ["tahunLpe", "Tahun LPE", "text"], ["tahunPdrbKapita", "Tahun PDRB/kapita", "text"], ["tahunGini", "Tahun Gini", "text"],
               ["provIpm", "Kaltim: IPM", "number?"], ["provUhh", "Kaltim: UHH", "number?"], ["provHls", "Kaltim: HLS", "number?"], ["provRls", "Kaltim: RLS", "number?"], ["provPpp", "Kaltim: pengeluaran/kapita", "number?"], ["provMiskin", "Kaltim: miskin (%)", "number?"],
@@ -343,7 +343,7 @@
       if (o.label.some(function (l) { return !String(l).trim(); })) galat.push("Bagian " + k + ": ada label tahun/triwulan yang kosong.");
     });
     if (!d.periode || !Object.keys(d.periode).length) galat.push("Periode data kosong.");
-    if (!(d.wilayah || []).some(function (w) { return w.home; })) galat.push("Kartogram: belum ada wilayah yang ditandai “Kukar”.");
+    if (!(d.wilayah || []).some(function (w) { return w.home; })) galat.push("Peta: belum ada wilayah yang ditandai “Kukar”.");
     return galat;
   }
 
