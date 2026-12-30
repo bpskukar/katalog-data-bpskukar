@@ -191,7 +191,7 @@ window.GLOSARIUM = [
   { id: "p0", istilah: "Persentase penduduk miskin", singkat: "P0", kelompok: "Kemiskinan & pemerataan",
     definisi: "Persentase penduduk yang pengeluaran per kapitanya per bulan berada di bawah garis kemiskinan. Disebut juga tingkat kemiskinan atau headcount index.",
     hitung: "Jumlah penduduk miskin dibagi jumlah penduduk, dikali 100. Diukur dari pengeluaran (bukan pendapatan) rumah tangga sampel Susenas.",
-    baca: "P0 6,72% berarti sekitar 1 dari 15 penduduk tergolong miskin. Bandingkan dengan Kaltim dan nasional pada tahun yang sama; perubahan di bawah 0,3 poin sering masih dalam batas kesalahan sampel.",
+    baca: "P0 6,71% (Kukar, Maret 2026) berarti sekitar 1 dari 15 penduduk tergolong miskin. Bandingkan dengan Kaltim dan nasional pada tahun yang sama; perubahan di bawah 0,3 poin sering masih dalam batas kesalahan sampel.",
     keliru: "Bukan jumlah penerima bantuan sosial dan bukan data by name by address. Karena berbasis sampel, tidak tersedia per kecamatan atau desa. Untuk itu ada data terpadu (DTSEN) yang dikelola pemerintah daerah/Kemensos.",
     sumber: "Susenas Maret; tahunan; kabupaten (rilis provinsi Juli dan Januari, kabupaten/kota menyusul sekitar Oktober–Desember).",
     kunci: ["p0", "persentase penduduk miskin", "penduduk miskin", "kemiskinan", "tingkat kemiskinan", "orang miskin", "angka kemiskinan"], indikator: "p0", katalog: "persentase penduduk miskin" },

@@ -330,7 +330,7 @@
       .concat(glos ? [{ u: "glosarium.html#" + glos.id, l: "Apa itu " + (glos.singkat ? glos.singkat.split(/[ \/]+/)[0] : glos.istilah) + " & cara membacanya" }] : [])
       .concat(tambahan || []));
   }
-  var SUMBER_BOOKLET = "Sumber: Booklet Indikator Strategis BPS Kabupaten Kutai Kartanegara. Angka resmi rujuk publikasi aslinya.";
+  var SUMBER_BOOKLET = "Sumber: Booklet Indikator Strategis BPS Kukar dan rilis resmi BPS. Angka resmi rujuk publikasi aslinya.";
   function chipsIndikator(it) {
     var s = singkat(it), c = [];
     if (metaBanding(it.id) && adaBanding(metaBanding(it.id))) c.push(["Peringkat di Kaltim", "Kukar peringkat berapa " + s + " di Kaltim?"], ["Bandingkan dengan Samarinda", "bandingkan " + s + " Kukar dengan Samarinda"]);
@@ -801,7 +801,7 @@
         deret[0].map(function (l, i) { return l + " " + fmtAngka(deret[1][i], it.dec); }).join(", ") + ".";
       if (it.note) isi += "\n" + bersih(it.note);
       isi += "\n\nGrafik dan rinciannya: " + urlPenuh(T_IND + anchorUntuk(it)) +
-             "\nSumber: Booklet Indikator Strategis BPS Kabupaten Kutai Kartanegara.";
+             "\nSumber: Booklet Indikator Strategis BPS Kukar dan rilis resmi BPS.";
       u.keyakinan = "tinggi";
     } else if (k.jenis === "tersedia" || k.jenis === "sudah-ditawarkan") {
       isi = "Data yang Bapak/Ibu perlukan sudah tersedia dan dapat diunduh langsung:\n\n" +
