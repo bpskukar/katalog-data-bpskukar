@@ -94,6 +94,17 @@ h2.katalog-kepala { margin-top:56px; }
   .fgroup__lbl { display:none; }
 }
 </style>
+<style>
+/* ajakan ke Virtual Office di bagian Layanan PST */
+.vo{position:relative;display:block;border-radius:var(--r);overflow:hidden;color:#fff;text-decoration:none;background:#0b1626;margin:0 0 14px}
+.vo img{display:block;width:100%;height:clamp(280px,30vw,380px);object-fit:cover;object-position:70% 50%}
+.vo__isi{position:absolute;inset:0;padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:8px;background:linear-gradient(80deg,rgba(6,18,38,.94),rgba(6,18,38,.72) 38%,rgba(6,18,38,0) 70%)}
+.vo__isi b{font:800 clamp(1.7rem,3.2vw,2.5rem)/1.05 var(--f-disp);letter-spacing:-.02em}
+.vo__isi>span:not(.vo__btn){max-width:42ch;font-size:15.5px;line-height:1.5}
+.vo__btn{margin-top:6px;background:#fff;color:#0F3B6E;font:700 15px/1.25 var(--f-disp);padding:12px 22px;border-radius:999px}
+.vo:focus-visible{outline:3px solid var(--rupa);outline-offset:3px}
+@media (max-width:640px){.vo img{height:400px;object-position:44% 50%}.vo__isi{background:linear-gradient(0deg,rgba(6,18,38,.96) 30%,rgba(6,18,38,.55) 58%,rgba(6,18,38,0) 80%)}}
+</style>
 </head>
 <body>
 
@@ -133,6 +144,10 @@ h2.katalog-kepala { margin-top:56px; }
   <section>
     <h2 class="sec">Layanan PST</h2>
     <p class="sec__note">Konsultasi dan perpustakaan gratis.</p>
+    <a class="vo" href="/virtual-office/">
+      <img src="/virtual-office/sampul.jpg" alt="Loket PST di kantor BPS Kukar versi 3D: seorang tamu duduk di depan petugas" width="1600" height="760" loading="lazy">
+      <span class="vo__isi"><b>Virtual Office BPS Kukar</b><span>Datang ke loket PST tanpa keluar rumah. Masuk sebagai tamu, lalu tanya petugas lewat suara atau tulisan. Sesudahnya bisa keliling Kota Tenggarong.</span><span class="vo__btn">Masuk sebagai tamu</span></span>
+    </a>
     <div class="layanan">
       <a href="konsultasi.html">
         <div class="layanan__ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3z"/></svg></div>
